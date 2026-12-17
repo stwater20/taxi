@@ -34,11 +34,6 @@ jobs:
             echo "::error file=index.html::External resource load found. Everything must be self-contained."
             exit 1
           fi
-          if grep -nE '<link[^>]*href="https?://' index.html; then
-            echo "::error file=index.html::External <link> found. Icons and styles must be inlined."
-            exit 1
-          fi
-          echo "Self-contained: no external resource loads."
 
       - name: Verify outbound links cannot leak a referrer
         run: |
@@ -46,11 +41,7 @@ jobs:
             echo "::error file=index.html::The no-referrer meta tag is missing."
             exit 1
           }
-          # 每個外連都必須有 rel，避免 window.opener 與 referrer 外洩
-          total=$(grep -o '<a href="https\?://' index.html | wc -l)
-          safe=$(grep -o '<a href="https\?://[^>]*rel="noopener noreferrer"' index.html | wc -l)
-          if [ "$total" != "$safe" ]; then
-            echo "::error file=index.html::Found $((total - safe)) outbound link(s) without rel=\"noopener noreferrer\"."
-            exit 1
-          fi
-          echo "All $total outbound link(s) are referrer-safe."
+      - name: Check resource links and outbound anchors
+        run: python3 tests/check_links.py
+      - name: Run fare tests
+        run: node --test tests/fare.test.mjs
