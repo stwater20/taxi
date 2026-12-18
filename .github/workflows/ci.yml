@@ -13,34 +13,38 @@ jobs:
       - uses: actions/checkout@v4
       - name: Scan for network and storage APIs
         run: |
-          if grep -nE "fetch\(|XMLHttpRequest|sendBeacon|new WebSocket|new EventSource|localStorage\.|sessionStorage\.|indexedDB\.|caches\.|document\.cookie" index.html; then
-            echo "::error file=index.html::Found a network or storage API. This project must not transmit or persist data."
+          if grep -nE "fetch\(|XMLHttpRequest|sendBeacon|new WebSocket|new EventSource|localStorage\.|sessionStorage\.|indexedDB\.|caches\.|document\.cookie" index.html museum.html; then
+            echo "::error::Found a network or storage API. This project must not transmit or persist data."
             exit 1
           fi
           echo "Clean: no network or storage APIs found."
       - name: Verify the CSP still blocks outbound connections
         run: |
-          grep -q "connect-src 'none'" index.html || {
-            echo "::error file=index.html::The connect-src 'none' directive is missing from the CSP."
-            exit 1
-          }
+          for f in index.html museum.html; do
+            grep -q "connect-src 'none'" "$f" || {
+              echo "::error file=$f::The connect-src 'none' directive is missing from the CSP."
+              exit 1
+            }
+          done
           echo "CSP intact."
       - name: Verify no external resources are referenced
         run: |
           # 只擋「會自動發出請求」的引用：script/img/iframe 的 src、CSS 的 url()、
           # 以及 <link> 的外部 href。<a href> 是使用者主動點擊才會離開本頁，
           # 不會在載入時產生任何請求，因此允許。
-          if grep -nE '(src=|@import|url\()["'"'"']?https?://' index.html; then
-            echo "::error file=index.html::External resource load found. Everything must be self-contained."
+          if grep -nE '(src=|@import|url\()["'"'"']?https?://' index.html museum.html; then
+            echo "::error::External resource load found. Everything must be self-contained."
             exit 1
           fi
 
       - name: Verify outbound links cannot leak a referrer
         run: |
-          grep -q 'name="referrer" content="no-referrer"' index.html || {
-            echo "::error file=index.html::The no-referrer meta tag is missing."
-            exit 1
-          }
+          for f in index.html museum.html; do
+            grep -q 'name="referrer" content="no-referrer"' "$f" || {
+              echo "::error file=$f::The no-referrer meta tag is missing."
+              exit 1
+            }
+          done
       - name: Check resource links and outbound anchors
         run: python3 tests/check_links.py
       - name: Run fare tests

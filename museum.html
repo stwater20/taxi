@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="計程車博物館：玩「小黃大亨」載客小遊戲，看台灣小黃和日本、香港、紐約、倫敦等各國計程車的差別，順便搞懂台灣跳表怎麼算。純前端，不連線、不記錄。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<link rel="canonical" href="https://taxi.sectools.tw/museum.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFD400'/%3E%3Crect x='5' y='10' width='22' height='12' rx='2.5' fill='%230E1014'/%3E%3Crect x='8.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='14' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='19.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0C0E">
+<title>計程車博物館 · 小黃大亨</title>
+<style>
+:root{
+  --bg:#0A0B0D;--surface:#141619;--surface-2:#1C1F23;--line:rgba(255,255,255,.075);
+  --text:#ECEEF1;--text-2:#A6ADB7;--text-3:#6D7581;
+  --taxi:#FFD400;--led:#FF8A1C;--led-glow:rgba(255,138,28,.6);--vacant:#FF3B2A;--radius:16px;
+  --font-ui:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;background:radial-gradient(130% 55% at 50% -8%,#211B12 0%,rgba(10,11,13,0) 62%),var(--bg);
+  background-color:var(--bg);color:var(--text);font-family:var(--font-ui);
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  padding:calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display:flex;justify-content:center;
+}
+.shell{width:100%;max-width:560px}
+button{font-family:inherit}
+a{color:var(--taxi)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+.appbar{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.logo{width:36px;height:36px;display:block;flex:none}
+.wordmark b{display:block;font-size:18px;font-weight:800;letter-spacing:.12em;line-height:1.1}
+.wordmark small{display:block;font-size:9.5px;letter-spacing:.34em;color:var(--text-3);font-weight:600;margin-top:2px}
+.toMeter{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;
+  background:var(--taxi);color:#171200;font-weight:800;font-size:13px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.toMeter:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:0 -2px 16px;
+  background:rgba(20,22,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px}
+.tabs button{appearance:none;border:0;background:transparent;color:var(--text-2);font-size:13.5px;font-weight:700;letter-spacing:.06em;
+  padding:10px 4px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,212,0,.35)}
+.tabs button:focus-visible{outline:2px solid var(--taxi);outline-offset:1px}
+
+h1{font-size:24px;line-height:1.3;margin:4px 0 6px;letter-spacing:.04em}
+.lead{color:var(--text-2);font-size:14px;line-height:1.75;margin:0 0 16px}
+.eyebrow{margin:0 0 4px;font-size:10.5px;letter-spacing:.24em;color:var(--text-3);font-weight:700}
+.card{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{margin:0;font-size:17px;font-weight:800;letter-spacing:.04em;line-height:1.35}
+.card p,.card li{font-size:13.5px;line-height:1.75;color:var(--text-2)}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card b{color:var(--text)}
+.btn{appearance:none;cursor:pointer;font-size:14px;font-weight:800;letter-spacing:.08em;padding:12px 16px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.btn.primary{background:var(--taxi);color:#171200;border-color:transparent}
+.btn:focus-visible{outline:2px solid var(--taxi);outline-offset:2px}
+
+/* ── 展廳：各國計程車 ───────────────── */
+.exhibit .head{display:flex;align-items:center;gap:12px}
+.exhibit svg.car{width:84px;height:47px;display:block;flex:none}
+.exhibit .tag{display:inline-block;font-size:10.5px;letter-spacing:.16em;font-weight:800;color:var(--text-3);margin-left:6px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0 0;font-size:13px;line-height:1.6}
+.facts dt{color:var(--text-3);font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.facts dd{margin:0;color:var(--text-2)}
+.fun{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#0F1113;border:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--text-2)}
+.fun::before{content:"冷知識　";color:var(--led);font-weight:800;letter-spacing:.08em}
+.home{border-color:rgba(255,212,0,.35);background:linear-gradient(180deg,rgba(255,212,0,.06),rgba(255,212,0,0) 40%),var(--surface)}
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.cmp th,.cmp td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
+.cmp th{color:var(--text-3);font-weight:700;letter-spacing:.08em;font-size:11px}
+.cmp td:first-child{font-weight:800;color:var(--text);white-space:nowrap}
+.cmp td{color:var(--text-2)}
+.cmp .yes{color:#FFB25C}
+.note{font-size:11.5px;line-height:1.7;color:var(--text-3);margin:12px 0 0}
+.cta{margin-top:18px;padding:18px;border-radius:var(--radius);text-align:center;
+  background:radial-gradient(120% 140% at 50% 0%,#2A1E08 0%,#141619 70%);border:1px solid rgba(255,212,0,.28)}
+.cta p{margin:0 0 12px;color:var(--text-2);font-size:13.5px;line-height:1.7}
+.cta b{color:var(--text)}
+
+/* ── 時間軸 ───────────────── */
+.timeline{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid #2A2E35}
+.timeline li{position:relative;padding:0 0 14px 16px}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led-glow)}
+.timeline time{display:block;font-family:var(--font-mono);font-weight:700;color:var(--led);font-size:13px}
+
+/* ── 跳表試算 ───────────────── */
+.calc label{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);margin:14px 0 6px;font-weight:700}
+.calc label output{color:var(--text);font-variant-numeric:tabular-nums}
+.calc input[type=range]{width:100%;accent-color:var(--taxi)}
+.ledbox{margin-top:14px;background:#0B0602;border-radius:12px;padding:12px 14px;box-shadow:inset 0 4px 18px rgba(0,0,0,.9),0 0 0 1px #000;
+  display:flex;align-items:baseline;justify-content:space-between}
+.ledbox span{font-size:11px;letter-spacing:.2em;color:#8E5222;font-weight:800}
+.ledbox b{font-family:var(--font-mono);font-size:40px;color:var(--led);text-shadow:0 0 12px var(--led-glow);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.breakdown{margin:10px 0 0;padding:0;list-style:none;font-size:13px}
+.breakdown li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px dashed #2A2E35;color:var(--text-2)}
+.breakdown li b{font-variant-numeric:tabular-nums}
+
+/* ── 遊戲 ───────────────── */
+.game{scroll-margin-top:66px;position:relative;background:#0E1014;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.hud{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:6px;padding:8px;background:linear-gradient(180deg,#1A1C20,#121417)}
+.hud div{background:#0B0602;border-radius:9px;padding:5px 8px;box-shadow:inset 0 2px 10px rgba(0,0,0,.9),0 0 0 1px #000;min-width:0}
+.hud span{display:block;font-size:9.5px;letter-spacing:.16em;color:#8E5222;font-weight:800;white-space:nowrap}
+.hud b{display:block;font-family:var(--font-mono);font-size:19px;color:var(--led);text-shadow:0 0 8px var(--led-glow);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.hud .money b{color:#FFE08A;text-shadow:0 0 8px rgba(255,212,0,.45)}
+.ticker{padding:7px 12px;font-size:13px;color:var(--text-2);background:#111316;border-top:1px solid #000;border-bottom:1px solid #000;min-height:34px;line-height:1.5}
+.ticker b{color:var(--text)}
+canvas#city{display:block;width:100%;touch-action:none}
+.pad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,46px);gap:6px;justify-content:center;padding:10px 0 12px;background:#111316}
+.pad button{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:12px;cursor:pointer;display:grid;place-items:center;touch-action:none}
+.pad button:active,.pad button.on{background:#2B2F35;border-color:rgba(255,212,0,.5)}
+.pad .up{grid-column:2;grid-row:1}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+.pad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,9,11,.86);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:3}
+.panel{max-width:360px;width:100%;text-align:center}
+.panel h2{margin:0 0 4px;font-size:26px;letter-spacing:.12em}
+.panel .sub{margin:0 0 14px;color:var(--text-3);font-size:11px;letter-spacing:.3em;font-weight:700}
+.panel p{color:var(--text-2);font-size:13.5px;line-height:1.75;margin:0 0 12px}
+.panel ul{text-align:left;color:var(--text-2);font-size:13px;line-height:1.8;margin:0 0 16px;padding-left:20px}
+.panel .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.result{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 14px}
+.result div{background:#0F1113;border:1px solid var(--line);border-radius:12px;padding:9px}
+.result span{display:block;font-size:10.5px;color:var(--text-3);letter-spacing:.14em;font-weight:700}
+.result b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.rank{font-size:15px;color:var(--taxi);font-weight:800;letter-spacing:.08em;margin:0 0 12px}
+.gtools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--text-3)}
+.gtools button{appearance:none;background:transparent;border:1px solid var(--line);color:var(--text-2);border-radius:9px;padding:6px 10px;cursor:pointer;font-size:12px}
+
+footer{margin-top:26px;font-size:11.5px;line-height:1.8;color:var(--text-3);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255,212,0,.3)}
+[hidden]{display:none !important}
+/* 手機橫放：方向鍵放在地圖右邊，整個遊戲塞進一個畫面 */
+@media (orientation:landscape) and (max-height:520px){
+  .shell{max-width:860px}
+  .game{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hud hud" "tick tick" "map pad"}
+  .hud{grid-area:hud}.ticker{grid-area:tick;min-height:0;padding:5px 12px}
+  canvas#city{grid-area:map;min-width:0}
+  .pad{grid-area:pad;align-content:center;padding:10px 14px;grid-template-columns:repeat(3,54px)}
+  .overlay{grid-area:auto}
+}
+@media (max-width:360px){.hud b{font-size:16px}.tabs button{font-size:12.5px}.exhibit svg.car{width:70px;height:39px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <noscript><p class="lead">遊戲和試算需要 JavaScript。展覽內容在下面，照樣可以看。</p></noscript>
+
+  <header class="appbar">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FFD400"/><rect x="5" y="10" width="22" height="12" rx="2.5" fill="#0E1014"/><rect x="8.5" y="13.5" width="4" height="5" fill="#FF8A1C"/><rect x="14" y="13.5" width="4" height="5" fill="#FF8A1C"/><rect x="19.5" y="13.5" width="4" height="5" fill="#FF8A1C"/></svg>
+    <div class="wordmark"><b>計程車博物館</b><small>TAXI MUSEUM</small></div>
+    <a class="toMeter" href="./">
+      <svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10v4"/></svg>
+      打開跳表
+    </a>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="博物館分區">
+    <button role="tab" id="t-world" aria-controls="p-world" aria-selected="true">各國計程車</button>
+    <button role="tab" id="t-game" aria-controls="p-game" aria-selected="false">小黃大亨</button>
+    <button role="tab" id="t-meter" aria-controls="p-meter" aria-selected="false">跳表怎麼算</button>
+  </nav>
+
+  <!-- ═══════════ 展廳：各國計程車 ═══════════ -->
+  <section id="p-world" role="tabpanel" aria-labelledby="t-world">
+    <p class="eyebrow">第一展廳</p>
+    <h1>同樣叫計程車，世界各地差很多</h1>
+    <p class="lead">台灣是黃色、日本的門會自己開、紐約要給小費、倫敦司機要背幾萬條街。出國搭車前看一下，比較不會尷尬。</p>
+    <div id="exhibits"></div>
+
+    <section class="card">
+      <p class="eyebrow">一張表看懂</p>
+      <h2>出國搭車速查</h2>
+      <table class="cmp">
+        <thead><tr><th>地方</th><th>車身</th><th>空車怎麼看</th><th>小費</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+      <p class="note">展覽內容是一般情況的概略整理，各地的車色、費率和習慣都會變，實際以當地規定為準。</p>
+    </section>
+
+    <div class="cta">
+      <p>看完別人的，回來玩玩我們自己的。<br><b>手機變成台灣小黃的跳表</b>：空車燈、嗶聲、語音、收據都有。</p>
+      <a class="btn primary" href="./">打開台灣跳表</a>
+    </div>
+  </section>
+
+  <!-- ═══════════ 遊戲：小黃大亨 ═══════════ -->
+  <section id="p-game" role="tabpanel" aria-labelledby="t-game" hidden>
+    <p class="eyebrow">第二展廳 · 互動遊戲</p>
+    <h1>小黃大亨：跑一班夜車</h1>
+    <p class="lead">在城市裡接客、照台灣跳表規則收錢，紅燈要停。一班 150 秒，看你能賺多少。</p>
+
+    <div class="game" id="game">
+      <div class="hud">
+        <div><span>車資 元</span><b id="hFare">--</b></div>
+        <div><span>里程 km</span><b id="hKm">0.00</b></div>
+        <div class="money"><span>營收</span><b id="hRev">0</b></div>
+        <div><span>剩餘</span><b id="hTime">150</b></div>
+      </div>
+      <div class="ticker" id="ticker">按「開始上班」出車</div>
+      <canvas id="city" aria-label="遊戲畫面：城市地圖" role="img"></canvas>
+      <div class="pad" id="pad" aria-label="方向鍵">
+        <button class="up" data-d="up" aria-label="上"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button class="left" data-d="left" aria-label="左"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="down" data-d="down" aria-label="下"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="right" data-d="right" aria-label="右"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+
+      <div class="overlay" id="ovStart">
+        <div class="panel">
+          <h2>小黃大亨</h2>
+          <p class="sub">NIGHT SHIFT</p>
+          <ul>
+            <li>按住方向鍵（或手指按住地圖上想去的方向）開車，放開就停。</li>
+            <li>開到<b>舉手的乘客</b>旁邊就會上車，跳表開始走。</li>
+            <li>把乘客送到<b>橘色圈圈</b>的目的地，照台北費率收錢。</li>
+            <li>停車等紅燈會算<b>延滯</b>；闖紅燈罰 <b>1,800 元</b>。</li>
+            <li>送得快會拿好評，乘客心情好可能說「不用找了」。</li>
+          </ul>
+          <div class="row"><button class="btn primary" id="btnStart">開始上班</button></div>
+        </div>
+      </div>
+      <div class="overlay" id="ovEnd" hidden>
+        <div class="panel">
+          <h2>收班</h2>
+          <p class="sub">SHIFT REPORT</p>
+          <p class="rank" id="rRank"></p>
+          <div class="result">
+            <div><span>本班營收</span><b id="rRev"></b></div>
+            <div><span>載客</span><b id="rTrips"></b></div>
+            <div><span>平均評價</span><b id="rStars"></b></div>
+            <div><span>罰單</span><b id="rFines"></b></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="btnAgain">再跑一班</button>
+            <a class="btn" href="./">換真的跳表</a>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="ovPause" hidden>
+        <div class="panel"><h2>休息一下</h2><p>切到別的地方時遊戲會暫停。</p><div class="row"><button class="btn primary" id="btnResume">繼續開車</button></div></div>
+      </div>
+    </div>
+    <div class="gtools">
+      <span>電腦可用方向鍵或 WASD</span>
+      <button id="btnMute" type="button" aria-pressed="false">聲音：開</button>
+    </div>
+
+    <div class="cta">
+      <p>遊戲裡的跳表規則跟真的一樣。<br>下次載朋友，<b>用手機開真的跳表</b>給他們看。</p>
+      <a class="btn primary" href="./">打開台灣跳表</a>
+    </div>
+  </section>
+
+  <!-- ═══════════ 跳表怎麼算 ═══════════ -->
+  <section id="p-meter" role="tabpanel" aria-labelledby="t-meter" hidden>
+    <p class="eyebrow">第三展廳</p>
+    <h1>台灣的跳表，到底怎麼跳？</h1>
+    <p class="lead">台灣小黃的車資由三塊組成：起程、續程、延滯，深夜再加一筆。拉拉看下面的滑桿就懂了（以台北・新北・基隆費率為例）。</p>
+
+    <section class="card calc">
+      <p class="eyebrow">試算</p>
+      <h2>坐這樣大概多少錢</h2>
+      <label for="cKm">坐多遠<output id="oKm"></output></label>
+      <input type="range" id="cKm" min="0" max="15" step="0.1" value="3">
+      <label for="cIdle">塞車、等紅燈累計<output id="oIdle"></output></label>
+      <input type="range" id="cIdle" min="0" max="20" step="1" value="3">
+      <label for="cNight" style="justify-content:flex-start;gap:8px"><input type="checkbox" id="cNight"> 深夜 23:00–06:00 搭車</label>
+      <div class="ledbox"><span>車資 元</span><b id="cFare">0</b></div>
+      <ul class="breakdown" id="cBreak"></ul>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">名詞解釋</p>
+      <h2>跳表上的那些字</h2>
+      <ul>
+        <li><b>起程（起跳）</b>：一上車就收的錢，台北是 85 元，包含前 1.25 公里。</li>
+        <li><b>續程</b>：超過起程距離後，每多 200 公尺跳 5 元。表會「跳」，名字就是這樣來的。</li>
+        <li><b>延滯</b>：車子停著或開很慢（塞車、等紅燈）時改用時間算，台北是每累計 60 秒跳 5 元。</li>
+        <li><b>夜間加成</b>：深夜搭車另外加收。北北基、台中是每趟加 20 元，台南、高雄是車資加兩成，各縣市不一樣。</li>
+        <li><b>春節加成</b>：過年期間各縣市會另外公告加成，所以過年搭車會比平常貴。</li>
+        <li><b>空車燈</b>：擋風玻璃上的紅色「空車」亮著，代表可以招手；熄了就是有人坐。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">歷史</p>
+      <h2>計程錶的一百多年</h2>
+      <ol class="timeline">
+        <li><time>1891</time>德國人威廉・布倫（Wilhelm Bruhn）發明計程錶（taximeter），可以依距離自動算車資。</li>
+        <li><time>1897</time>德國斯圖加特出現裝了計程錶的汽油計程車，被認為是第一台現代計程車。</li>
+        <li><time>TAXI</time>英文的 taxi 就是 taximeter 的簡寫；cab 則來自更早的馬車 cabriolet。</li>
+        <li><time>1907</time>紐約出現第一批裝計程錶的汽車計程車，從此不用再跟車夫討價還價。</li>
+        <li><time>1915</time>芝加哥的 Yellow Cab 公司把車漆成黃色，因為黃色在路上最顯眼，後來黃色成了很多地方計程車的代表色。</li>
+        <li><time>FLAG</time>早期的機械錶有一支小旗子：旗子立起來是空車，壓下去就開始計費。英文的起跳價叫 flag fall，就是「旗子放下」。台灣擋風玻璃上的「空車」燈，做的是一樣的事。</li>
+      </ol>
+    </section>
+
+    <div class="cta">
+      <p>原理懂了，<b>直接用手機跳一趟</b>。<br>GPS 量里程、停車算延滯，跟車上的表同一套規則。</p>
+      <a class="btn primary" href="./">打開台灣跳表</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>計程車博物館是 <a href="./">台灣計程車跳表</a> 的附設展館。跟跳表一樣，這一頁不連網路、不存任何資料，遊戲分數關掉就沒了。</p>
+    <p>原始碼在 <a href="https://github.com/stwater20/taxi" rel="noopener noreferrer">GitHub</a>，展覽內容有錯歡迎<a href="https://github.com/stwater20/taxi/issues" rel="noopener noreferrer">留言指正</a>。</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+/* ══════════════ 分頁 ══════════════ */
+const TABS = ["world", "game", "meter"];
+function showTab(name, push) {
+  if (!TABS.includes(name)) name = "world";
+  for (const t of TABS) {
+    const on = t === name;
+    $("t-" + t).setAttribute("aria-selected", on ? "true" : "false");
+    $("t-" + t).tabIndex = on ? 0 : -1;
+    $("p-" + t).hidden = !on;
+  }
+  if (push && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  if (name === "game") resizeGame(); else if (G.state === "play") pauseGame();
+}
+for (const t of TABS) $("t-" + t).addEventListener("click", () => { showTab(t, true); });
+document.querySelector(".tabs").addEventListener("keydown", (e) => {
+  const i = TABS.findIndex((t) => $("t-" + t).getAttribute("aria-selected") === "true");
+  let n = -1;
+  if (e.key === "ArrowRight") n = (i + 1) % 3; else if (e.key === "ArrowLeft") n = (i + 2) % 3;
+  if (n >= 0) { e.preventDefault(); showTab(TABS[n], true); $("t-" + TABS[n]).focus(); }
+});
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+
+/* ══════════════ 展廳資料 ══════════════ */
+// body：車身顏色；roof：車頂燈顏色；shape：sedan / cab（倫敦黑頭車）/ tall（日本 JPN TAXI 那種高車頂）
+const EXHIBITS = [
+  { name:"台灣", en:"TAIWAN", home:true, body:"#FFD400", roof:"#FFFFFF", shape:"sedan",
+    color:"統一漆成黃色，大家叫它「小黃」", vacant:"擋風玻璃上的紅色「空車」燈亮著", tip:"不用給", short:"黃色",
+    facts:[["招車","路邊招手，或用電話、App 叫車"],["計費","起程＋續程跳表，停車或龜速時改算延滯；深夜、春節另有加成"],["司機","要考取計程車駕駛人執業登記證才能開"]],
+    fun:"「跳表」這個說法，就是因為每多走 200 公尺，表上的數字會啪一聲跳 5 元。" },
+  { name:"日本", en:"JAPAN", body:"#1F2A44", roof:"#F2C94C", shape:"tall",
+    color:"各家公司顏色不同，東京常見深藍色的 JPN TAXI", vacant:"紅字「空車」；載客中會改成「賃走」", tip:"不用給", short:"各家不同",
+    facts:[["上車","後座左門由司機遙控開關，不要自己用力關門"],["計費","跳表；東京起跳約 500 日圓，深夜加成"],["服務","白手套、蕾絲椅套是很多人的經典印象"]],
+    fun:"台灣擋風玻璃的「空車」燈，跟日本用的是同樣兩個字。" },
+  { name:"香港", en:"HONG KONG", body:"#D7262E", roof:"#FFFFFF", shape:"sedan",
+    color:"用顏色分區：紅色市區、綠色新界、藍色大嶼山", vacant:"車頂燈或擋風玻璃的「空車」牌", tip:"通常湊整數就好", short:"紅、綠、藍",
+    facts:[["分區","綠色只能在新界、藍色只能在大嶼山營業，紅色大部分地方都能去"],["計費","跳表；放後車廂的行李、過隧道的費用另外算"],["車款","長年以 Toyota Crown Comfort 為代表，近年換成油電車"]],
+    fun:"在香港搭車過海底隧道，乘客通常要付隧道費，有些還要付司機回程的那一段。" },
+  { name:"紐約", en:"NEW YORK", body:"#F7B500", roof:"#F2F2F2", shape:"sedan",
+    color:"黃色，跟台灣一樣好認", vacant:"車頂號碼燈亮著＝空車", tip:"15%～20% 以上是常態", short:"黃色",
+    facts:[["招車","路邊招手；機場有排班"],["計費","跳表加各種附加費，後座螢幕可以直接刷卡"],["牌照","營業牌照（medallion）數量有限，最高峰曾被炒到超過一百萬美元"]],
+    fun:"後座螢幕刷卡時會直接跳出 20%、25%、30% 的小費按鈕，不給要自己選。" },
+  { name:"倫敦", en:"LONDON", body:"#16181B", roof:"#F2A900", shape:"cab",
+    color:"經典的黑色 black cab（現在也有彩繪廣告車）", vacant:"車頂黃色 TAXI 燈亮著＝空車", tip:"約一成，或湊整數", short:"黑色",
+    facts:[["司機","要通過 The Knowledge 考試：背下市中心方圓 6 英里內約 25,000 條街，平均要念 3 到 4 年"],["車款","迴轉半徑非常小，窄街也能原地掉頭；新車多是電動車"],["空間","後座很寬，輪椅可以直接推上車"]],
+    fun:"倫敦司機考 The Knowledge 時，要騎著機車把考試路線一條一條跑過、背起來。" },
+  { name:"首爾", en:"SEOUL", body:"#F28A2E", roof:"#FFFFFF", shape:"sedan",
+    color:"一般計程車常見橘色或銀白色；黑色的是「模範計程車」", vacant:"擋風玻璃的紅色「빈차（空車）」燈", tip:"不用給", short:"橘、白、黑",
+    facts:[["分級","黑色模範計程車比較貴，但車更好、服務更講究"],["計費","跳表；深夜有加成"],["叫車","用 App 叫車非常普遍"]],
+    fun:"韓文的「빈차」意思就是空車，連燈的位置都跟台灣差不多。" },
+  { name:"曼谷", en:"BANGKOK", body:"#EC4C8C", roof:"#F2F2F2", shape:"sedan",
+    color:"超鮮豔：粉紅、綠黃雙色、橘色都有", vacant:"擋風玻璃旁的紅燈亮著", tip:"湊整數", short:"粉紅等多色",
+    facts:[["車頂","寫著 TAXI-METER，代表照表收費"],["提醒","上車先確認司機會按表，不要先講好價錢"],["塞車","市區很塞，延滯會跳得很兇"]],
+    fun:"曼谷計程車的顏色一部分是看車行，一部分是看車是車行的還是司機自己的。" },
+  { name:"德國", en:"GERMANY", body:"#EDE3C6", roof:"#FFD400", shape:"sedan",
+    color:"傳統上統一漆成象牙色（淡米色）", vacant:"車頂 TAXI 燈亮著", tip:"約一成或湊整數", short:"象牙色",
+    facts:[["車款","賓士是最常見的計程車"],["計費","跳表，起跳和每公里價格由各城市自己定"],["歷史","計程錶就是德國人發明的"]],
+    fun:"走在德國街上看到一整排米色賓士，那就是計程車招呼站。" },
+  { name:"杜拜", en:"DUBAI", body:"#E8DDC0", roof:"#E8447A", shape:"sedan",
+    color:"米色車身，車頂顏色代表不同公司", vacant:"車頂燈亮著", tip:"湊整數", short:"米色＋彩色車頂",
+    facts:[["女性專用","粉紅色車頂的計程車由女性司機駕駛，只載女性和家庭"],["計費","跳表；機場出發的起跳比較高"],["叫車","路邊、排班、App 都可以"]],
+    fun:"杜拜有些計程車是豪華車款，價格也跟著豪華。" },
+  { name:"新加坡", en:"SINGAPORE", body:"#1C6FD1", roof:"#FFFFFF", shape:"sedan",
+    color:"各公司自己的顏色，藍色最常見", vacant:"車頂燈顯示 TAXI（綠燈）", tip:"不用給", short:"各家不同",
+    facts:[["附加費","尖峰時段、午夜、進市中心、機場都有各自的附加費"],["計費","跳表或 App 定價"],["秩序","市區很多地方只能在招呼站上下車"]],
+    fun:"新加坡的車資明細常常比車資本身還長，因為附加費實在太多種。" }
+];
+
+function carSvg(e) {
+  const b = e.body, r = e.roof;
+  let body;
+  if (e.shape === "cab") {
+    body = `<path d="M8 38 L10 24 Q12 14 24 13 L62 13 Q74 14 78 24 L88 28 Q92 30 92 38 Z" fill="${b}" stroke="#3A3F47" stroke-width="1.2"/>
+      <path d="M18 24 Q20 17 28 17 L44 17 L44 25 Z M48 17 L62 17 Q70 18 73 25 L48 25 Z" fill="#9FB4C9" opacity=".75"/>`;
+  } else if (e.shape === "tall") {
+    body = `<path d="M6 38 L8 26 Q10 13 24 12 L64 12 Q76 13 80 26 L90 29 Q93 31 93 38 Z" fill="${b}" stroke="#3A3F47" stroke-width="1.2"/>
+      <path d="M16 26 Q18 16 26 16 L46 16 L46 26 Z M50 16 L64 16 Q72 17 75 26 L50 26 Z" fill="#9FB4C9" opacity=".75"/>`;
+  } else {
+    body = `<path d="M4 38 L6 30 Q8 26 18 25 L26 17 Q30 14 38 14 L60 14 Q68 14 72 19 L78 25 Q90 26 94 30 L95 38 Z" fill="${b}" stroke="#3A3F47" stroke-width="1.2"/>
+      <path d="M29 24 L36 18 L48 18 L48 24 Z M52 18 L62 18 Q66 18 69 21 L72 24 L52 24 Z" fill="#9FB4C9" opacity=".75"/>`;
+  }
+  return `<svg class="car" viewBox="0 0 100 56" aria-hidden="true">
+    <ellipse cx="50" cy="50" rx="44" ry="3" fill="#000" opacity=".5"/>
+    <rect x="40" y="${e.shape === "sedan" ? 8 : 6}" width="18" height="6" rx="2" fill="${r}" stroke="#3A3F47" stroke-width=".8"/>
+    ${body}
+    <circle cx="25" cy="40" r="7" fill="#15171A" stroke="#555" stroke-width="2"/><circle cx="75" cy="40" r="7" fill="#15171A" stroke="#555" stroke-width="2"/>
+  </svg>`;
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+$("exhibits").innerHTML = EXHIBITS.map((e) => `
+  <article class="card exhibit${e.home ? " home" : ""}">
+    <div class="head">${carSvg(e)}<h2>${esc(e.name)}<span class="tag">${esc(e.en)}</span></h2></div>
+    <div>
+      <dl class="facts">
+        <dt>車身</dt><dd>${esc(e.color)}</dd>
+        <dt>空車</dt><dd>${esc(e.vacant)}</dd>
+        <dt>小費</dt><dd>${esc(e.tip)}</dd>
+        ${e.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
+      </dl>
+      <p class="fun">${esc(e.fun)}</p>
+    </div>
+  </article>`).join("");
+$("cmpBody").innerHTML = EXHIBITS.map((e) =>
+  `<tr><td>${esc(e.name)}</td><td>${esc(e.short)}</td><td>${esc(e.vacant.replace(/（.*?）/, ""))}</td><td class="${e.tip === "不用給" ? "" : "yes"}">${esc(e.tip)}</td></tr>`).join("");
+
+/* ══════════════ 跳表試算（跟主程式同一套公式，台北費率） ══════════════ */
+const RATE = { base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20 };
+function fareOf(meters, idleSec, night) {
+  const stepUnits = Math.ceil(Math.max(0, meters - RATE.baseDist) / RATE.stepDist);
+  const waitUnits = Math.floor(idleSec / RATE.waitSec);
+  const stepFee = stepUnits * RATE.step, waitFee = waitUnits * RATE.wait;
+  const nightFee = night ? RATE.night : 0;
+  return { stepUnits, waitUnits, stepFee, waitFee, nightFee, total: RATE.base + stepFee + waitFee + nightFee };
+}
+function calc() {
+  const km = +$("cKm").value, min = +$("cIdle").value, night = $("cNight").checked;
+  const f = fareOf(km * 1000, min * 60, night);
+  $("oKm").textContent = km.toFixed(1) + " 公里";
+  $("oIdle").textContent = min + " 分鐘";
+  $("cFare").textContent = f.total;
+  $("cBreak").innerHTML =
+    `<li><span>起程（含 1.25 公里）</span><b>${RATE.base} 元</b></li>` +
+    `<li><span>續程 ${f.stepUnits} 跳 × 5 元</span><b>${f.stepFee} 元</b></li>` +
+    `<li><span>延滯 ${f.waitUnits} 跳 × 5 元</span><b>${f.waitFee} 元</b></li>` +
+    (night ? `<li><span>夜間加成</span><b>${f.nightFee} 元</b></li>` : "");
+}
+for (const id of ["cKm", "cIdle", "cNight"]) $(id).addEventListener("input", calc);
+calc();
+
+/* ══════════════ 音效（Web Audio 合成，不載入任何檔案） ══════════════ */
+let actx = null, muted = false;
+function audio() {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+  if (actx && actx.state !== "running") actx.resume();
+  return actx;
+}
+function tone(freq, dur, type, vol, delay) {
+  if (muted) return;
+  const c = audio(); if (!c) return;
+  const t = c.currentTime + (delay || 0);
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || "square"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+const sfx = {
+  jump: () => tone(1760, 0.07, "square", 0.05),
+  pick: () => { tone(880, 0.09, "sine", 0.12); tone(1320, 0.12, "sine", 0.12, 0.1); },
+  drop: () => { tone(1320, 0.08, "square", 0.06); tone(1760, 0.08, "square", 0.06, 0.1); tone(2093, 0.14, "square", 0.06, 0.2); },
+  fine: () => { tone(220, 0.25, "sawtooth", 0.1); tone(180, 0.3, "sawtooth", 0.1, 0.22); },
+  lost: () => tone(300, 0.2, "triangle", 0.1)
+};
+$("btnMute").addEventListener("click", () => {
+  muted = !muted;
+  $("btnMute").textContent = "聲音：" + (muted ? "關" : "開");
+  $("btnMute").setAttribute("aria-pressed", muted ? "true" : "false");
+});
+
+/* ══════════════ 遊戲：小黃大亨 ══════════════ */
+const SHIFT = 150;          // 一班幾秒（真實時間）
+const BLOCK_M = 250;        // 一個街廓 = 250 公尺
+const SPEED = 1.7;          // 每秒走幾個街廓
+const TIME_WARP = 10;       // 停車時，遊戲裡的時間跑 10 倍（延滯才看得到）
+const PATIENCE = 30;        // 乘客最多等幾秒
+const FINE = 1800;          // 闖紅燈罰款
+const LANDMARKS = ["車站", "夜市", "醫院", "大學", "百貨", "廟口", "公園", "捷運站", "市政府", "球場"];
+const LINES = {
+  "車站":["趕高鐵，麻煩快一點！","到車站，謝謝。"], "夜市":["肚子好餓，去夜市！","夜市，我要去排雞排。"],
+  "醫院":["醫院，掛號快截止了。","麻煩到醫院急診。"], "大學":["學校，要考期末考了…","到大學側門就好。"],
+  "百貨":["去百貨，週年慶最後一天！","百貨公司，謝謝。"], "廟口":["廟口，去拜拜。","到廟口，我請你吃肉圓。"],
+  "公園":["公園，去跑步。","到公園門口就好。"], "捷運站":["捷運站，轉車。","最近的捷運站，謝謝。"],
+  "市政府":["市政府，去辦事。","市府，要遲到了。"], "球場":["球場！今天有比賽！","去看球，快快快！"]
+};
+
+const G = {
+  state: "idle", W: 5, H: 7, t: 0, left: SHIFT,
+  car: null, waiting: [], ride: null, lights: [], marks: [],
+  rev: 0, trips: 0, stars: [], fines: 0, lost: 0, spawnIn: 0, flash: null, lastFrame: 0
+};
+const cv = $("city"), cx = cv.getContext("2d");
+let scale = 60, ox = 0, oy = 0, dpr = 1;
+
+function resizeGame() {
+  const wrap = $("game");
+  if (!wrap.clientWidth) return;
+  if (G.state === "idle" || G.state === "over") {
+    // 橫的螢幕用橫的地圖
+    const landscape = window.innerWidth > window.innerHeight && window.innerHeight < 600;
+    G.W = landscape ? 8 : 5; G.H = landscape ? 4 : 7;
+  }
+  const side = getComputedStyle(wrap).display === "grid";   // 橫放時方向鍵在右邊
+  const w = side ? wrap.clientWidth - $("pad").offsetWidth : wrap.clientWidth;
+  const hudH = wrap.querySelector(".hud").offsetHeight + $("ticker").offsetHeight + (side ? 0 : $("pad").offsetHeight);
+  const tabsH = document.querySelector(".tabs").offsetHeight;
+  const maxH = Math.max(200, window.innerHeight - hudH - tabsH - 20);
+  let s = Math.min(w / (G.W + 0.7), maxH / (G.H + 0.7));
+  s = Math.max(30, Math.floor(s));
+  const ch = Math.round(s * (G.H + 0.7));
+  dpr = Math.min(3, window.devicePixelRatio || 1);
+  cv.style.height = ch + "px"; cv.style.width = w + "px";
+  cv.width = Math.round(w * dpr); cv.height = Math.round(ch * dpr);
+  scale = s; ox = (w - s * G.W) / 2; oy = s * 0.35;
+  draw();
+}
+window.addEventListener("resize", resizeGame);
+
+const rnd = (n) => Math.floor(Math.random() * n);
+const isInt = (v) => Math.abs(v - Math.round(v)) < 1e-6;
+const manh = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+
+function newGame() {
+  resizeGame();
+  const W = G.W, H = G.H;
+  G.car = { x: Math.floor(W / 2), y: Math.floor(H / 2), dir: null, face: { dx: 1, dy: 0 }, moving: false };
+  G.waiting = []; G.ride = null; G.rev = 0; G.trips = 0; G.stars = []; G.fines = 0; G.lost = 0;
+  G.left = SHIFT; G.t = 0; G.spawnIn = 0.5; G.flash = null;
+  // 地標放在不同的街廓
+  const cells = [];
+  for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) cells.push({ i, j });
+  cells.sort(() => Math.random() - 0.5);
+  const n = Math.min(LANDMARKS.length, Math.floor(W * H * 0.32));
+  G.marks = cells.slice(0, n).map((c, k) => ({ ...c, name: LANDMARKS[k] }));
+  // 號誌：內部路口約三成有紅綠燈
+  G.lights = [];
+  for (let x = 1; x < W; x++) for (let y = 1; y < H; y++)
+    if (Math.random() < 0.3) G.lights.push({ x, y, off: Math.random() * 8, cool: 0 });
+  for (let i = 0; i < 2; i++) spawnPassenger();
+  setTicker("出車了！找<b>舉手的乘客</b>載客。");
+  G.state = "play"; G.lastFrame = performance.now();
+  $("game").scrollIntoView({ block: "start", behavior: "smooth" });
+  $("ovStart").hidden = true; $("ovEnd").hidden = true; $("ovPause").hidden = true;
+  updateHud();
+  requestAnimationFrame(loop);
+}
+
+// 號誌週期 8 秒：0–3.2 東西向綠、3.2–4 黃，4–7.2 南北向綠、7.2–8 黃
+function lightPhase(L) { return (G.t + L.off) % 8; }
+function lightColor(L, horizontal) {
+  const p = lightPhase(L);
+  if (horizontal) return p < 3.2 ? "g" : p < 4 ? "y" : "r";
+  return p >= 4 && p < 7.2 ? "g" : p >= 7.2 ? "y" : "r";
+}
+const lightAt = (x, y) => G.lights.find((L) => L.x === x && L.y === y);
+
+function roadPoint() {
+  // 路段中點：橫的 (i+0.5, j) 或直的 (i, j+0.5)
+  if (Math.random() < 0.5) return { x: rnd(G.W) + 0.5, y: rnd(G.H + 1) };
+  return { x: rnd(G.W + 1), y: rnd(G.H) + 0.5 };
+}
+function spawnPassenger() {
+  for (let tries = 0; tries < 30; tries++) {
+    const p = roadPoint();
+    if (G.car && manh(p, G.car) < 2) continue;
+    if (G.waiting.some((w) => manh(w, p) < 1.5)) continue;
+    if (G.ride && manh(G.ride.drop, p) < 1) continue;
+    G.waiting.push({ ...p, wait: 0, mood: rnd(3) });
+    return;
+  }
+}
+function pickDestination(from) {
+  const opts = [];
+  for (const m of G.marks) {
+    const sides = [{ x: m.i + 0.5, y: m.j }, { x: m.i + 0.5, y: m.j + 1 }, { x: m.i, y: m.j + 0.5 }, { x: m.i + 1, y: m.j + 0.5 }];
+    for (const s of sides) if (manh(s, from) >= 3) opts.push({ ...s, name: m.name, mark: m });
+  }
+  if (!opts.length) return null;
+  return opts[rnd(opts.length)];
+}
+
+/* ── 操作 ───────────────────── */
+const DIRS = { up: { dx: 0, dy: -1 }, down: { dx: 0, dy: 1 }, left: { dx: -1, dy: 0 }, right: { dx: 1, dy: 0 } };
+const held = [];               // 正在按住的方向（最後按的優先）
+let touchPt = null;            // 手指在地圖上的位置（街廓座標）
+function press(d) { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); held.push(d); padState(); }
+function release(d) { const i = held.indexOf(d); if (i >= 0) held.splice(i, 1); padState(); }
+function padState() { for (const b of $("pad").querySelectorAll("button")) b.classList.toggle("on", held.includes(b.dataset.d)); }
+const KEYS = { ArrowUp:"up", ArrowDown:"down", ArrowLeft:"left", ArrowRight:"right", w:"up", s:"down", a:"left", d:"right", W:"up", S:"down", A:"left", D:"right" };
+window.addEventListener("keydown", (e) => {
+  if ($("p-game").hidden || G.state !== "play") return;
+  const d = KEYS[e.key]; if (!d) return;
+  e.preventDefault(); press(d);
+});
+window.addEventListener("keyup", (e) => { const d = KEYS[e.key]; if (d) release(d); });
+for (const b of $("pad").querySelectorAll("button")) {
+  const d = b.dataset.d;
+  b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.setPointerCapture && b.setPointerCapture(e.pointerId); audio(); press(d); });
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(ev, () => release(d));
+  b.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+function toWorld(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left - ox) / scale, y: (e.clientY - r.top - oy) / scale };
+}
+cv.addEventListener("pointerdown", (e) => { if (G.state !== "play") return; e.preventDefault(); cv.setPointerCapture(e.pointerId); audio(); touchPt = toWorld(e); });
+cv.addEventListener("pointermove", (e) => { if (touchPt) touchPt = toWorld(e); });
+for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) cv.addEventListener(ev, () => { touchPt = null; });
+
+function wantDir() {
+  if (held.length) return DIRS[held[held.length - 1]];
+  if (!touchPt) return null;
+  const c = G.car, dx = touchPt.x - c.x, dy = touchPt.y - c.y;
+  if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) return null;
+  const atNode = isInt(c.x) && isInt(c.y);
+  const horiz = Math.abs(dx) >= Math.abs(dy);
+  let d = horiz ? { dx: Math.sign(dx), dy: 0 } : { dx: 0, dy: Math.sign(dy) };
+  if (atNode && !canGo(c.x, c.y, d)) d = horiz ? { dx: 0, dy: Math.sign(dy) || 1 } : { dx: Math.sign(dx) || 1, dy: 0 };
+  return d;
+}
+function canGo(x, y, d) {
+  const nx = x + d.dx, ny = y + d.dy;
+  return nx >= 0 && nx <= G.W && ny >= 0 && ny <= G.H;
+}
+
+/* ── 移動：只能沿著馬路走，到路口才能轉彎 ───────────────────── */
+function drive(dt) {
+  const want = wantDir(), c = G.car;
+  if (!want) { c.moving = false; return 0; }
+  let r = SPEED * dt, moved = 0, guard = 0;
+  while (r > 1e-9 && guard++ < 8) {
+    let d;
+    if (isInt(c.x) && isInt(c.y)) {
+      c.x = Math.round(c.x); c.y = Math.round(c.y);
+      if (!canGo(c.x, c.y, want)) break;
+      d = want;
+    } else {
+      const alongX = isInt(c.y);
+      if ((alongX && want.dx) || (!alongX && want.dy)) d = want;
+      else d = c.dir;                    // 想轉彎：先開到下一個路口
+      if (!d || (alongX && !d.dx) || (!alongX && !d.dy)) break;
+    }
+    c.dir = d; c.face = d;
+    const cur = d.dx ? c.x : c.y, s = d.dx || d.dy;
+    const target = s > 0 ? Math.floor(cur + 1e-9) + 1 : Math.ceil(cur - 1e-9) - 1;
+    const toNext = Math.abs(target - cur);
+    const m = Math.min(r, toNext);
+    if (d.dx) c.x += s * m; else c.y += s * m;
+    r -= m; moved += m;
+    if (m >= toNext - 1e-9) { if (d.dx) c.x = target; else c.y = target; arrive(c.x, c.y, d); }
+  }
+  c.moving = moved > 0;
+  return moved;
+}
+function arrive(x, y, d) {
+  const L = lightAt(x, y);
+  if (!L || L.cool > 0) return;
+  if (lightColor(L, !!d.dx) === "r") {
+    L.cool = 3;
+    G.rev -= FINE; G.fines++;
+    if (G.ride) G.ride.fined = true;
+    flash("闖紅燈！罰 1,800 元", "#FF3B2A");
+    setTicker("📸 <b>被拍到闖紅燈</b>，罰款 1,800 元。紅燈要在路口前停下來。");
+    sfx.fine();
+    if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+  }
+}
+
+/* ── 遊戲迴圈 ───────────────────── */
+function loop(now) {
+  if (G.state !== "play") return;
+  const dt = Math.min(0.05, (now - G.lastFrame) / 1000);
+  G.lastFrame = now;
+  step(dt); draw();
+  requestAnimationFrame(loop);
+}
+function step(dt) {
+  G.t += dt; G.left -= dt;
+  for (const L of G.lights) if (L.cool > 0) L.cool -= dt;
+  const moved = drive(dt);
+  const c = G.car;
+
+  if (G.ride) {
+    const R = G.ride;
+    R.time += dt;
+    R.meters += moved * BLOCK_M;
+    if (!c.moving) R.idle += dt * TIME_WARP;
+    const f = fareOf(R.meters, R.idle, false).total;
+    if (f > R.fare) { R.fare = f; sfx.jump(); }
+    if (Math.hypot(c.x - R.drop.x, c.y - R.drop.y) < 0.16) dropOff();
+  } else {
+    const p = G.waiting.find((w) => Math.hypot(c.x - w.x, c.y - w.y) < 0.2);
+    if (p) pickUp(p);
+  }
+
+  for (const w of G.waiting) w.wait += dt;
+  const gone = G.waiting.filter((w) => w.wait >= PATIENCE);
+  if (gone.length) {
+    G.waiting = G.waiting.filter((w) => w.wait < PATIENCE);
+    G.lost += gone.length; sfx.lost();
+    if (!G.ride) setTicker("有位乘客等不到車，<b>改搭捷運</b>了。");
+  }
+  G.spawnIn -= dt;
+  if (G.spawnIn <= 0 && G.waiting.length < 3) { spawnPassenger(); G.spawnIn = 3 + Math.random() * 3; }
+  if (G.flash && (G.flash.t -= dt) <= 0) G.flash = null;
+  if (G.left <= 0) endGame();
+  updateHud();
+}
+function pickUp(p) {
+  G.waiting.splice(G.waiting.indexOf(p), 1);
+  const drop = pickDestination(p);
+  if (!drop) return;
+  const lines = LINES[drop.name] || ["麻煩到" + drop.name + "。"];
+  G.ride = { drop, meters: 0, idle: 0, time: 0, fare: RATE.base, best: manh(p, drop), fined: false };
+  setTicker("乘客：「" + lines[rnd(lines.length)] + "」→ 開到<b>橘色圈圈</b>（" + drop.name + "）");
+  sfx.pick();
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+function dropOff() {
+  const R = G.ride;
+  const expect = R.best / SPEED + 4;
+  const ratio = R.time / expect;
+  let stars = ratio <= 1.3 ? 5 : ratio <= 1.7 ? 4 : ratio <= 2.3 ? 3 : 2;
+  if (R.fined) stars = Math.max(1, stars - 2);
+  let pay = R.fare, msg;
+  if (stars === 5 && pay % 10 !== 0) { pay = Math.ceil(pay / 10) * 10; msg = "乘客：「" + pay + " 元，<b>不用找了！</b>」"; }
+  else if (stars >= 4) msg = "乘客：「謝謝司機，開得很穩。」";
+  else if (stars === 3) msg = "乘客：「嗯…有點繞路喔。」";
+  else msg = "乘客：「我要打 1999 客訴！」";
+  G.rev += pay; G.trips++; G.stars.push(stars);
+  flash("+" + pay + " 元　" + "★".repeat(stars), "#FFD400");
+  setTicker(msg + "　收 " + pay + " 元。找下一位乘客吧。");
+  G.ride = null; sfx.drop();
+  if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+}
+function flash(text, color) { G.flash = { text, color, t: 1.6 }; }
+function setTicker(html) { $("ticker").innerHTML = html; }
+function updateHud() {
+  const R = G.ride;
+  $("hFare").textContent = R ? R.fare : "空車";
+  $("hKm").textContent = ((R ? R.meters : 0) / 1000).toFixed(2);
+  $("hRev").textContent = G.rev.toLocaleString("zh-TW");
+  $("hTime").textContent = Math.max(0, Math.ceil(G.left));
+}
+function endGame() {
+  G.state = "over"; held.length = 0; touchPt = null; padState();
+  const avg = G.stars.length ? (G.stars.reduce((a, b) => a + b, 0) / G.stars.length) : 0;
+  $("rRev").textContent = G.rev.toLocaleString("zh-TW") + " 元";
+  $("rTrips").textContent = G.trips + " 趟";
+  $("rStars").textContent = avg ? avg.toFixed(1) + " ★" : "—";
+  $("rFines").textContent = G.fines + " 張";
+  let rank;
+  if (G.rev < 0) rank = "罰單比車資多……先去考駕照吧";
+  else if (G.rev < 400) rank = "菜鳥司機：路還不太熟";
+  else if (G.rev < 800) rank = "正港運將：熟門熟路";
+  else if (G.rev < 1300) rank = "排班之王：大家都想坐你的車";
+  else rank = "小黃大亨：可以買第二台車了";
+  $("rRank").textContent = rank;
+  $("ovEnd").hidden = false;
+  setTicker("收班了！本班營收 <b>" + G.rev.toLocaleString("zh-TW") + " 元</b>。");
+  draw();
+}
+function pauseGame() {
+  if (G.state !== "play") return;
+  G.state = "pause"; held.length = 0; touchPt = null; padState();
+  $("ovPause").hidden = false;
+}
+function resumeGame() {
+  if (G.state !== "pause") return;
+  G.state = "play"; $("ovPause").hidden = true; G.lastFrame = performance.now();
+  requestAnimationFrame(loop);
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) pauseGame(); });
+window.addEventListener("blur", () => { held.length = 0; padState(); });
+$("btnStart").addEventListener("click", () => { audio(); newGame(); });
+$("btnAgain").addEventListener("click", () => { audio(); newGame(); });
+$("btnResume").addEventListener("click", resumeGame);
+
+/* ── 畫面 ───────────────────── */
+function draw() {
+  const w = cv.width / dpr, h = cv.height / dpr, s = scale;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.fillStyle = "#0E1014"; cx.fillRect(0, 0, w, h);
+  const X = (gx) => ox + gx * s, Y = (gy) => oy + gy * s;
+  const rw = Math.max(10, s * 0.3);
+
+  // 馬路
+  cx.fillStyle = "#262A31";
+  cx.fillRect(X(0) - rw / 2, Y(0) - rw / 2, s * G.W + rw, s * G.H + rw);
+  // 街廓
+  for (let i = 0; i < G.W; i++) for (let j = 0; j < G.H; j++) {
+    const m = G.marks.find((k) => k.i === i && k.j === j);
+    const x = X(i) + rw / 2, y = Y(j) + rw / 2, bw = s - rw;
+    cx.fillStyle = m ? "#232733" : "#181B21";
+    roundRect(x, y, bw, bw, 6); cx.fill();
+    if (!m) { // 窗戶燈光
+      cx.fillStyle = "rgba(255,214,140,.10)";
+      const seed = (i * 7 + j * 13) % 5;
+      for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++)
+        if ((a + b + seed) % 3 !== 0) cx.fillRect(x + bw * (0.18 + a * 0.26), y + bw * (0.18 + b * 0.26), bw * 0.12, bw * 0.12);
+    } else {
+      const dest = G.ride && G.ride.drop.mark === m;
+      cx.fillStyle = dest ? "#FF8A1C" : "#AEB5C0";
+      cx.font = `800 ${Math.max(10, Math.min(15, bw * 0.24))}px ${getComputedStyle(document.body).fontFamily}`;
+      cx.textAlign = "center"; cx.textBaseline = "middle";
+      cx.fillText(m.name, x + bw / 2, y + bw / 2);
+    }
+  }
+  // 分隔線
+  cx.strokeStyle = "rgba(255,212,0,.18)"; cx.lineWidth = 1.2; cx.setLineDash([s * 0.08, s * 0.1]);
+  cx.beginPath();
+  for (let x = 0; x <= G.W; x++) { cx.moveTo(X(x), Y(0)); cx.lineTo(X(x), Y(G.H)); }
+  for (let y = 0; y <= G.H; y++) { cx.moveTo(X(0), Y(y)); cx.lineTo(X(G.W), Y(y)); }
+  cx.stroke(); cx.setLineDash([]);
+
+  // 紅綠燈：畫成路口四邊的停止線，東西向的線看東西向的燈，南北向的看南北向的燈
+  const COL = { g: "#36D27A", y: "#FFC23A", r: "#FF3B2A" };
+  for (const L of G.lights) {
+    const x = X(L.x), y = Y(L.y), e = rw / 2 + 2, half = rw * 0.42;
+    const h1 = COL[lightColor(L, true)], v1 = COL[lightColor(L, false)];
+    cx.shadowBlur = 8;
+    cx.fillStyle = h1; cx.shadowColor = h1;
+    if (L.x > 0) cx.fillRect(x - e - 3, y - half, 3, half * 2);
+    if (L.x < G.W) cx.fillRect(x + e, y - half, 3, half * 2);
+    cx.fillStyle = v1; cx.shadowColor = v1;
+    if (L.y > 0) cx.fillRect(x - half, y - e - 3, half * 2, 3);
+    if (L.y < G.H) cx.fillRect(x - half, y + e, half * 2, 3);
+    cx.shadowBlur = 0;
+  }
+
+  const pulse = 0.5 + 0.5 * Math.sin(G.t * 5);
+  // 目的地
+  if (G.ride) {
+    const d = G.ride.drop, x = X(d.x), y = Y(d.y);
+    cx.strokeStyle = "#FF8A1C"; cx.lineWidth = 3;
+    cx.globalAlpha = 0.5 + pulse * 0.5;
+    cx.beginPath(); cx.arc(x, y, rw * (0.55 + pulse * 0.25), 0, Math.PI * 2); cx.stroke();
+    cx.globalAlpha = 1;
+    cx.fillStyle = "#FF8A1C"; cx.beginPath(); cx.arc(x, y, 4, 0, Math.PI * 2); cx.fill();
+  }
+  // 等車的乘客：外圈是剩下的耐心
+  for (const p of G.waiting) {
+    const x = X(p.x), y = Y(p.y), left = 1 - p.wait / PATIENCE;
+    cx.strokeStyle = left > 0.35 ? "#36D27A" : "#FF5A3C"; cx.lineWidth = 3;
+    cx.beginPath(); cx.arc(x, y, rw * 0.62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); cx.stroke();
+    cx.fillStyle = "#ECEEF1";
+    cx.beginPath(); cx.arc(x, y - rw * 0.16, rw * 0.13, 0, Math.PI * 2); cx.fill();   // 頭
+    cx.fillRect(x - rw * 0.11, y - rw * 0.02, rw * 0.22, rw * 0.3);                  // 身體
+    cx.strokeStyle = "#ECEEF1"; cx.lineWidth = 2.2;                                   // 舉手
+    cx.beginPath(); cx.moveTo(x + rw * 0.1, y); cx.lineTo(x + rw * 0.26, y - rw * (0.3 + 0.08 * pulse)); cx.stroke();
+  }
+  // 小黃
+  if (G.car) {
+    const c = G.car, x = X(c.x), y = Y(c.y);
+    const ang = Math.atan2(c.face.dy, c.face.dx);
+    const L = rw * 1.25, Wd = rw * 0.72;
+    cx.save(); cx.translate(x, y); cx.rotate(ang);
+    cx.fillStyle = "rgba(0,0,0,.45)"; roundRect(-L / 2 + 2, -Wd / 2 + 3, L, Wd, 5); cx.fill();
+    cx.fillStyle = "#FFD400"; roundRect(-L / 2, -Wd / 2, L, Wd, 5); cx.fill();
+    cx.fillStyle = "#1A1D22";
+    roundRect(L * 0.08, -Wd * 0.38, L * 0.2, Wd * 0.76, 2); cx.fill();   // 擋風玻璃
+    roundRect(-L * 0.38, -Wd * 0.34, L * 0.14, Wd * 0.68, 2); cx.fill(); // 後窗
+    cx.fillStyle = "#FFFFFF"; roundRect(-L * 0.12, -Wd * 0.2, L * 0.16, Wd * 0.4, 2); cx.fill(); // 車頂燈
+    if (!G.ride) { cx.fillStyle = "#FF3B2A"; cx.shadowColor = "#FF3B2A"; cx.shadowBlur = 8; cx.fillRect(L * 0.2, Wd * 0.08, L * 0.07, Wd * 0.24); cx.shadowBlur = 0; } // 空車燈
+    cx.fillStyle = "#FFF6C8"; cx.fillRect(L / 2 - 3, -Wd / 2 + 2, 3, 4); cx.fillRect(L / 2 - 3, Wd / 2 - 6, 3, 4); // 大燈
+    cx.restore();
+  }
+  // 提示字
+  if (G.flash) {
+    cx.globalAlpha = Math.min(1, G.flash.t);
+    cx.font = `900 ${Math.max(16, s * 0.34)}px ${getComputedStyle(document.body).fontFamily}`;
+    cx.textAlign = "center"; cx.textBaseline = "middle";
+    cx.lineWidth = 5; cx.strokeStyle = "rgba(0,0,0,.8)";
+    const fy = oy + s * G.H * 0.18 - (1.6 - G.flash.t) * 14;
+    cx.strokeText(G.flash.text, w / 2, fy);
+    cx.fillStyle = G.flash.color; cx.fillText(G.flash.text, w / 2, fy);
+    cx.globalAlpha = 1;
+  }
+}
+function roundRect(x, y, w, h, r) {
+  cx.beginPath();
+  cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r);
+  cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath();
+}
+
+showTab(location.hash.slice(1));
+resizeGame();
+</script>
+</body>
+</html>

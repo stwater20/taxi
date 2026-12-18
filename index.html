@@ -66,6 +66,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
   transition:background .15s,color .15s;
 }
 .iconbtn:hover{color:var(--text);background:var(--surface-2)}
+a.iconbtn{text-decoration:none}
+.promo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.promo>svg:first-child{width:44px;height:44px;flex:none}
+.promo b{display:block;font-size:15px;font-weight:800;letter-spacing:.06em}
+.promo em{display:block;font-style:normal;font-size:12px;color:var(--text-2);line-height:1.55;margin-top:2px}
+.promo .i{margin-left:auto;color:var(--text-3);flex:none}
+.promo:hover{background:var(--surface-2)}
+.promo:focus-visible{outline:2px solid var(--taxi);outline-offset:2px}
 .iconbtn:focus-visible{outline:2px solid var(--taxi);outline-offset:2px}
 
 /* ── 擋風玻璃的「空車」燈：紅色點陣 LED ─────── */
@@ -405,6 +413,9 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FFD400"/><rect x="5" y="10" width="22" height="12" rx="2.5" fill="#0E1014"/><rect x="8.5" y="13.5" width="4" height="5" fill="#FF8A1C"/><rect x="14" y="13.5" width="4" height="5" fill="#FF8A1C"/><rect x="19.5" y="13.5" width="4" height="5" fill="#FF8A1C"/></svg>
     <div class="wordmark"><b>跳表</b><small>TAXI METER</small></div>
     <div class="actions">
+      <a class="iconbtn" href="museum.html" aria-label="計程車博物館與小遊戲" title="計程車博物館・小遊戲">
+        <svg class="i" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
+      </a>
       <button class="iconbtn" type="button" id="btnFull" aria-label="全螢幕" title="全螢幕" hidden>
         <svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       </button>
@@ -516,6 +527,12 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
     <p class="updated">跟計費表的營業累計一樣。只放在這個分頁的記憶體裡，關掉頁面就歸零。</p>
   </section>
 
+  <a class="card promo" href="museum.html#game">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1E2228"/><rect x="11" y="18" width="26" height="13" rx="4" fill="#FFD400"/><rect x="19" y="14" width="10" height="5" rx="1.5" fill="#FFD400"/><circle cx="17" cy="32" r="3.5" fill="#0E1014" stroke="#6D7581" stroke-width="1.5"/><circle cx="31" cy="32" r="3.5" fill="#0E1014" stroke="#6D7581" stroke-width="1.5"/><rect x="21" y="21" width="6" height="4" rx="1" fill="#FF3B2A"/></svg>
+    <span><b>計程車博物館</b><em>玩「小黃大亨」載客遊戲、看各國計程車有什麼不一樣</em></span>
+    <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+
   <section class="card" aria-labelledby="privTitle">
     <p class="eyebrow">隱私</p>
     <h2 id="privTitle">這個網站不會知道你去了哪裡</h2>
@@ -540,6 +557,8 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
     <section>
       <h3>同場加映</h3>
       <ul>
+        <li><a href="museum.html">計程車博物館・小黃大亨遊戲</a>
+          <span class="why">在城市裡接客、照台灣跳表收錢、紅燈要停；順便看日本、香港、紐約、倫敦的計程車跟台灣差在哪。</span></li>
         <li><a href="https://password.sectools.tw/" rel="noopener noreferrer">密碼外洩查詢與強度檢測</a>
           <span class="why">看看你的密碼有沒有被外洩過、多久會被破解。跟這個跳表一樣，密碼不會離開你的瀏覽器。</span></li>
         <li><a href="https://ntpc-trash-countdown.sectools.tw/" rel="noopener noreferrer">新北垃圾車倒數</a>

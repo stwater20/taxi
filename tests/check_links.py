@@ -4,8 +4,9 @@ from pathlib import Path
 
 
 class LinkCheck(HTMLParser):
-    def __init__(self):
+    def __init__(self, canonical):
         super().__init__()
+        self.canonical = canonical
         self.outbound = 0
 
     def handle_starttag(self, tag, attrs):
@@ -18,7 +19,7 @@ class LinkCheck(HTMLParser):
             return
         if tag == "link":
             # 本站 canonical 只標示此頁的標準網址，不載入外部資源。
-            if rel == {"canonical"} and href == "https://taxi.sectools.tw/":
+            if rel == {"canonical"} and href == self.canonical:
                 return
             raise ValueError(f"Line {self.getpos()[0]}: external resource link: {href}")
         if not {"noopener", "noreferrer"} <= rel:
@@ -26,8 +27,15 @@ class LinkCheck(HTMLParser):
         self.outbound += 1
 
 
+# 每一頁只允許指向自己的 canonical
+PAGES = {
+    "index.html": "https://taxi.sectools.tw/",
+    "museum.html": "https://taxi.sectools.tw/museum.html",
+}
+
 if __name__ == "__main__":
-    parser = LinkCheck()
-    parser.feed(Path("index.html").read_text(encoding="utf-8"))
-    parser.close()
-    print(f"Resource links checked. All {parser.outbound} outbound links are referrer-safe.")
+    for page, canonical in PAGES.items():
+        parser = LinkCheck(canonical)
+        parser.feed(Path(page).read_text(encoding="utf-8"))
+        parser.close()
+        print(f"{page}: resource links checked. All {parser.outbound} outbound links are referrer-safe.")
