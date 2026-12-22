@@ -31,6 +31,23 @@ const dir = process.argv[3];
     });
     await page.goto(base);
     assert.equal(await page.title(),"計程車跳表模擬器 | SecTools.tw");
+    if (process.argv.includes("--expect-blocked")) {
+      assert.ok(await read("blocked"));
+      for(let i=0;i<2;i++) {
+        await click("kFree");await click("kGo");
+        assert.deepEqual(await read("[state,watches.length,receipt.hidden,shift.trips,err.hidden]"),["idle",0,true,0,false]);
+      }
+      await click("demo");await click("kGo");
+      await page.waitForTimeout(2400);
+      await click("kPay");
+      assert.deepEqual(await read("[state,watchId,postcard.hidden,shift.trips]"),["done",null,false,0]);
+      await click("kFree");await click("kGo");
+      assert.deepEqual(await read("[state,receipt.hidden,route.length,watches.length]"),["running",true,1,0]);
+      await click("kFree");
+      assert.deepEqual(errors,[]);
+      console.log("PASS restrictive policy, no GPS requests, no false receipts, demo route and restart");
+      return;
+    }
     assert.ok(await read("!blocked"),"Permissions-Policy blocks geolocation");
     await read('voice.checked=false; document.querySelector("[name=snd][value=off]").checked=true');
     await page.waitForTimeout(1450);
@@ -74,6 +91,9 @@ const dir = process.argv[3];
     assert.deepEqual(await read("[route.length,route[7].start,anchor,watchId,maskRoute.checked,postcard.hidden]"),[10,true,null,null,true,false]);
     assert.equal(await read("visiblePath(route,true).length"),8);
     await shot("card","#postcard");
+    await click("useTrip");
+    assert.ok(await read('estimateResult.textContent.includes("NT$"+receiptData.total)'));
+    assert.equal(await read("visiblePath([{lat:25,lon:121},{lat:25,lon:121.001}],true).length"),0);
     await page.click("#stamps button:nth-child(2)");await click("shareCard");
     await page.waitForFunction(()=>!!window.shared);
     assert.equal(await read("shared.type"),"image/png");
@@ -81,7 +101,9 @@ const dir = process.argv[3];
     assert.match((await file).suggestedFilename(),/\.png$/);
     await click("maskRoute");await click("forgetRoute");
     assert.deepEqual(await read("[route.length,postcard.hidden,receipt.hidden,maskRoute.checked]"),[0,true,false,true]);
-    await click("kFree");await click("demo");await click("kGo");
+    await click("kFree");
+    assert.deepEqual(await read("[km.dataset.raw||null,minutes.dataset.raw||null,km.value,minutes.value]"),[null,null,"5","3"]);
+    await click("demo");await click("kGo");
     await read("for(let i=0;i<350;i++){simStep();simSec++}");
     await click("kPay");
     assert.deepEqual(await read("[samples,watchId,postcard.hidden,shift.trips]"),[0,null,false,2]);

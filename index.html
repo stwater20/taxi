@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="台灣計程車車資試算，輸入公里數與等候時間，比較日夜費率、塞車多花多少錢和每人分攤。也能開啟 GPS 即時跳表，收費後為路線圖蓋章、存圖分享。">
+<meta name="description" content="免安裝 App 的線上計程車跳表模擬器。輸入公里數與等候時間，試算台灣計程車車資、夜間加成和每人分攤。支援 GPS 即時跳表、免定位試跑與路線紀念卡。">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SecTools.tw">
 <meta property="og:title" content="計程車跳表模擬器 | SecTools.tw">
-<meta property="og:description" content="台灣計程車車資試算，輸入公里數與等候時間，比較日夜費率、塞車多花多少錢和每人分攤。也能開啟 GPS 即時跳表，收費後為路線圖蓋章、存圖分享。">
+<meta property="og:description" content="免安裝 App 的線上計程車跳表模擬器。輸入公里數與等候時間，試算台灣計程車車資、夜間加成和每人分攤。支援 GPS 即時跳表、免定位試跑與路線紀念卡。">
 <meta property="og:url" content="https://taxi.sectools.tw/">
 <meta property="og:image" content="https://taxi.sectools.tw/meter-share.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="計程車跳表模擬器功能預覽">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="計程車跳表模擬器 | SecTools.tw">
-<meta name="twitter:description" content="台灣計程車車資試算，輸入公里數與等候時間，比較日夜費率、塞車多花多少錢和每人分攤。也能開啟 GPS 即時跳表，收費後為路線圖蓋章、存圖分享。">
+<meta name="twitter:description" content="免安裝 App 的線上計程車跳表模擬器。輸入公里數與等候時間，試算台灣計程車車資、夜間加成和每人分攤。支援 GPS 即時跳表、免定位試跑與路線紀念卡。">
 <meta name="twitter:image" content="https://taxi.sectools.tw/meter-share.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFD400'/%3E%3Crect x='5' y='10' width='22' height='12' rx='2.5' fill='%230E1014'/%3E%3Crect x='8.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='14' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='19.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3C/svg%3E">
@@ -36,7 +36,7 @@
   "url": "https://taxi.sectools.tw/",
   "image": "https://taxi.sectools.tw/meter-share.png",
   "inLanguage": "zh-Hant-TW",
-  "description": "台灣計程車車資試算，輸入公里數與等候時間，比較日夜費率、塞車多花多少錢和每人分攤。也能開啟 GPS 即時跳表，收費後為路線圖蓋章、存圖分享。",
+  "description": "免安裝 App 的線上計程車跳表模擬器。輸入公里數與等候時間，試算台灣計程車車資、夜間加成和每人分攤。支援 GPS 即時跳表、免定位試跑與路線紀念卡。",
   "publisher": {
     "@type": "Organization",
     "name": "SecTools.tw",
@@ -444,7 +444,7 @@ body.dim .unit,body.dim .placard{filter:brightness(.6) saturate(.9)}
 #ledger dt{color:var(--text-2)}
 #ledger .ledger{margin-top:6px}
 #ledger .toggle input:disabled{opacity:.6}
-#estimate{scroll-margin-top:12px}
+#estimate{scroll-margin-top:105px}
 #estimate summary{font-size:15px;color:var(--taxi);font-weight:700}
 #estimate label{font-size:13px;color:var(--text-2);display:block;min-width:0}
 #estimate input,#estimate select{margin-top:6px}
@@ -636,6 +636,7 @@ footer .links a:last-child{font-size:11px;color:#9098a3}
       <button class="btn sm" id="useTrip" hidden>帶入這趟里程與等候時間</button>
     </details>
     <p class="updated" id="notice"></p>
+    <p class="copy" id="learnMore" hidden><a href="https://sectools.tw/archives/2915" target="_blank" rel="noopener noreferrer">車資怎麼分？看四人搭車與路線蓋章教學</a></p>
     <p class="updated">各地費率整理於 <b id="rateDate"></b>，依各縣市政府公告整理。費率隨時可能調整，實際車資以車上的計程表為準。</p>
   </section>
 
@@ -661,9 +662,11 @@ footer .links a:last-child{font-size:11px;color:#9098a3}
 
   <section class="card" aria-labelledby="faq">
     <h2 id="faq">台灣計程車跳表怎麼算？</h2>
+    <p class="copy">用手機瀏覽器就能線上跳表，免安裝 App。想先熟悉按鍵，選「免定位試跑」再按「載客」。按「收費」看明細，按「空車」開始下一趟。</p>
     <details>
       <summary>台北計程車 5 公里多少錢？</summary>
       <p>以台北、新北、基隆一般日間費率試算，5 公里不含等候約 180 元。2027 年 4 月 1 日起，已改表車輛約 195 元。新舊費率的起程距離都是 1.25 公里，之後每 200 公尺加 5 元。</p>
+      <p><a href="https://sectools.tw/archives/2915" rel="noopener noreferrer">看 5 公里加 3 分鐘等候的車資拆解與四人分攤</a></p>
       <p>夜間加成看上車時間。23:00 至隔天 06:00 前上車，舊費率加 20 元，新費率加 30 元。<a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=610F0C9F15FA9133" rel="noopener noreferrer">台北市公共運輸處公告</a></p>
     </details>
     <details>
@@ -675,7 +678,7 @@ footer .links a:last-child{font-size:11px;color:#9098a3}
       <p>按「更改」選北北基、桃園、新竹、台中、彰化、南投、台南、高雄、屏東或宜蘭。部分地區有特別運價，可自訂費率和加成。試算與乘車證明僅供參考，實際車資請以車上計費表及當地公告為準。</p>
     </details>
     <details>
-      <summary>一定要開 GPS 嗎？行程會留下來嗎？</summary>
+      <summary>線上跳表需要 GPS 嗎？行程會留下來嗎？</summary>
       <p>試算和試跑都不需要定位。使用 GPS 時，按「載客」才會要求位置。可隨時展開「本頁資料」查看本趟取樣。記錄路線預設關閉，打開後可在收費時製作紀念卡。</p>
       <p>高樓、隧道或手機鎖定都可能影響定位。<a href="https://sectools.tw/archives/1896" rel="noopener noreferrer">了解 GPS 車資估算的原理與限制</a></p>
     </details>
@@ -952,10 +955,13 @@ function showEstimate(r) {
   }
   const [km, min, people] = inputs.map(el => +el.value);
   const night = $("period").value === "night";
+  // 帶入行程時以未四捨五入的數字計費，避免剛好跨過續程或延滯的門檻。
+  const useMeters = $("km").dataset.raw === undefined ? Math.round(km * 1000) : +$("km").dataset.raw;
+  const useSeconds = $("minutes").dataset.raw === undefined ? Math.round(min * 60) : +$("minutes").dataset.raw;
   const yilan = preset === "yilanDay" || preset === "yilanNight";
   function quote(atNight, extraMinutes = 0) {
     const rr = yilan ? { ...PRESETS[atNight ? "yilanNight" : "yilanDay"], extra:r.extra } : r;
-    return computeFare(Math.round(km * 1000), Math.round((min + extraMinutes) * 60), rr, atNight);
+    return computeFare(useMeters, useSeconds + extraMinutes*60, rr, atNight);
   }
   const b = quote(night), wait = quote(night, 5).total - b.total;
   const html = '<b>約 NT$' + b.total + '</b><span>起程 ' + r.base + ' ＋ 續程 ' + b.stepFee + ' ＋ 延滯 ' + b.waitFee +
@@ -963,9 +969,14 @@ function showEstimate(r) {
   if (out.innerHTML !== html) out.innerHTML = html;
   $("compare").textContent = "日間 " + quote(false).total + " 元，夜間 " + quote(true).total + " 元。多等 5 分鐘再加 " + wait + " 元。";
 }
-$("estimate").addEventListener("input", () => showEstimate(rate()));
+$("estimate").addEventListener("input", e => {
+  delete e.target.dataset.raw;
+  showEstimate(rate());
+});
 $("useTrip").addEventListener("click", () => {
-  $("useTrip").dataset.copied="yes";
+  $("km").dataset.raw = meters;
+  $("minutes").dataset.raw = idleSec;
+  $("period").dataset.raw = isNight(startedAt) ? "night" : "day";
   $("km").value = (meters / 1000).toFixed(2);
   $("minutes").value = (idleSec / 60).toFixed(1);
   $("period").value = isNight(startedAt) ? "night" : "day";
@@ -973,10 +984,14 @@ $("useTrip").addEventListener("click", () => {
 });
 function openEstimate() {
   $("estimate").open = true;
-  $("estimate").scrollIntoView({block:"start"});
+  $("rateName").closest("section").scrollIntoView({block:"start"});
   showEstimate(rate());
 }
-document.querySelector('a[href="#estimate"]').addEventListener("click", openEstimate);
+document.querySelector('a[href="#estimate"]').addEventListener("click", e => {
+  e.preventDefault();
+  history.replaceState(null, "", "#estimate");
+  openEstimate();
+});
 $("demo").addEventListener("click", () => {
   if (state === "running" || state === "paused") return;
   $("sim").checked = !$("sim").checked;
@@ -1199,7 +1214,8 @@ function renderLedger(b) {
   const live = state === "running" || state === "paused";
   const demo = state === "idle" ? $("sim").checked : simulating;
   $("sim").disabled = $("demo").disabled = live;
-  $("demo").textContent = $("sim").checked ? "試跑已開啟" : "免定位試跑";
+  const demoLabel = $("sim").checked ? "試跑已開啟" : "免定位試跑";
+  if ($("demo").textContent !== demoLabel) $("demo").textContent = demoLabel;
   $("demo").setAttribute("aria-pressed", String($("sim").checked));
   $("record").disabled = live || state === "done" || demo;
   if (state !== "idle" || demo) $("record").checked = recording && !demo;
@@ -1221,6 +1237,7 @@ function renderLedger(b) {
   $("anchorInfo").textContent = !anchor ? "無" : $("reveal").checked ? anchor.lat.toFixed(5) + ", " + anchor.lon.toFixed(5) : "1 點（隱藏）";
   $("tripInfo").textContent = state === "idle" ? "尚無行程" : (meters/1000).toFixed(2) + " km · " + clock(elapsed()) + " · " + b.total + " 元";
   $("useTrip").hidden = state === "idle";
+  $("learnMore").hidden = state !== "done";
   for (const el of [sel, ...Object.values(FIELDS).map($), $("fExtra")]) el.disabled = !!tripRate;
   $("btnRate").disabled = !!tripRate;
   $("btnRate").textContent = tripRate ? "空車後可改" : "更改";
@@ -1228,7 +1245,7 @@ function renderLedger(b) {
   if ($("estimate").open) showEstimate(b.r);
   if (state === "idle") {
     signal(demo ? "試跑免定位" : blocked ? "定位受限" : "定位未啟動",demo ? "sim" : blocked ? "weak" : "off");
-    $("note").textContent = demo ? "按「載客」開始試跑" : "按「載客」啟用 GPS";
+    $("note").textContent = demo ? "按「載客」開始試跑" : blocked ? "可選「免定位試跑」" : "按「載客」啟用 GPS";
   }
 }
 let sim = { v: 0, target: 0, left: 0 };
@@ -1624,9 +1641,12 @@ function resetTrip(silent = false) {
   lastFare = lastWaitUnits = 0;
   tripRate = receiptData = null;
   receiptText = "";
-  if ($("useTrip").dataset.copied) {
-    $("km").value="5"; $("minutes").value="3"; delete $("useTrip").dataset.copied;
+  for (const id of ["km","minutes","period"]) {
+    if ($(id).dataset.raw === undefined) continue;
+    $(id).value = id === "period" ? "day" : $(id).defaultValue;
+    delete $(id).dataset.raw;
   }
+  $("estimateResult").textContent = $("compare").textContent = "";
   $("receipt").hidden = $("receiptActions").hidden = $("err").hidden = true;
   $("receipt").textContent = "";
   $("btnCopy").querySelector("span").textContent = "複製明細";
