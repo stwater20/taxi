@@ -1,59 +1,15 @@
-# 🚕 跳表 · Taxi Meter｜台灣計程車車資估算
+# 計程車跳表模擬器 | SecTools.tw
 
-**▶ 線上使用：<https://taxi.sectools.tw/>**
+[開啟跳表](https://taxi.sectools.tw/) · [免定位車資試算](https://taxi.sectools.tw/#estimate) · [計程車博物館](https://taxi.sectools.tw/museum.html)
 
-用手機 GPS 估算計程車車資的網頁跳表。**沒有伺服器、不連線、不記錄任何位置資料。**
-
-如果這個工具幫上了忙，**幫我們按顆 ⭐ 星星**，這是我們持續追蹤各縣市費率調整的動力。
-
-整個專案就是一個 `index.html`。打開就能用，存到手機也能用，載入後拔掉網路照樣運作。
-
----
-
-## 為什麼要做這個
-
-上車前想知道這趟大概多少錢，或是下車時覺得表跳得怪怪的，總得有個東西可以對一下。市面上的估價 App 幾乎都要你交出行程起訖點，而那是最能描繪一個人生活樣貌的資料之一 —— 家在哪、公司在哪、幾點下班、週末去哪。
-
-這個專案的立場很簡單：**估算車資這件事，完全不需要任何人知道你去了哪裡。** 所有運算都能在你的手機裡做完，那就在你的手機裡做完。
+上車前可直接輸入公里數、延滯分鐘和人數，比較日夜費率、整元分攤與多等五分鐘的差額。乘車時可選 GPS 即時估算，也能選免定位試跑，在家體驗跳表、收費和路線蓋章。
 
 ## 隱私設計
 
-這不是隱私權政策上的承諾，是程式結構上做不到：
-
-| 項目 | 狀態 |
-| --- | --- |
-| 後端伺服器 | 沒有。專案只有靜態檔案 |
-| 位置資料上傳 | 沒有。程式碼裡沒有 `fetch`、`XMLHttpRequest`、`sendBeacon`、`WebSocket` |
-| cookie / localStorage / IndexedDB | 沒有。連你選的費率都不存，重整就回預設 |
-| 分析工具、廣告、第三方 SDK | 沒有 |
-| 外部字型、CDN、地圖圖磚 | 沒有。只用系統內建字型，零外部請求 |
-| favicon | 內嵌成 data URI。連瀏覽器自動去要 `/favicon.ico` 的那一筆請求都省掉了 |
-| 座標保留時間 | 只在記憶體。結束計費時立刻丟棄，關閉分頁即消失 |
-
-再加一道鎖：頁面用 CSP 把對外連線整個關掉。
-
-```
-connect-src 'none'
-```
-
-意思是**就算程式碼哪天被改壞、或有人塞了惡意的東西進來，瀏覽器也會直接拒絕任何送出資料的嘗試**。這條規則由瀏覽器執行，不需要你相信我。
-
-### 自己驗證
-
-三種方法，由淺到深：
-
-1. **飛航模式** —— 開啟網頁後切飛航模式，跳表照常運作。因為它本來就不需要網路。
-2. **開發者工具** —— 打開 Network 分頁，從開始計費到結束，一筆請求都不會出現。
-3. **讀原始碼** —— 一千行上下，全部在同一個檔案裡：
-
-```bash
-grep -nE "fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|document\.cookie" index.html
-# 只會命中說明文字，命不中任何一行程式
-```
-
-定位權限本身是瀏覽器給的，你隨時可以在瀏覽器設定裡收回；收回之後這個頁面就只是一個算式。
-
----
+- 載入時只查詢權限狀態。按「載客」後才要求定位。暫停、取消和結算都會停止監聽，過期回呼不會影響新行程。未取得有效定位就取消的行程不會印收據或計入營收。
+- 預設只保留測距基準點，暫停或收費時丟棄。自選「記錄本趟路線」後，沿途點位會暫存在分頁記憶體，收費後可預覽蓋章圖片、下載或透過系統分享。預設隱藏頭尾各 200 公尺，沿途仍可能辨識地點。按「清除路線」或「空車」即可清除。
+- 本頁不自動上傳或持久儲存行程。託管、定位服務及使用者主動複製、下載、分享的範圍詳見 [PRIVACY.md](PRIVACY.md)。
+- 每個頁面自含程式與資源，CSP 設有 `connect-src 'none'`。可在開發者工具觀察網路請求，或執行下方測試。
 
 ## 功能
 
@@ -63,10 +19,10 @@ grep -nE "fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorag
 - **實體按鍵** —— 載客（開始）、暫停（停表，里程與延滯都不計）、收費（結算並印收據）、空車（歸零）。按錯鍵會「嗶嗶」兩聲
 - **跳表聲** —— 每跳一次「嗶」一聲（電子錶蜂鳴器），也可以換成老式繼電器的「喀」或靜音。按鍵也有按鍵音。全部用 Web Audio 即時合成，**不載入任何音檔**（那會是網路請求）
 - **中文語音播報（像叫車 App）** —— 上車「您好，歡迎搭乘。行程開始，請繫好安全帶」並說明夜間加成；行車中每公里報「已行駛 3 公里，目前車資 130 元」、塞車每 3 分鐘提醒延滯；抵達時「已抵達目的地。本次行程 5.3 公里，共 12 分鐘，車資 215 元。謝謝搭乘，下車時請注意後方來車，並記得您的隨身物品」。可選精簡／標準／詳細、挑語音、調語速
-  - **只用裝置內建語音**（`localService`），自動挑最自然的台灣華語語音（Enhanced／Premium 優先）；有內建清單卻沒有中文語音時寧可不念，也不改用會把文字送出去的雲端語音。Android Chrome 常常列不出語音清單，這時交給手機預設的中文語音念
+  - **只用裝置內建語音**（`localService`），自動挑最自然的台灣華語語音（Enhanced／Premium 優先）；有內建清單卻沒有中文語音時寧可不念，也不改用會把文字送出去的雲端語音。若無法確認為本機語音就略過播報
 - **列印乘車證明** —— 收費後 58mm 熱感紙的「乘車證明」從出紙口一格一格印出來，配步進馬達聲與撕紙聲，有流水號；車號可以自己改
 - **分享乘車證明** —— 收費後一鍵把乘車證明畫成圖片，用手機的分享選單傳給朋友（LINE、IG⋯）。圖片在本機用 canvas 畫，不經過任何伺服器；不支援分享的瀏覽器仍可「複製明細」
-- **本班累計** —— 跟計費表的營業統計一樣，記下這班載了幾趟、營收、里程、平均車資。只在記憶體，關掉頁面就歸零
+- **本班累計** —— 排除試跑和取消的行程，記下這班載了幾趟、營收、里程、平均車資。只在記憶體，關掉頁面就歸零
 - **夜間自動調暗** —— 晚上 6 點到早上 6 點自動降低表頭亮度，開車不刺眼（可關閉）
 - **停紅燈照算延滯** —— 很多手機停著不動時會停止回報位置。超過 5 秒沒有新位置就視為停車，延滯照算；萬一其實是在隧道裡，出隧道後第一筆定位會把中間的距離一次補回。剛開始搜尋 GPS 時點陣列會顯示「搜尋 GPS 訊號中」
 - **鍵盤快捷鍵** —— 電腦上用 1／2／3／4 對應載客／暫停／收費／空車
@@ -80,16 +36,16 @@ grep -nE "fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorag
 - **費率預設** —— 北北基、桃園、新竹、台中、彰化、南投、台南、高雄、屏東、宜蘭，或自訂任何縣市的費率
 - **GPS 里程演算** —— 每筆定位跟「上一個確定的點」比，超過 GPS 誤差才把整段算進去：塞車時一秒只走兩三公尺也會累積，停著時在誤差範圍內飄移不會變成里程。手機有回報都卜勒速度時以它判斷有沒有在動；精度差於 45 公尺的定位丟棄，瞬間跳到幾公里外的跳點擋掉
 - **螢幕保持開啟** —— 計費期間用 Wake Lock 防止息屏（可關閉）
-- **資料流水帳** —— 畫面下方即時顯示「定位取樣 N · 上傳伺服器 0 · 寫入裝置 0」
+- **資料流水帳** —— 展開「本頁資料」檢視權限、定位監聽、取樣與略過數量、精度、速度、基準點及暫存路線點數
 - **計程車博物館（[museum.html](https://taxi.sectools.tw/museum.html)）** —— 跳表的附設展館，三個分頁：
   - **小黃大亨**：150 秒的載客小遊戲。按住方向鍵（或手指按住想去的方向）開車，接舉手的乘客、照台北費率跳表收錢；停車等紅燈算延滯，闖紅燈罰 1,800 元，送得快乘客會說「不用找了」
-  - **各國計程車**：台灣、日本、香港、紐約、倫敦、首爾、曼谷、德國、杜拜、新加坡的車色、空車燈、小費習慣與冷知識，附一張出國搭車速查表
+  - **各國計程車**：台灣、日本、香港、紐約、倫敦、首爾、曼谷、德國、杜拜、新加坡的車色、空車燈、小費習慣與冷知識，附出國搭車速查表及十地集章護照，可下載 PNG
   - **跳表怎麼算**：拉滑桿試算起程、續程、延滯、夜間加成，以及計程錶的歷史
   - 跟跳表一樣不連網、不存資料，同樣受 CI 隱私守門檢查
 
 ## 費率
 
-> **資料最後更新：2026-08-18**　費率隨時可能調整，請以各地方政府交通局／公共運輸處的最新公告為準。
+> **各地費率基準整理於 2026-08-18，北北基另於 2026-12-22 核對。**　費率隨時可能調整，請以各地方政府交通局／公共運輸處的最新公告為準。
 
 | 縣市 | 起程 | 續程 | 延滯計時 | 夜間加成 |
 | --- | --- | --- | --- | --- |
@@ -105,12 +61,14 @@ grep -nE "fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorag
 | 宜蘭（白天 06:00–23:00） | 1,500 m / 120 元 | **每 250 m** 加 5 元 | 每 100 秒加 5 元 | — |
 | 宜蘭（深夜 23:00–06:00） | 1,250 m / 120 元 | 每 200 m 加 5 元 | 每 100 秒加 5 元 | — |
 
+北北基以台灣上車時間為準。依[臺北市公共運輸處公告](https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=610F0C9F15FA9133)，2027/2/1–2/10 自動帶入春節加收 50 元，可手動覆寫。2027/4/1 零時起改為起程 100 元、夜間加 30 元。未改表車輛仍依舊表，可手動輸入原價。表內列的是調整前基準。
+
 幾個容易算錯的地方：
 
 - **延滯計時**於**時速 5 公里以下**啟動（塞車、等紅燈、等乘客），各縣市的計時單位從 60 到 100 秒都有。
 - **夜間時段為 23:00–06:00，以「上車時間」為準**，跨時段不分段計算。
 - **台南、高雄、屏東的夜間加成是百分比**，按日間運價（起程＋續程＋延滯）加兩成，不是固定金額。這點常被其他估價工具算錯。
-- **宜蘭沒有夜間加成，而是整套換一組費率**：起跳價同樣 120 元，但深夜的起程距離與續程單位都變短，所以同一段路夜間仍然比較貴。程式裡拆成兩個選項，請依上車時間自行選擇。
+- **宜蘭沒有夜間加成，而是整套換一組費率**：起跳價同樣 120 元，但深夜的起程距離與續程單位都變短，所以同一段路夜間仍然比較貴。程式裡拆成兩個選項，載客時會依台灣上車時間切換，試算則依選取時段切換。
 - **南投起程 1,850 公尺、屏東起程 1,000 公尺**，跟其他縣市的 1,250 公尺不同。
 - **春節加成**每年公告的期間與金額不同（各縣市約 30–50 元）；台南、高雄、屏東另有颱風豪雨假加收 50 元。這些請填在「春節／颱風假等加成」欄位。
 - 尚未收錄：嘉義、雲林、花蓮、台東、澎湖、金門、連江。請用「自己填」，或**開個 issue 告訴我們數字，我們補上**。
@@ -140,13 +98,19 @@ python3 -m http.server 8000
 
 ## 準確度
 
-GPS 里程和計程表的機械里程**必然有誤差**，通常在 3–8% 之間。誤差來源：
+手機定位和車上計費表可能產生落差，常見原因如下。
 
 - 隧道、地下道、高架橋下、高樓密集區的訊號遮蔽
 - GPS 取樣是折線，會把彎道抄近路，實際里程通常被低估
 - 車上計程表以輪速脈衝計算，那才是法定計費依據
 
-**本工具僅供參考，實際應付車資一律以車內合格計程表為準。** 這個估算不作為交易依據，也不適合拿去申訴 —— 真的有爭議，請記下車牌與時間，撥打 1999 或各縣市交通局申訴專線。
+估算僅供參考，實際車資請以車上計費表及當地運價公告為準。
+
+## GPS 部署與離線底圖
+
+HTTPS 回應需允許同來源定位。Cloudflare 全站規則若使用 `geolocation=()`，需在其後僅對 `taxi.sectools.tw` 的 `/` 和 `/index.html` 設定 `Permissions-Policy: geolocation=(self), camera=(), microphone=()`。博物館不需定位。開放權限政策後，乘客仍需自行授權。
+
+內嵌圖資取自內政部國土測繪中心的[鄉鎮市區界線](https://data.gov.tw/dataset/7440)（TOWN_MOI_1140318，經 [pdmaptw](https://github.com/plotdb/pdmaptw) 轉換）及[國道及省道道路中線](https://data.gov.tw/dataset/73232)（1151110）。圖資依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)提供，簡化後僅用於路線示意。重建底圖時才需要安裝 pyshp、pyproj、shapely，執行 `python3 tools/build_map.py town.map.js roads.zip`。一般使用不需要建置。
 
 ## 技術
 
@@ -154,13 +118,17 @@ GPS 里程和計程表的機械里程**必然有誤差**，通常在 3–8% 之�
 
 - 距離：Haversine 公式，地球半徑取 IUGG 平均值 6,371,008.8 公尺
 - 定位：`watchPosition` + `enableHighAccuracy`
-- 里程：錨點法。門檻為 `max(5 公尺, 精度)`，有都卜勒速度時改用 `max(3 公尺, 精度 × 0.3)` 且速度低於時速 5 公里不計里程；精度差於 45 公尺的定位整筆丟棄
+- 里程：錨點法。門檻為 `max(5 公尺, 精度)`，有都卜勒速度時改用 `max(3 公尺, 精度 × 0.3)` 且速度不超過時速 5 公里不計里程；精度差於 45 公尺的定位整筆丟棄
 - 七段顯示器：執行時用 SVG polygon 生成，未點亮的段落保留微光 —— 真的表就是這樣
 
 ### 測試
 
 ```bash
-node --test        # 不需要 npm install，沒有任何相依套件
+node --test tests/fare.test.mjs
+python3 tests/check_links.py
+# 選用瀏覽器回歸測試，需要 Chrome 與 Playwright。僅使用模擬座標。
+node tests/browser.cjs
+node tests/browser.cjs https://taxi.sectools.tw/
 ```
 
 測試不複製一份計算邏輯來測，而是**直接從 `index.html` 抽出 `fare-math` 區塊執行** —— 測到的就是實際出貨的那份程式碼，不會出現「測試過了但網頁是另一份」的狀況。
@@ -174,8 +142,8 @@ CI 另外設了三道守門，任何一道失敗就不給合併：
 ## Roadmap
 
 - [ ] Service Worker，離線重整也能用（取捨：這會用到 Cache Storage，等於在裝置上寫入檔案。雖然快取的只有網頁本身、不含任何位置資料，但會讓「零寫入」的說法變複雜。若要做，必須做成使用者主動開啟的選項，並在介面上明說）
-- [ ] 更多縣市費率預設（新竹、嘉義、宜蘭、花東）
-- [ ] 春節加成期間自動判定（需要每年更新公告日期）
+- [ ] 更多縣市費率預設（嘉義、雲林、花東）
+- [ ] 擴充其他縣市春節加成期間自動判定（需要每年更新公告日期）
 - [ ] 深色／淺色主題
 
 ## 歡迎貢獻
@@ -217,12 +185,8 @@ MIT。詳見 [LICENSE](LICENSE)。
 
 A GPS-based taxi meter for Taiwan, running entirely in the browser.
 
-**No server, no network requests, no storage.** Coordinates live in memory and are discarded the moment the trip ends. The page ships a `connect-src 'none'` Content Security Policy, so the browser itself blocks any attempt to transmit data — you don't have to take my word for it. There is no analytics, no CDN, no external font, and no map tile request.
+Coordinates stay in tab memory. GPS starts only on request. Route capture is optional and off by default. If enabled, a trip can be previewed, stamped, downloaded or shared after stopping. Clear the route or reset the meter to discard the points. See [PRIVACY.md](PRIVACY.md) for details.
 
-Verify it yourself: load the page, switch to airplane mode, and the meter keeps working. Or open DevTools → Network and watch nothing happen.
-
-Presets cover Taipei/New Taipei/Keelung and Taoyuan fares; any other rate can be entered manually. Estimates only — the certified meter in the vehicle is the legal basis for the fare.
-
-MIT licensed.
+Fares are estimates. The certified meter in the vehicle determines the actual fare. The code is MIT licensed. Taiwan map data is provided by NLSC under the Open Government Data License 1.0.
 
 </details>

@@ -5,12 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="計程車博物館：玩「小黃大亨」載客小遊戲，看台灣小黃和日本、香港、紐約、倫敦等各國計程車的差別，順便搞懂台灣跳表怎麼算。純前端，不連線、不記錄。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SecTools.tw">
+<meta property="og:title" content="計程車博物館｜世界小黃集章、小黃大亨遊戲 | SecTools.tw">
+<meta property="og:description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
+<meta property="og:url" content="https://taxi.sectools.tw/museum.html">
+<meta property="og:image" content="https://taxi.sectools.tw/museum-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="計程車博物館功能預覽">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="計程車博物館｜世界小黃集章、小黃大亨遊戲 | SecTools.tw">
+<meta name="twitter:description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
+<meta name="twitter:image" content="https://taxi.sectools.tw/museum-share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://taxi.sectools.tw/museum.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFD400'/%3E%3Crect x='5' y='10' width='22' height='12' rx='2.5' fill='%230E1014'/%3E%3Crect x='8.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='14' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='19.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0B0C0E">
-<title>計程車博物館 · 小黃大亨</title>
+<title>計程車博物館｜世界小黃集章、小黃大亨遊戲 | SecTools.tw</title>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "計程車博物館",
+  "url": "https://taxi.sectools.tw/museum.html",
+  "image": "https://taxi.sectools.tw/museum-share.png",
+  "inLanguage": "zh-Hant-TW",
+  "description": "逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "SecTools.tw",
+    "url": "https://sectools.tw/"
+  },
+  "hasPart": [
+    {
+      "@type": "WebPageElement",
+      "name": "世界計程車集章護照",
+      "url": "https://taxi.sectools.tw/museum.html#world"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "小黃大亨",
+      "url": "https://taxi.sectools.tw/museum.html#game"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "跳表怎麼算",
+      "url": "https://taxi.sectools.tw/museum.html#meter"
+    }
+  ]
+}</script>
 <style>
 :root{
   --bg:#0A0B0D;--surface:#141619;--surface-2:#1C1F23;--line:rgba(255,255,255,.075);
@@ -35,7 +81,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 
 .appbar{display:flex;align-items:center;gap:11px;margin-bottom:14px}
 .logo{width:36px;height:36px;display:block;flex:none}
-.wordmark b{display:block;font-size:18px;font-weight:800;letter-spacing:.12em;line-height:1.1}
+.wordmark h1{margin:0;display:block;font-size:18px;font-weight:800;letter-spacing:.12em;line-height:1.1}
 .wordmark small{display:block;font-size:9.5px;letter-spacing:.34em;color:var(--text-3);font-weight:600;margin-top:2px}
 .toMeter{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;
   background:var(--taxi);color:#171200;font-weight:800;font-size:13px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
@@ -48,7 +94,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .tabs button[aria-selected="true"]{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,212,0,.35)}
 .tabs button:focus-visible{outline:2px solid var(--taxi);outline-offset:1px}
 
-h1{font-size:24px;line-height:1.3;margin:4px 0 6px;letter-spacing:.04em}
+.hall{font-size:clamp(20px,5.6vw,24px);line-height:1.3;margin:4px 0 6px;letter-spacing:.04em}
 .lead{color:var(--text-2);font-size:14px;line-height:1.75;margin:0 0 16px}
 .eyebrow{margin:0 0 4px;font-size:10.5px;letter-spacing:.24em;color:var(--text-3);font-weight:700}
 .card{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
@@ -145,6 +191,16 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
   .overlay{grid-area:auto}
 }
 @media (max-width:360px){.hud b{font-size:16px}.tabs button{font-size:12.5px}.exhibit svg.car{width:70px;height:39px}}
+#passportBox,.exhibit{scroll-margin-top:68px}
+#passport{width:100%;height:auto;display:block;cursor:pointer;border-radius:9px}
+.stampActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;justify-content:space-between}
+.stampActions .btn{flex:1;white-space:nowrap;font-size:13px;padding:11px 9px}
+.stampActions small{font-size:12px;color:#b9bec6}
+.stampActions .collected{background:none;color:#65e1b4;border:1px dashed currentColor}
+.stampActions .btn:disabled{opacity:.5;cursor:default}
+#passportBox p{margin-bottom:0}
+@media(max-width:360px){.wordmark h1{font-size:15px}.toMeter{padding:9px}.tabs button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -153,7 +209,7 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
 
   <header class="appbar">
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FFD400"/><rect x="5" y="10" width="22" height="12" rx="2.5" fill="#0E1014"/><rect x="8.5" y="13.5" width="4" height="5" fill="#FF8A1C"/><rect x="14" y="13.5" width="4" height="5" fill="#FF8A1C"/><rect x="19.5" y="13.5" width="4" height="5" fill="#FF8A1C"/></svg>
-    <div class="wordmark"><b>計程車博物館</b><small>TAXI MUSEUM</small></div>
+    <div class="wordmark"><h1>計程車博物館</h1><small>TAXI MUSEUM</small></div>
     <a class="toMeter" href="./">
       <svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10v4"/></svg>
       打開跳表
@@ -169,8 +225,13 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
   <!-- ═══════════ 展廳：各國計程車 ═══════════ -->
   <section id="p-world" role="tabpanel" aria-labelledby="t-world">
     <p class="eyebrow">第一展廳</p>
-    <h1>同樣叫計程車，世界各地差很多</h1>
-    <p class="lead">台灣是黃色、日本的門會自己開、紐約要給小費、倫敦司機要背幾萬條街。出國搭車前看一下，比較不會尷尬。</p>
+    <h2 class="hall">搭上世界各地的計程車</h2>
+    <p class="lead">從台灣小黃到倫敦黑頭車，看看十地的車色、空車燈和小費習慣。每逛一站，都能在旅行護照蓋一枚章。</p>
+    <section id="passportBox" class="card">
+      <canvas id="passport" width="1080" height="654" role="img" aria-label="小黃旅行護照"></canvas>
+      <div class="stampActions"><button class="btn primary" id="nextStop">前往下一站</button><button class="btn" id="savePass" disabled>下載護照</button></div>
+      <p class="note"><b id="progress" role="status">已收集 0 / 10 枚</b>　點護照選站，讀完展卡就能蓋章。離開前記得存圖，重新整理會清空進度。</p>
+    </section>
     <div id="exhibits"></div>
 
     <section class="card">
@@ -192,7 +253,7 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
   <!-- ═══════════ 遊戲：小黃大亨 ═══════════ -->
   <section id="p-game" role="tabpanel" aria-labelledby="t-game" hidden>
     <p class="eyebrow">第二展廳 · 互動遊戲</p>
-    <h1>小黃大亨：跑一班夜車</h1>
+    <h2 class="hall">小黃大亨・跑一班夜車</h2>
     <p class="lead">在城市裡接客、照台灣跳表規則收錢，紅燈要停。一班 150 秒，看你能賺多少。</p>
 
     <div class="game" id="game">
@@ -238,7 +299,7 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
           </div>
           <div class="row">
             <button class="btn primary" id="btnAgain">再跑一班</button>
-            <a class="btn" href="./">換真的跳表</a>
+            <a class="btn" href="./">體驗跳表模擬器</a>
           </div>
         </div>
       </div>
@@ -252,7 +313,7 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
     </div>
 
     <div class="cta">
-      <p>遊戲裡的跳表規則跟真的一樣。<br>下次載朋友，<b>用手機開真的跳表</b>給他們看。</p>
+      <p>喜歡遊戲裡的計費表嗎？<br>也可以在模擬器裡試試不同縣市的費率。</p>
       <a class="btn primary" href="./">打開台灣跳表</a>
     </div>
   </section>
@@ -260,8 +321,8 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
   <!-- ═══════════ 跳表怎麼算 ═══════════ -->
   <section id="p-meter" role="tabpanel" aria-labelledby="t-meter" hidden>
     <p class="eyebrow">第三展廳</p>
-    <h1>台灣的跳表，到底怎麼跳？</h1>
-    <p class="lead">台灣小黃的車資由三塊組成：起程、續程、延滯，深夜再加一筆。拉拉看下面的滑桿就懂了（以台北・新北・基隆費率為例）。</p>
+    <h2 class="hall">台灣的跳表，到底怎麼跳？</h2>
+    <p class="lead">台灣小黃的車資由三塊組成：起程、續程、延滯，深夜再加一筆。拉動滑桿試試北北基的一般費率，不含春節加成。</p>
 
     <section class="card calc">
       <p class="eyebrow">試算</p>
@@ -279,10 +340,10 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
       <p class="eyebrow">名詞解釋</p>
       <h2>跳表上的那些字</h2>
       <ul>
-        <li><b>起程（起跳）</b>：一上車就收的錢，台北是 85 元，包含前 1.25 公里。</li>
+        <li><b>起程（起跳）</b>：一上車就收的錢，台北原為 85 元，2027 年 4 月 1 日改表後為 100 元，包含前 1.25 公里。</li>
         <li><b>續程</b>：超過起程距離後，每多 200 公尺跳 5 元。表會「跳」，名字就是這樣來的。</li>
         <li><b>延滯</b>：車子停著或開很慢（塞車、等紅燈）時改用時間算，台北是每累計 60 秒跳 5 元。</li>
-        <li><b>夜間加成</b>：深夜搭車另外加收。北北基、台中是每趟加 20 元，台南、高雄是車資加兩成，各縣市不一樣。</li>
+        <li><b>夜間加成</b>：深夜搭車另外加收。北北基原為每趟加 20 元，2027 年 4 月 1 日改表後加 30 元，台南、高雄是車資加兩成，各縣市不一樣。</li>
         <li><b>春節加成</b>：過年期間各縣市會另外公告加成，所以過年搭車會比平常貴。</li>
         <li><b>空車燈</b>：擋風玻璃上的紅色「空車」亮著，代表可以招手；熄了就是有人坐。</li>
       </ul>
@@ -302,13 +363,14 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
     </section>
 
     <div class="cta">
-      <p>原理懂了，<b>直接用手機跳一趟</b>。<br>GPS 量里程、停車算延滯，跟車上的表同一套規則。</p>
+      <p><b>試算其他縣市的車資</b><br>比較夜間加成、等候費和每人分攤。</p>
       <a class="btn primary" href="./">打開台灣跳表</a>
     </div>
   </section>
 
   <footer>
-    <p>計程車博物館是 <a href="./">台灣計程車跳表</a> 的附設展館。跟跳表一樣，這一頁不連網路、不存任何資料，遊戲分數關掉就沒了。</p>
+    <p>計程車博物館是 <a href="./">台灣計程車跳表</a> 的附設展館。館內不讀取定位。遊戲分數與集章進度只留在本次瀏覽中，下載的護照則由你保管。</p>
+    <p><a href="./#estimate">回到計程車車資試算與分攤</a> · <a href="https://sectools.tw/tools" rel="noopener noreferrer">SecTools.tw 工具集</a></p>
     <p>原始碼在 <a href="https://github.com/stwater20/taxi" rel="noopener noreferrer">GitHub</a>，展覽內容有錯歡迎<a href="https://github.com/stwater20/taxi/issues" rel="noopener noreferrer">留言指正</a>。</p>
   </footer>
 </div>
@@ -344,11 +406,11 @@ window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 const EXHIBITS = [
   { name:"台灣", en:"TAIWAN", home:true, body:"#FFD400", roof:"#FFFFFF", shape:"sedan",
     color:"統一漆成黃色，大家叫它「小黃」", vacant:"擋風玻璃上的紅色「空車」燈亮著", tip:"不用給", short:"黃色",
-    facts:[["招車","路邊招手，或用電話、App 叫車"],["計費","起程＋續程跳表，停車或龜速時改算延滯；深夜、春節另有加成"],["司機","要考取計程車駕駛人執業登記證才能開"]],
+    facts:[["招車","路邊招手，或用電話、App 叫車"],["計費","起程＋續程跳表，停車或低速時改算延滯；深夜、春節另有加成"],["司機","要考取計程車駕駛人執業登記證才能開"]],
     fun:"「跳表」這個說法，就是因為每多走 200 公尺，表上的數字會啪一聲跳 5 元。" },
   { name:"日本", en:"JAPAN", body:"#1F2A44", roof:"#F2C94C", shape:"tall",
     color:"各家公司顏色不同，東京常見深藍色的 JPN TAXI", vacant:"紅字「空車」；載客中會改成「賃走」", tip:"不用給", short:"各家不同",
-    facts:[["上車","後座左門由司機遙控開關，不要自己用力關門"],["計費","跳表；東京起跳約 500 日圓，深夜加成"],["服務","白手套、蕾絲椅套是很多人的經典印象"]],
+    facts:[["上車","後座左門由司機遙控開關，等司機關門即可"],["計費","跳表；東京起跳約 500 日圓，深夜加成"],["服務","白手套、蕾絲椅套是很多人的經典印象"]],
     fun:"台灣擋風玻璃的「空車」燈，跟日本用的是同樣兩個字。" },
   { name:"香港", en:"HONG KONG", body:"#D7262E", roof:"#FFFFFF", shape:"sedan",
     color:"用顏色分區：紅色市區、綠色新界、藍色大嶼山", vacant:"車頂燈或擋風玻璃的「空車」牌", tip:"通常湊整數就好", short:"紅、綠、藍",
@@ -357,7 +419,7 @@ const EXHIBITS = [
   { name:"紐約", en:"NEW YORK", body:"#F7B500", roof:"#F2F2F2", shape:"sedan",
     color:"黃色，跟台灣一樣好認", vacant:"車頂號碼燈亮著＝空車", tip:"15%～20% 以上是常態", short:"黃色",
     facts:[["招車","路邊招手；機場有排班"],["計費","跳表加各種附加費，後座螢幕可以直接刷卡"],["牌照","營業牌照（medallion）數量有限，最高峰曾被炒到超過一百萬美元"]],
-    fun:"後座螢幕刷卡時會直接跳出 20%、25%、30% 的小費按鈕，不給要自己選。" },
+    fun:"後座螢幕刷卡時會直接跳出 20%、25%、30% 的小費按鈕，也可以自行選擇金額。" },
   { name:"倫敦", en:"LONDON", body:"#16181B", roof:"#F2A900", shape:"cab",
     color:"經典的黑色 black cab（現在也有彩繪廣告車）", vacant:"車頂黃色 TAXI 燈亮著＝空車", tip:"約一成，或湊整數", short:"黑色",
     facts:[["司機","要通過 The Knowledge 考試：背下市中心方圓 6 英里內約 25,000 條街，平均要念 3 到 4 年"],["車款","迴轉半徑非常小，窄街也能原地掉頭；新車多是電動車"],["空間","後座很寬，輪椅可以直接推上車"]],
@@ -405,8 +467,8 @@ function carSvg(e) {
   </svg>`;
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
-$("exhibits").innerHTML = EXHIBITS.map((e) => `
-  <article class="card exhibit${e.home ? " home" : ""}">
+$("exhibits").innerHTML = EXHIBITS.map((e,i) => `
+  <article id="exhibit-${i}" class="card exhibit${e.home ? " home" : ""}">
     <div class="head">${carSvg(e)}<h2>${esc(e.name)}<span class="tag">${esc(e.en)}</span></h2></div>
     <div>
       <dl class="facts">
@@ -416,13 +478,90 @@ $("exhibits").innerHTML = EXHIBITS.map((e) => `
         ${e.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
       </dl>
       <p class="fun">${esc(e.fun)}</p>
+      <div class="stampActions">
+        <small>旅程第 ${i+1} 站</small>
+        <button class="btn stamp">蓋上${esc(e.name)}章</button>
+        <button class="btn backPass">查看護照</button>
+      </div>
     </div>
   </article>`).join("");
 $("cmpBody").innerHTML = EXHIBITS.map((e) =>
   `<tr><td>${esc(e.name)}</td><td>${esc(e.short)}</td><td>${esc(e.vacant.replace(/（.*?）/, ""))}</td><td class="${e.tip === "不用給" ? "" : "yes"}">${esc(e.tip)}</td></tr>`).join("");
 
+/* 只在這個分頁集章。每張展卡都能蓋章，護照中的空格可直接前往展卡。 */
+const visited = new Set();
+const passport = $("passport"), ink = ["#b53527","#205e76","#9a4529","#25665a","#694773"];
+const codes = ["TW","JP","HK","NYC","LON","SEL","BKK","DE","DXB","SG"];
+function paintPassport() {
+  const g=passport.getContext("2d");
+  g.setTransform(3,0,0,3,0,0);
+  g.fillStyle="#f7efd9";g.fillRect(0,0,360,218);
+  for(let i=0;i<45;i++){g.fillStyle="#273536";g.fillRect(i*8, i%2?4:0,8,4);}
+  const font=' "PingFang TC","Microsoft JhengHei",system-ui,sans-serif';
+  g.fillStyle="#193837";g.font="900 18px"+font;g.textAlign="left";
+  g.fillText("小黃旅行護照",14,34);
+  g.textAlign="right";g.font="700 11px"+font;
+  g.fillText(visited.size===10?"環遊完成  ★  10 / 10":visited.size+" / 10",345,33);
+  g.textAlign="center";
+  EXHIBITS.forEach((e,i)=>{
+    const x=40+i%5*70, y=i<5?79:149, have=visited.has(i);
+    g.save();g.translate(x,y);g.rotate(have ? (i%3-1)*.15 : 0);
+    g.fillStyle=g.strokeStyle=have ? ink[(i*3+Math.floor(i/5))%5] : "#918976";
+    g.lineWidth=have?1.6:1;
+    if (!have) g.setLineDash([2,3]);
+    for(const radius of have?[30,27]:[28]) {
+      g.beginPath();g.arc(0,0,radius,0,Math.PI*2);g.stroke();
+    }
+    g.font="800 13px"+font;g.fillText(e.name,0,5);
+    g.font="700 9px"+font;g.fillText(have ? "★ "+codes[i]+" ★" : codes[i],0,-10);
+    if(have) {
+      g.fillRect(-11,13,22,4);g.fillRect(-7,10,13,3);g.fillRect(-2,8,4,2);
+      for(const a of [-7,7]){g.beginPath();g.arc(a,18,2,0,Math.PI*2);g.fill();}
+    }
+    g.restore();
+  });
+  g.font="700 10px"+font;g.fillStyle="#605e51";g.fillText("計程車博物館   •   TAXI.SECTOOLS.TW",180,205);
+  $("progress").textContent=visited.size===10 ? "十枚旅章都到齊了，旅途愉快！" : "已收集 "+visited.size+" / 10 枚";
+  passport.setAttribute("aria-label","小黃旅行護照，已收集 "+([...visited].map(i=>EXHIBITS[i].name).join("、")||"0 枚"));
+  $("savePass").disabled=visited.size===0;
+}
+function visit(i) {
+  const card=$("exhibit-"+i);
+  card.scrollIntoView({block:"start"});
+  card.querySelector("button").focus({preventScroll:true});
+}
+function nextStop() {
+  const i=EXHIBITS.findIndex((_,i)=>!visited.has(i));
+  if(i<0) { $("passportBox").scrollIntoView({block:"start"}); $("savePass").focus({preventScroll:true}); }
+  else visit(i);
+}
+passport.addEventListener("click",e=>{
+  const r=passport.getBoundingClientRect(),x=(e.clientX-r.left)*360/r.width,y=(e.clientY-r.top)*218/r.height;
+  const i=Math.round((x-40)/70);
+  if(i>=0 && i<5 && y>45 && y<183) visit(i+(y<114?0:5));
+});
+$("nextStop").addEventListener("click",nextStop);
+$("savePass").addEventListener("click",()=>{
+  const a=document.createElement("a");
+  a.download="taxi-passport.png";a.href=passport.toDataURL("image/png");a.click();
+});
+document.querySelectorAll(".stamp").forEach((btn,i)=>btn.addEventListener("click",()=>{
+  if (visited.has(i)) { nextStop();return; }
+  visited.add(i);paintPassport();
+  btn.textContent="已蓋章 · 下一站";
+  btn.classList.add("collected");
+  btn.parentElement.querySelector("small").textContent=EXHIBITS[i].name+" · 第 "+visited.size+" 枚";
+  if (visited.size===10) nextStop();
+}));
+paintPassport();
+document.querySelectorAll(".backPass").forEach(btn=>btn.addEventListener("click",()=>{
+  $("passportBox").scrollIntoView({block:"start"});
+  $("nextStop").focus({preventScroll:true});
+}));
+
 /* ══════════════ 跳表試算（跟主程式同一套公式，台北費率） ══════════════ */
-const RATE = { base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20 };
+const revised = Date.now() >= Date.parse("2027-04-01T00:00:00+08:00");
+const RATE = { base:revised?100:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:revised?30:20 };
 function fareOf(meters, idleSec, night) {
   const stepUnits = Math.ceil(Math.max(0, meters - RATE.baseDist) / RATE.stepDist);
   const waitUnits = Math.floor(idleSec / RATE.waitSec);

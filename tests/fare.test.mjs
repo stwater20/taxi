@@ -144,3 +144,22 @@ test("明細各項相加等於總計", () => {
     }
   }
 });
+
+const { taipeiRate, splitFare, taiwanHour } = await import(
+  "data:text/javascript," + encodeURIComponent(block + "\nexport { taipeiRate, splitFare, taiwanHour };")
+);
+test("北北基按台灣日期切換費率，春節末日仍加收，改表前維持原價", () => {
+  const rate = at => ({ ...RATES.北北基, ...taipeiRate(Date.parse(at)) });
+  assert.equal(rate("2027-01-31T15:59:59Z").extra, 0);
+  assert.equal(rate("2027-01-31T16:00:00Z").extra, 50);
+  assert.equal(rate("2027-02-10T15:59:59Z").extra, 50);
+  assert.equal(rate("2027-02-10T16:00:00Z").extra, 0);
+  const old = rate("2027-03-31T15:59:59Z"), revised = rate("2027-03-31T16:00:00Z");
+  assert.equal(computeFare(5000, 0, old, true).total, 200);
+  assert.equal(computeFare(5000, 0, revised, true).total, 225);
+  assert.equal(taiwanHour(Date.parse("2027-03-31T15:00:00Z")),23);
+});
+test("分攤到整元，處理餘數", () => {
+  assert.equal(splitFare(195,4), "3 人付 49 元，1 人付 48 元");
+  assert.equal(splitFare(180,3), "每人 60 元");
+});

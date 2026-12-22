@@ -39,3 +39,23 @@ if __name__ == "__main__":
         parser.feed(Path(page).read_text(encoding="utf-8"))
         parser.close()
         print(f"{page}: resource links checked. All {parser.outbound} outbound links are referrer-safe.")
+
+    import json
+    import re
+    import struct
+    import xml.etree.ElementTree as ET
+    locations = {elem.text for elem in ET.parse('sitemap.xml').findall(".//{*}loc")}
+    assert locations == set(PAGES.values())
+    for page, canonical in PAGES.items():
+        source = Path(page).read_text()
+        assert len(re.findall(r'<h1[ >]',source)) == 1
+        assert source.count(f'<link rel="canonical" href="{canonical}">') == 1
+        data = json.loads(source.split('<script type="application/ld+json">')[1].split('</script>')[0])
+        assert data["url"] == canonical
+        assert f'property="og:url" content="{canonical}"' in source
+        assert f'property="og:image" content="{data["image"]}"' in source
+        preview = Path(data["image"].split("/")[-1]).read_bytes()
+        assert struct.unpack(">II",preview[16:24]) == (1200,630)
+        if page == "index.html":
+            assert "<title>計程車跳表模擬器 | SecTools.tw</title>" in source
+        print(page, 'SEO checks passed.')
