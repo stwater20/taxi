@@ -57,6 +57,59 @@ const dir = process.argv[3];
       assert.equal(await read("document.documentElement.scrollWidth"),width,"width "+width);
     }
     assert.equal(await read("watches.length"),0);
+    // Local-only voice selection. Simulate missing packs and distinguish Mandarin,
+    // Cantonese and Hokkien even on machines with no voices installed.
+    await page.evaluate(()=>{
+      window.spoken=[];
+      window.testVoices=["zh-TW","zh-HK","en-US","ja-JP","nan-TW","yue-HK"].map(lang=>({
+        name:lang,lang,voiceURI:lang,localService:true
+      }));
+      window.testVoices.unshift({name:"Cloud",lang:"zh-TW",voiceURI:"Cloud",localService:false});
+      Object.defineProperty(window,"SpeechSynthesisUtterance",{value:class {constructor(text){this.text=text}}});
+      Object.defineProperties(speechSynthesis,{
+        getVoices:{value:()=>testVoices},
+        speak:{value:u=>{spoken.push([u.lang,u.text,u.voice.localService]);u.onend?.()}},
+        cancel:{value:()=>{}}
+      });
+      document.getElementById("voice").checked=true;
+      refreshVoices();
+    });
+    await click("btnSettings");
+    for (const [lang,match,word] of [["zh",/^zh-TW$/,"車資"],["ja",/^ja/,"運賃"],["en",/^en/,"Taiwan dollars"],["yue",/^(zh|yue)-HK/,"行咗"]]) {
+      await page.selectOption("#voiceLang",lang);
+      await click("btnSoundTest");
+      const [locale,line,local]=await read("spoken.at(-1)");
+      assert.match(locale,match);
+      assert.ok(local && line.includes(word) && line.includes("130"));
+      assert.equal(await read("localVoices().some(v=>!v.localService)"),false);
+      const parts=await read('spoken.length');
+      await read('say(startSpeech({nightFee:1},{nightPct:20,extra:50}));say([["pause"]]);say([["resume"]]);say([["jam",3,95]]);say([["fare",125]]);say([["end",3.5,8,130]])');
+      const messages=await read('spoken.slice('+parts+')');
+      assert.equal(messages.length,6);
+      assert.ok(messages.every(([code,s])=>code===locale && s && !s.includes("undefined")));
+      assert.ok(messages[0][1].includes("20") && messages[0][1].includes("50"));
+      assert.ok(messages[5][1].includes("3.5") && messages[5][1].includes("130"));
+    }
+    await read('testVoices=testVoices.filter(v=>!v.localService);refreshVoices()');
+    await page.selectOption("#voiceLang","zh");
+    await click("btnSoundTest");
+    assert.match(await page.textContent("#soundHint"),/字幕/);
+    await page.selectOption("#voiceLang","nan");
+    await click("btnSoundTest");
+    await page.waitForFunction(()=>speaking?.sources?.length>2);
+    assert.ok(await read('speaking.sources.every(s=>s.buffer.duration>0)'));
+    assert.deepEqual(await read('taigiNumber(215)'),["200","1","10","5"]);
+    assert.deepEqual(await read('taigiNumber(130)'),["100","30"]);
+    assert.deepEqual(await read('taigiNumber(105.5)'),["100","zero","5","point","5"]);
+    assert.ok(await read('taigiClips("end",12.3,30,215).every(key=>clipBank.clips[key])'));
+    await shot("voice","#voiceOpts");
+    await click("voice");
+    assert.equal(await read('speaking'),null);
+    await click("sheetDone");
+    const footer=await page.locator("footer .links a").evaluateAll(links=>links.map(l=>[getComputedStyle(l).color,getComputedStyle(l).fontSize,!!l.querySelector("svg")]));
+    assert.ok(footer.every(x=>x[0]===footer[0][0] && x[1]===footer[0][1]));
+    assert.equal(footer.at(-1)[2],true);
+    await shot("footer","footer nav");
     await page.click('a[href="#estimate"]');
     assert.match(await page.textContent("#estimateResult"),/NT\$\d+/);
     await page.fill("#people","4");
@@ -85,11 +138,19 @@ const dir = process.argv[3];
     assert.deepEqual(await read("[state,receiptActions.hidden,receiptData,receiptText]"),["running",true,null,""]);
     await click("kFree");await click("record");await click("kGo");
     await read("fix(121.510); fix(121.513); fix(121.515,25.042); fix(121.521,25.042); fix(121.525,25.042); fix(121.525,25.036); fix(121.532,25.036)");
+    await page.click("#liveRoute summary");
+    await page.waitForSelector("#liveMap:visible");
+    assert.ok(await read("streetCells.length>0 && lastRendered===route.at(-1)"));
+    await shot("live","#liveRoute");
+    await click("nearby");
+    assert.equal(await page.getAttribute("#nearby","aria-pressed"),"true");
     await click("kPause");await click("kGo");
     await read("fix(121.534,25.036);fix(121.535,25.033);fix(121.543,25.033)");
     await click("kPay");
     assert.deepEqual(await read("[route.length,route[7].start,anchor,watchId,maskRoute.checked,postcard.hidden]"),[10,true,null,null,true,false]);
     assert.equal(await read("visiblePath(route,true).length"),8);
+    assert.ok(await read("liveRoute.hidden && !liveRoute.open && !lastRendered && liveMap.getContext('2d').getImageData(0,0,1,1).data[3]===0"));
+    assert.ok(await read("streetCells.some(c=>c[4].some(group=>group.lines))"));
     await shot("card","#postcard");
     await click("useTrip");
     assert.ok(await read('estimateResult.textContent.includes("NT$"+receiptData.total)'));
@@ -99,7 +160,12 @@ const dir = process.argv[3];
     assert.equal(await read("shared.type"),"image/png");
     const file=page.waitForEvent("download");await click("saveCard");
     assert.match((await file).suggestedFilename(),/\.png$/);
-    await click("maskRoute");await click("forgetRoute");
+    const masked=await read("routeCanvas.toDataURL()");
+    await click("maskRoute");
+    assert.ok(masked!==await read("routeCanvas.toDataURL()"));
+    await click("maskRoute");
+    assert.equal(masked===await read("routeCanvas.toDataURL()"),true);
+    await click("forgetRoute");
     assert.deepEqual(await read("[route.length,postcard.hidden,receipt.hidden,maskRoute.checked]"),[0,true,false,true]);
     await click("kFree");
     assert.deepEqual(await read("[km.dataset.raw||null,minutes.dataset.raw||null,km.value,minutes.value]"),[null,null,"5","3"]);
@@ -138,6 +204,6 @@ const dir = process.argv[3];
     }
     assert.deepEqual(errors,[]);
     if(base.startsWith("file:"))assert.deepEqual(external,[]);
-    console.log("PASS meter, GPS, reset, receipt, route, sharing, museum, game, estimate. Extra requests:",external.map(u=>new URL(u).pathname));
+    console.log("PASS meter, GPS, reset, receipt, live OSM map, sharing, museum, game, estimate, voices, footer. Extra requests:",external.map(u=>new URL(u).pathname));
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

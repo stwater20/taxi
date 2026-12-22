@@ -17,9 +17,9 @@
 - **開機自我檢測** —— 一打開所有段落全亮「8.8.8.8.」，跟計費表通電時一樣
 - **點陣跑馬燈** —— 空車時捲動目前費率，載客時「歡迎搭乘 請繫好安全帶」，收費後「謝謝搭乘 請記得您的隨身物品」
 - **實體按鍵** —— 載客（開始）、暫停（停表，里程與延滯都不計）、收費（結算並印收據）、空車（歸零）。按錯鍵會「嗶嗶」兩聲
-- **跳表聲** —— 每跳一次「嗶」一聲（電子錶蜂鳴器），也可以換成老式繼電器的「喀」或靜音。按鍵也有按鍵音。全部用 Web Audio 即時合成，**不載入任何音檔**（那會是網路請求）
-- **中文語音播報（像叫車 App）** —— 上車「您好，歡迎搭乘。行程開始，請繫好安全帶」並說明夜間加成；行車中每公里報「已行駛 3 公里，目前車資 130 元」、塞車每 3 分鐘提醒延滯；抵達時「已抵達目的地。本次行程 5.3 公里，共 12 分鐘，車資 215 元。謝謝搭乘，下車時請注意後方來車，並記得您的隨身物品」。可選精簡／標準／詳細、挑語音、調語速
-  - **只用裝置內建語音**（`localService`），自動挑最自然的台灣華語語音（Enhanced／Premium 優先）；有內建清單卻沒有中文語音時寧可不念，也不改用會把文字送出去的雲端語音。若無法確認為本機語音就略過播報
+- **跳表聲** —— 每跳一次「嗶」一聲（電子錶蜂鳴器），也可以換成老式繼電器的「喀」或靜音。按鍵也有按鍵音。按鍵和跳表音效用 Web Audio 即時合成。
+- **五種語音播報**。可選中文（國語）、英文、日文、台語和廣東話，支援試聽、語速和精簡／標準／詳細三種頻率。播報包含上車、夜間加成、其他加成、暫停、續程、里程、延滯、跳表及抵達。跳表聲與語音可分別開關。
+- **台灣路線地圖**。出發前選「記錄本趟路線」，載客後展開地圖查看整趟路線或最近位置。收費時即時地圖會關閉，改以預設遮蔽頭尾的紀念卡預覽。試跑模式使用台北市區示範環線。
 - **列印乘車證明** —— 收費後 58mm 熱感紙的「乘車證明」從出紙口一格一格印出來，配步進馬達聲與撕紙聲，有流水號；車號可以自己改
 - **分享乘車證明** —— 收費後一鍵把乘車證明畫成圖片，用手機的分享選單傳給朋友（LINE、IG⋯）。圖片在本機用 canvas 畫，不經過任何伺服器；不支援分享的瀏覽器仍可「複製明細」
 - **本班累計** —— 排除試跑和取消的行程，記下這班載了幾趟、營收、里程、平均車資。只在記憶體，關掉頁面就歸零
@@ -108,9 +108,21 @@ python3 -m http.server 8000
 
 ## GPS 部署與離線底圖
 
-HTTPS 回應需允許同來源定位。Cloudflare 全站規則若使用 `geolocation=()`，需在其後僅對 `taxi.sectools.tw` 的 `/` 和 `/index.html` 設定 `Permissions-Policy: geolocation=(self), camera=(), microphone=()`。博物館不需定位。開放權限政策後，乘客仍需自行授權。
+Cloudflare 由一條 `Security headers (all hostnames)` 統一設定 `Permissions-Policy: geolocation=(self), camera=(), microphone=()`。無需再為個別網站覆寫相同標頭。瀏覽器仍須取得使用者授權，博物館不會要求定位。
+
+街道簡圖 © [OpenStreetMap 貢獻者](https://www.openstreetmap.org/copyright)，使用 [Geofabrik 台灣摘錄](https://download.geofabrik.de/asia/taiwan.html) 的 `taiwan-261221.osm.pbf`。路網經篩選、合併、簡化、分區和差分編碼，包含主要道路、部分具名街道、河流與鐵路，省略部分小巷。黃線按 GPS 取樣點連線，無導航或道路吸附功能。查看大範圍或缺少街道資料時沿用國省道簡圖。兩套圖資分開儲存和繪製。
+
+衍生街道資料庫採 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)，可從 [index.html 原始檔](https://raw.githubusercontent.com/stwater20/taxi/main/index.html) 擷取 `id="osmMap"` 的 JSON。每格含萬分之一度的西、南、東、北界和圖層陣列，圖層包含類型、以 `unpack` 讀取的座標和路名索引。示範路線亦取自 OSM。重建時另外安裝 osmium、shapely、pyshp 和 pyproj，執行 `python3 tools/build_osm.py taiwan-261221.osm.pbf > osm.json`，以產出內容替換該 JSON。
 
 內嵌圖資取自內政部國土測繪中心的[鄉鎮市區界線](https://data.gov.tw/dataset/7440)（TOWN_MOI_1140318，經 [pdmaptw](https://github.com/plotdb/pdmaptw) 轉換）及[國道及省道道路中線](https://data.gov.tw/dataset/73232)（1151110）。圖資依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)提供，簡化後僅用於路線示意。重建底圖時才需要安裝 pyshp、pyproj、shapely，執行 `python3 tools/build_map.py town.map.js roads.zip`。一般使用不需要建置。
+
+## 離線語音
+
+裝置語音只選瀏覽器標記為 `localService` 且語言符合的項目，未安裝對應語音時會顯示字幕。台語預設使用內建 AI 合成片段，透過 Web Audio 在本機依車資和里程拼接。合成發音及接續處可能不夠自然。語音及圖資隨 HTML 提供，無須將個別行程或座標傳給地圖或語音服務。
+
+`taigiAudio` 使用 Ryan Jelinek 的 [Guā-hâng TTS](https://huggingface.co/Ryanjelly/gua-hang-taigi-tts/tree/c436620d4d06566b3d2cbef76ea152906dc3f34c) 合成，訓練語料為意傳科技台灣媠聲 Suí-siann 0.2.1（王秀容朗讀）。本專案撰寫台羅台詞、合成、裁切、調整音量及編碼，合成片段依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享。[模型授權及出處](https://huggingface.co/Ryanjelly/gua-hang-taigi-tts/blob/main/LICENCES.md)。
+
+若要重製，請使用 Python 3.11、該版本的模型及其 requirements.txt，並安裝 FFmpeg。執行 `PYTHONPATH=/path/to/gua-hang-taigi-tts python3 tools/build_taigi.py > taigi.json`，以結果替換 `id="taigiAudio"` 的 JSON。三項分別是取樣率、各片段的起始位置與長度（以樣本為單位）、Base64 MP3。
 
 ## 技術
 
@@ -176,7 +188,7 @@ CI 另外設了三道守門，任何一道失敗就不給合併：
 
 ## 授權
 
-MIT。詳見 [LICENSE](LICENSE)。
+程式碼依 [MIT](LICENSE) 授權。街道路網、國土測繪中心圖資與台語合成片段分別適用上方列出的授權。
 
 ---
 
