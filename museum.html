@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
+<meta name="description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。看車猜地點、收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SecTools.tw">
 <meta property="og:title" content="計程車博物館｜世界小黃集章、小黃大亨遊戲 | SecTools.tw">
-<meta property="og:description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
+<meta property="og:description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。看車猜地點、收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
 <meta property="og:url" content="https://taxi.sectools.tw/museum.html">
 <meta property="og:image" content="https://taxi.sectools.tw/museum-share.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="計程車博物館功能預覽">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="計程車博物館｜世界小黃集章、小黃大亨遊戲 | SecTools.tw">
-<meta name="twitter:description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
+<meta name="twitter:description" content="逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。看車猜地點、收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。">
 <meta name="twitter:image" content="https://taxi.sectools.tw/museum-share.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://taxi.sectools.tw/museum.html">
@@ -33,13 +33,19 @@
   "url": "https://taxi.sectools.tw/museum.html",
   "image": "https://taxi.sectools.tw/museum-share.png",
   "inLanguage": "zh-Hant-TW",
-  "description": "逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。",
+  "description": "逛線上計程車博物館，認識台灣、日本、香港、倫敦等十地的車色、空車燈與小費習慣。看車猜地點、收集旅行印章、玩小黃大亨，拉動滑桿了解跳表怎麼算。",
   "publisher": {
     "@type": "Organization",
     "name": "SecTools.tw",
     "url": "https://sectools.tw/"
   },
+  "dateModified": "2026-12-29",
   "hasPart": [
+    {
+      "@type": "WebPageElement",
+      "name": "看車猜地點",
+      "url": "https://taxi.sectools.tw/museum.html#quiz"
+    },
     {
       "@type": "WebPageElement",
       "name": "世界計程車集章護照",
@@ -55,6 +61,14 @@
       "name": "跳表怎麼算",
       "url": "https://taxi.sectools.tw/museum.html#meter"
     }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"計程車跳表模擬器","item":"https://taxi.sectools.tw/"},
+    {"@type":"ListItem","position":2,"name":"計程車博物館","item":"https://taxi.sectools.tw/museum.html"}
   ]
 }</script>
 <style>
@@ -201,6 +215,21 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
 #passportBox p{margin-bottom:0}
 @media(max-width:360px){.wordmark h1{font-size:15px}.toMeter{padding:9px}.tabs button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+#quiz{background:linear-gradient(110deg,#182137,#1b1928);border-color:#41415a;scroll-margin-top:65px}
+#quiz summary{cursor:pointer;font-weight:800;font-size:15px;color:#ffe47d}
+#quiz summary small{font-size:12px;color:#d4daed;font-weight:500;margin-left:10px}
+#quiz .showroom{position:relative;border-radius:12px;overflow:hidden;isolation:isolate;background:linear-gradient(#192541,#706796 38%,#f5a882 69%,#1e2137 70%,#454566 84%,#1d2034);margin-top:14px}
+.showroom::before{content:"";position:absolute;z-index:-1;inset:24% 0 30%;background:repeating-linear-gradient(90deg,#151f34 0 5px,transparent 5px 8px),repeating-linear-gradient(#2d334c 0 5px,#f7c56e 5px 7px);clip-path:polygon(0 20%,11% 20%,11% 42%,18% 42%,18% 0,29% 0,29% 32%,41% 32%,41% 67%,56% 67%,56% 20%,70% 20%,70% 34%,80% 34%,80% 5%,90% 5%,90% 47%,100% 47%,100% 100%,0 100%)}
+.showroom::after{content:"";position:absolute;top:92%;height:2px;inset-inline:0;background:repeating-linear-gradient(90deg,#bdb9c3 0 23px,transparent 23px 59px)}
+.showroom svg{display:block;width:min(62%,218px);margin:15px auto 6px;filter:drop-shadow(0 4px 3px #1114)}
+#quizClue{margin:12px 0;color:#f0f3ff;font-weight:600}
+#answers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#answers button{padding:10px 0;border-color:#ffffff28}
+#answers .correct{background:#74ebc6;color:#0c2721}
+#answers .miss{border-color:#ff9c86;color:#ffae9a}
+#quizFeedback{color:#e6eafa}
+#quizFeedback:empty{display:none}
+#quizScore{color:#cdcde1;font-size:12px;font-weight:600}
 </style>
 </head>
 <body>
@@ -227,6 +256,18 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
     <p class="eyebrow">第一展廳</p>
     <h2 class="hall">搭上世界各地的計程車</h2>
     <p class="lead">從台灣小黃到倫敦黑頭車，看看十地的車色、空車燈和小費習慣。每逛一站，都能在旅行護照蓋一枚章。</p>
+    <details id="quiz" class="card">
+      <summary>看車猜地點<small>答對就能蓋章</small></summary>
+      <div id="quizCar" class="showroom"></div>
+      <p id="quizClue"></p>
+      <div id="answers" role="group" aria-label="選一個地點"></div>
+      <p id="quizFeedback" role="status"></p>
+      <div class="stampActions">
+        <span id="quizScore"></span>
+        <button id="seeExhibit" class="btn" hidden>看展卡</button>
+        <button id="nextQuiz" class="btn primary" hidden>下一題</button>
+      </div>
+    </details>
     <section id="passportBox" class="card">
       <canvas id="passport" width="1080" height="654" role="img" aria-label="小黃旅行護照"></canvas>
       <div class="stampActions"><button class="btn primary" id="nextStop">前往下一站</button><button class="btn" id="savePass" disabled>下載護照</button></div>
@@ -343,7 +384,7 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
         <li><b>起程（起跳）</b>：一上車就收的錢，台北原為 85 元，2027 年 4 月 1 日改表後為 100 元，包含前 1.25 公里。</li>
         <li><b>續程</b>：超過起程距離後，每多 200 公尺跳 5 元。表會「跳」，名字就是這樣來的。</li>
         <li><b>延滯</b>：車子停著或開很慢（塞車、等紅燈）時改用時間算，台北是每累計 60 秒跳 5 元。</li>
-        <li><b>夜間加成</b>：深夜搭車另外加收。北北基原為每趟加 20 元，2027 年 4 月 1 日改表後加 30 元，台南、高雄是車資加兩成，各縣市不一樣。</li>
+        <li><b>夜間加成</b>：深夜搭車另外加收。北北基原為每趟加 20 元，2027 年 4 月 1 日改表後加 30 元，台南按日間車資加兩成，高雄則縮短夜間起程距離、續程距離與延滯秒數。<a href="fares.html">查各地日夜車資</a>。</li>
         <li><b>春節加成</b>：過年期間各縣市會另外公告加成，所以過年搭車會比平常貴。</li>
         <li><b>空車燈</b>：擋風玻璃上的紅色「空車」亮著，代表可以招手；熄了就是有人坐。</li>
       </ul>
@@ -371,7 +412,7 @@ footer a{color:var(--taxi);text-decoration:none;border-bottom:1px solid rgba(255
   <footer>
     <p>計程車博物館是 <a href="./">台灣計程車跳表</a> 的附設展館。館內不讀取定位。遊戲分數與集章進度只留在本次瀏覽中，下載的護照則由你保管。</p>
     <p><a href="https://sectools.tw/archives/2915" rel="noopener noreferrer">看看怎麼製作小黃路線紀念卡</a></p>
-    <p><a href="./#estimate">回到計程車車資試算與分攤</a> · <a href="https://sectools.tw/tools" rel="noopener noreferrer">SecTools.tw 工具集</a></p>
+    <p><a href="fares.html">比較台灣各縣市計程車費率</a> · <a href="./#estimate">回到計程車車資試算與分攤</a> · <a href="https://sectools.tw/tools" rel="noopener noreferrer">SecTools.tw 工具集</a></p>
     <p>原始碼在 <a href="https://github.com/stwater20/taxi" rel="noopener noreferrer">GitHub</a>，展覽內容有錯歡迎<a href="https://github.com/stwater20/taxi/issues" rel="noopener noreferrer">留言指正</a>。</p>
   </footer>
 </div>
@@ -415,7 +456,7 @@ const EXHIBITS = [
     fun:"台灣擋風玻璃的「空車」燈，跟日本用的是同樣兩個字。" },
   { name:"香港", en:"HONG KONG", body:"#D7262E", roof:"#FFFFFF", shape:"sedan",
     color:"用顏色分區：紅色市區、綠色新界、藍色大嶼山", vacant:"車頂燈或擋風玻璃的「空車」牌", tip:"通常湊整數就好", short:"紅、綠、藍",
-    facts:[["分區","綠色只能在新界、藍色只能在大嶼山營業，紅色大部分地方都能去"],["計費","跳表；放後車廂的行李、過隧道的費用另外算"],["車款","長年以 Toyota Crown Comfort 為代表，近年換成油電車"]],
+    facts:[["分區","不同車色有各自的服務範圍，搭車前可先確認目的地"],["計費","跳表；放後車廂的行李、過隧道的費用另外算"],["車款","長年以 Toyota Crown Comfort 為代表，近年換成油電車"]],
     fun:"在香港搭車過海底隧道，乘客通常要付隧道費，有些還要付司機回程的那一段。" },
   { name:"紐約", en:"NEW YORK", body:"#F7B500", roof:"#F2F2F2", shape:"sedan",
     color:"黃色，跟台灣一樣好認", vacant:"車頂號碼燈亮著＝空車", tip:"15%～20% 以上是常態", short:"黃色",
@@ -427,11 +468,11 @@ const EXHIBITS = [
     fun:"倫敦司機考 The Knowledge 時，要騎著機車把考試路線一條一條跑過、背起來。" },
   { name:"首爾", en:"SEOUL", body:"#F28A2E", roof:"#FFFFFF", shape:"sedan",
     color:"一般計程車常見橘色或銀白色；黑色的是「模範計程車」", vacant:"擋風玻璃的紅色「빈차（空車）」燈", tip:"不用給", short:"橘、白、黑",
-    facts:[["分級","黑色模範計程車比較貴，但車更好、服務更講究"],["計費","跳表；深夜有加成"],["叫車","用 App 叫車非常普遍"]],
+    facts:[["分級","黑色模範計程車採用較高的費率"],["計費","跳表；深夜有加成"],["叫車","用 App 叫車非常普遍"]],
     fun:"韓文的「빈차」意思就是空車，連燈的位置都跟台灣差不多。" },
   { name:"曼谷", en:"BANGKOK", body:"#EC4C8C", roof:"#F2F2F2", shape:"sedan",
     color:"超鮮豔：粉紅、綠黃雙色、橘色都有", vacant:"擋風玻璃旁的紅燈亮著", tip:"湊整數", short:"粉紅等多色",
-    facts:[["車頂","寫著 TAXI-METER，代表照表收費"],["提醒","上車先確認司機會按表，不要先講好價錢"],["塞車","市區很塞，延滯會跳得很兇"]],
+    facts:[["車頂","寫著 TAXI-METER，代表照表收費"],["提醒","上車前可以先和司機確認計費方式"],["塞車","尖峰時段車多，車資會隨等候時間增加"]],
     fun:"曼谷計程車的顏色一部分是看車行，一部分是看車是車行的還是司機自己的。" },
   { name:"德國", en:"GERMANY", body:"#EDE3C6", roof:"#FFD400", shape:"sedan",
     color:"傳統上統一漆成象牙色（淡米色）", vacant:"車頂 TAXI 燈亮著", tip:"約一成或湊整數", short:"象牙色",
@@ -464,7 +505,12 @@ function carSvg(e) {
     <ellipse cx="50" cy="50" rx="44" ry="3" fill="#000" opacity=".5"/>
     <rect x="40" y="${e.shape === "sedan" ? 8 : 6}" width="18" height="6" rx="2" fill="${r}" stroke="#3A3F47" stroke-width=".8"/>
     ${body}
+    <path d="M48 26v11M36 30h5m15 0h5M35 37h30" stroke="#11182c" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="9" y="30" width="4" height="4" rx="1" fill="#fd6347"/>
+    <path d="M84 30h5l2 4h-6Z" fill="#fffaca"/>
+    <path d="M20 27h48" stroke="white" opacity=".3"/>
     <circle cx="25" cy="40" r="7" fill="#15171A" stroke="#555" stroke-width="2"/><circle cx="75" cy="40" r="7" fill="#15171A" stroke="#555" stroke-width="2"/>
+    <g fill="#cad1dc" stroke="#657189"><circle cx="25" cy="40" r="3.5"/><circle cx="75" cy="40" r="3.5"/></g>
   </svg>`;
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -546,15 +592,100 @@ $("savePass").addEventListener("click",()=>{
   const a=document.createElement("a");
   a.download="taxi-passport.png";a.href=passport.toDataURL("image/png");a.click();
 });
-document.querySelectorAll(".stamp").forEach((btn,i)=>btn.addEventListener("click",()=>{
-  if (visited.has(i)) { nextStop();return; }
-  visited.add(i);paintPassport();
-  btn.textContent="已蓋章 · 下一站";
+const stampButtons = document.querySelectorAll(".stamp");
+function collect(i) {
+  if (visited.has(i)) return false;
+  visited.add(i);
+  paintPassport();
+  const btn = stampButtons[i];
+  btn.textContent = "已蓋章 · 下一站";
   btn.classList.add("collected");
-  btn.parentElement.querySelector("small").textContent=EXHIBITS[i].name+" · 第 "+visited.size+" 枚";
-  if (visited.size===10) nextStop();
+  btn.parentElement.querySelector("small").textContent = EXHIBITS[i].name + " · 第 " + visited.size + " 枚";
+  return true;
+}
+stampButtons.forEach((btn,i) => btn.addEventListener("click", () => {
+  if (!collect(i) || visited.size === EXHIBITS.length) nextStop();
 }));
 paintPassport();
+
+// 每回合各地出現一次。答錯仍能前往展卡讀故事、補蓋章。
+const clues = {
+  TAIWAN:"大家叫它「小黃」，擋風玻璃前有紅色的空車燈。",
+  JAPAN:"上車時，先等司機遙控打開後座左門。",
+  "HONG KONG":"當地叫它「的士」，紅、綠、藍三色各有服務範圍。",
+  "NEW YORK":"這裡也有黃色計程車，車頂的號碼燈亮起表示可以搭。",
+  LONDON:"經典黑頭車的司機要通過 The Knowledge 考試。",
+  SEOUL:"橘色車裡亮起「빈차」，表示這台車可以上客。",
+  BANGKOK:"除了粉紅色計程車，街上也常見綠黃雙色的車身。",
+  GERMANY:"傳統車身是淡淡的象牙色，斯圖加特是這個國家的城市。",
+  DUBAI:"米色車身搭配不同車頂顏色，還有粉紅車頂的女性與家庭專車。",
+  SINGAPORE:"在這座城市國家，車頂的綠色 TAXI 燈代表空車。"
+};
+function shuffled(list) {
+  for (let i=list.length-1; i>0; --i) {
+    const j = Math.floor(Math.random() * (i+1));
+    [list[i],list[j]] = [list[j],list[i]];
+  }
+  return list;
+}
+let deck = [], currentStop, score = 0, answered = false;
+function askQuiz() {
+  if (!deck.length) {
+    deck = shuffled(EXHIBITS.map((_,i) => i));
+    score = 0;
+  }
+  currentStop = deck.pop();
+  answered = false;
+  const e = EXHIBITS[currentStop];
+  $("quizScore").textContent = "第 " + (EXHIBITS.length-deck.length) + " / " + EXHIBITS.length + " 題 · 答對 " + score + " 題";
+  $("quizCar").innerHTML = carSvg(e);
+  $("quizClue").textContent = clues[e.en] + " 猜猜是哪裡？";
+  $("quizFeedback").textContent = "";
+  $("nextQuiz").hidden = $("seeExhibit").hidden = true;
+  $("answers").replaceChildren();
+  const others = shuffled(EXHIBITS.map((_,i) => i).filter(i => i !== currentStop)).slice(0,2);
+  for (const i of shuffled([currentStop,...others])) {
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.textContent = EXHIBITS[i].name;
+    btn.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      let feedback;
+      if (i === currentStop) {
+        score++;
+        feedback = collect(i) ? "答對了！護照已蓋上" + e.name + "章。" : "答對了！你已經有" + e.name + "章了。";
+      } else {
+        feedback = "這一站是" + e.name + "。可以到展卡看看，順便蓋章。";
+        btn.classList.add("miss");
+      }
+      for (const choice of $("answers").children) {
+        choice.disabled = true;
+        if (choice.textContent === e.name) choice.classList.add("correct");
+      }
+      $("quizFeedback").textContent = feedback + " " + e.fun;
+      $("quizScore").textContent = "答對 " + score + " / " + (EXHIBITS.length-deck.length);
+      $("nextQuiz").textContent = deck.length ? "下一題" : "再玩一輪";
+      $("nextQuiz").hidden = $("seeExhibit").hidden = false;
+      $("nextQuiz").focus({preventScroll:true});
+    });
+    $("answers").append(btn);
+  }
+}
+$("seeExhibit").addEventListener("click", () => visit(currentStop));
+$("nextQuiz").addEventListener("click", () => {
+  askQuiz();
+  $("answers").firstChild.focus({preventScroll:true});
+});
+askQuiz();
+function openQuiz() {
+  if (location.hash === "#quiz") {
+    $("quiz").open = true;
+    $("quiz").scrollIntoView({block:"start"});
+  }
+}
+window.addEventListener("hashchange", openQuiz);
+openQuiz();
 document.querySelectorAll(".backPass").forEach(btn=>btn.addEventListener("click",()=>{
   $("passportBox").scrollIntoView({block:"start"});
   $("nextStop").focus({preventScroll:true});

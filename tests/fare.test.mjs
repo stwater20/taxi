@@ -4,6 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { Script } from "node:vm";
 
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -24,7 +25,7 @@ const RATES = {
   台中:     { base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
   彰化:     { base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
   南投:     { base:100, baseDist:1850, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0  },
-  台南高雄: { base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
+  台南: { base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
   屏東:     { base:100, baseDist:1000, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
   宜蘭日:   { base:120, baseDist:1500, stepDist:250, step:5, waitSec:100, wait:5, night:0,  nightPct:0  },
   宜蘭夜:   { base:120, baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:0  }
@@ -51,8 +52,8 @@ test("延滯計時：未滿一個計時單位不跳表", () => {
   assert.equal(fare(1000, 59, "北北基"), 85);
   assert.equal(fare(1000, 60, "北北基"), 90);
   assert.equal(fare(1000, 125, "北北基"), 95);
-  assert.equal(fare(1000, 99, "台南高雄"), 85);   // 台南高雄是每 100 秒
-  assert.equal(fare(1000, 100, "台南高雄"), 90);
+  assert.equal(fare(1000, 99, "台南"), 85);   // 台南是每 100 秒
+  assert.equal(fare(1000, 100, "台南"), 90);
   assert.equal(fare(1000, 79, "桃園"), 90);       // 桃園是每 80 秒
   assert.equal(fare(1000, 80, "桃園"), 95);
 });
@@ -63,14 +64,14 @@ test("夜間加成（定額）：北北基、台中每趟固定加 20 元", () =
   assert.equal(fare(3000, 0, "北北基", false), 130);
 });
 
-test("夜間加成（比例）：台南高雄依日間運價加兩成", () => {
-  assert.equal(fare(3000, 0, "台南高雄", false), 130);
-  assert.equal(fare(3000, 0, "台南高雄", true), 156);   // 130 × 1.2
-  assert.equal(fare(1250, 0, "台南高雄", true), 102);   // 85 × 1.2 = 102
+test("夜間加成（比例）：台南依日間運價加兩成", () => {
+  assert.equal(fare(3000, 0, "台南", false), 130);
+  assert.equal(fare(3000, 0, "台南", true), 156);   // 130 × 1.2
+  assert.equal(fare(1250, 0, "台南", true), 102);   // 85 × 1.2 = 102
 });
 
 test("夜間加成計入延滯計時後的金額", () => {
-  const r = RATES["台南高雄"];
+  const r = RATES["台南"];
   const day = computeFare(3000, 200, r, false);
   const night = computeFare(3000, 200, r, true);
   assert.equal(day.total, 140);                          // 85 + 45 + 10
@@ -86,7 +87,7 @@ test("春節／其他加成直接疊加在最後", () => {
   const r = { ...RATES["北北基"], extra: 30 };
   assert.equal(computeFare(3000, 0, r, false).total, 160);
   // 額外加成不列入夜間加成的計算基礎
-  assert.equal(computeFare(3000, 0, { ...RATES["台南高雄"], extra: 50 }, true).total, 206);
+  assert.equal(computeFare(3000, 0, { ...RATES["台南"], extra: 50 }, true).total, 206);
 });
 
 test("負里程、缺欄位等異常輸入不會算出怪數字", () => {
@@ -162,4 +163,79 @@ test("北北基按台灣日期切換費率，春節末日仍加收，改表前�
 test("分攤到整元，處理餘數", () => {
   assert.equal(splitFare(195,4), "3 人付 49 元，1 人付 48 元");
   assert.equal(splitFare(180,3), "每人 60 元");
+});
+
+const { PRESETS, affordableMeters, isNight, distanceLabel } = await import(
+  "data:text/javascript," + encodeURIComponent(block + html.match(/const PRESETS = \{[\s\S]*?\n\};/)[0] +
+  "\nexport { PRESETS, affordableMeters, isNight, distanceLabel };")
+);
+const shipped = code => ({...PRESETS[code], code});
+
+test("高雄夜間改用短距離、短延滯，沒有額外百分比", () => {
+  const r = shipped("kaohsiung");
+  const cost = (m,s=0) => computeFare(m,s,r,true).total;
+  assert.equal(cost(1042,82),85);
+  assert.equal(cost(1043),90);
+  assert.equal(cost(1209),90);
+  assert.equal(cost(1210),95);
+  assert.equal(cost(1042,83),90);
+  assert.equal(cost(5000),205);
+  assert.equal(cost(10000,600),390);
+  assert.equal(computeFare(5000,0,r,false).total,180);
+  assert.equal(computeFare(5000,0,r,true).nightFee,0);
+  assert.equal(r.baseDist,1250);
+});
+
+test("嘉義縣市 22 時起夜間加 20 元，早上 6 時回到日間", () => {
+  const t = time => Date.parse("2026-12-29T" + time + ":00+08:00");
+  assert.equal(isNight(t("21:59"),"chiayi"),false);
+  assert.equal(isNight(t("22:00"),"chiayi"),true);
+  assert.equal(isNight(t("22:59"),"taipei"),false);
+  assert.equal(isNight(t("23:00"),"kaohsiung"),true);
+  assert.equal(isNight(t("05:59"),"chiayi"),true);
+  assert.equal(isNight(t("06:00"),"chiayi"),false);
+  assert.equal(computeFare(1470,99,shipped("chiayi"),true).total,125);
+  assert.equal(computeFare(1471,100,shipped("chiayi"),false).total,115);
+});
+
+test("宜蘭按所選時段切換，手動加成只算一次", () => {
+  const r = {...shipped("yilan"),extra:50};
+  assert.equal(computeFare(5000,0,r,false).total,240);
+  assert.equal(computeFare(5000,0,r,true).total,265);
+});
+
+test("預算包含起跳、延滯、夜間與其他加成，處理下限與上限", () => {
+  const r = shipped("taipei");
+  assert.equal(affordableMeters(84,0,r,false),-1);
+  assert.equal(affordableMeters(85,0,r,false),1250);
+  assert.equal(affordableMeters(300,0,r,false),9850);
+  assert.equal(affordableMeters(300,180,r,false),9250);
+  assert.equal(affordableMeters(300,0,r,true),9050);
+  assert.equal(affordableMeters(300,180,{...r,extra:50},true),6450);
+  assert.equal(distanceLabel(affordableMeters(300,0,{...r,step:0},false)),"至少 999 公里");
+  assert.equal(distanceLabel(affordableMeters(50,0,r,false)),"預算不足");
+});
+
+test("各地預算上限恰好可負擔，再走一公尺就超過", () => {
+  for(const code of Object.keys(PRESETS)) {
+    const r = shipped(code);
+    for (const night of [true,false]) for (const sec of [0,83,499]) for (const budget of [1,85,127,249,300,9999,99999]) {
+      const cost = m => computeFare(m,sec,r,night).total;
+      const m = affordableMeters(budget,sec,r,night);
+      if (m < 0) assert.ok(cost(0)>budget);
+      else {
+        assert.ok(cost(m)<=budget);
+        assert.ok(m===999000 || cost(m+1)>budget);
+      }
+    }
+  }
+});
+
+test("所有頁面內嵌程式可解析", () => {
+  for (const filename of ["index.html","fares.html","museum.html"]) {
+    const source = readFileSync(new URL("../" + filename,import.meta.url),"utf8");
+    const scripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+    assert.ok(scripts.length > 0, filename);
+    for (const [,code] of scripts) new Script(code,{filename});
+  }
 });

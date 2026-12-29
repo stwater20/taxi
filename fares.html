@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="計程車 5 公里、10 公里多少錢？300 元可以搭多遠？輸入距離、等候與預算，一次比較台北、桃園、台中、嘉義、台南、高雄等地的日夜車資。附常用里程表和計算範例。">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SecTools.tw">
+<meta property="og:title" content="台灣計程車車資試算｜各縣市起跳價、夜間加成與里程比較 | SecTools.tw">
+<meta property="og:description" content="計程車 5 公里、10 公里多少錢？300 元可以搭多遠？輸入距離、等候與預算，一次比較台北、桃園、台中、嘉義、台南、高雄等地的日夜車資。附常用里程表和計算範例。">
+<meta property="og:url" content="https://taxi.sectools.tw/fares.html">
+<meta property="og:image" content="https://taxi.sectools.tw/fares-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="台灣各地計程車車資與預算里程比較">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="台灣計程車車資試算｜各縣市起跳價、夜間加成與里程比較 | SecTools.tw">
+<meta name="twitter:description" content="計程車 5 公里、10 公里多少錢？300 元可以搭多遠？輸入距離、等候與預算，一次比較台北、桃園、台中、嘉義、台南、高雄等地的日夜車資。附常用里程表和計算範例。">
+<meta name="twitter:image" content="https://taxi.sectools.tw/fares-share.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFD400'/%3E%3Crect x='5' y='10' width='22' height='12' rx='2.5' fill='%230E1014'/%3E%3Crect x='8.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='14' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='19.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="canonical" href="https://taxi.sectools.tw/fares.html">
+<title>台灣計程車車資試算｜各縣市起跳價、夜間加成與里程比較 | SecTools.tw</title>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "台灣計程車車資試算與各縣市費率比較",
+  "url": "https://taxi.sectools.tw/fares.html",
+  "image": "https://taxi.sectools.tw/fares-share.png",
+  "inLanguage": "zh-Hant-TW",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "offers": {"@type":"Offer","price":0,"priceCurrency":"TWD"},
+  "publisher": {"@type":"Organization","name":"SecTools.tw","url":"https://sectools.tw/"},
+  "description": "輸入里程與等候分鐘，依地區比較日夜車資、起跳價與預算內可搭距離。",
+  "dateModified": "2026-12-29"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"計程車跳表模擬器","item":"https://taxi.sectools.tw/"},
+    {"@type":"ListItem","position":2,"name":"各縣市車資比較","item":"https://taxi.sectools.tw/fares.html"}
+  ]
+}</script>
+<style>
+:root{--accent:#ffd400;--muted:#b1b7c5;--line:#ffffff16;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 50% 0,#182236,transparent 500px),#0a0b0d;color:#f6f7fa;font:15px/1.7 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;margin:auto;max-width:1000px;padding:12px clamp(12px,4vw,24px) 40px}
+a{color:var(--accent);text-underline-offset:4px}
+a:hover{color:#fff}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:8px}
+nav a{text-decoration:none;font-weight:700;font-size:14px;padding:6px 0}
+nav a:last-child{color:#f0f2f8}
+nav a:first-child{display:flex;align-items:center;gap:9px}
+nav svg{width:30px}
+header{position:relative;background:#0d1420;isolation:isolate;border-radius:18px;overflow:hidden;display:flex;align-items:center;min-height:140px;padding:18px 24px;box-shadow:inset 0 0 0 1px var(--line)}
+.city{position:absolute;right:0;height:100%;min-width:52%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:.04em;line-height:1.3}
+header small,.tag{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.15em}
+header p{font-size:14px;margin-top:4px}
+h2{font-size:20px;line-height:1.45}
+h3{font-size:16px;margin-top:20px}
+p{color:var(--muted);margin-top:8px;line-height:1.8}
+.panel{background:#14161a;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,22px);margin-top:16px;min-width:0}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}
+#options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+label{display:block;font-size:13px;color:var(--muted)}
+input,select{display:block;width:100%;font:600 16px system-ui;color:#fafbff;border-radius:10px;border:1px solid #ffffff24;background:#0c0e12;padding:9px;height:42px;margin-top:5px;min-width:0}
+table{font-size:14px;width:100%;border-collapse:collapse;line-height:1.35;font-variant-numeric:tabular-nums;table-layout:fixed;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:12px 0 12px 4px}
+th:first-child{width:29%;text-align:left;padding-left:0}
+th[scope="row"]{font-size:13px}
+th a{color:inherit;text-decoration-color:#ffffff55;text-decoration-thickness:1px}
+thead th{font-size:12px;font-weight:600;color:var(--muted)}
+tbody tr:last-child>*{border:0}
+tbody tr:hover{background:#ffffff06}
+#results td:nth-child(2){position:relative;text-align:right;color:var(--accent);font-size:16px;font-weight:750}
+#results td:last-child{font-size:13px;color:#86e9c7}
+#results .short td:last-child{color:#ff9a80}
+#results td small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+#results .short td small{color:#ff9a80}
+#live[hidden]+div{grid-column:1/-1}
+#results .line{display:block;height:4px;border-radius:2px;margin:5px 0 0 auto;background:var(--accent)}
+#live p,#samples p,.sources p,footer{font-size:13px}
+#summary{font-weight:650;font-size:15px;color:#86e9c7}
+#examples strong{color:#f9faff}
+.sources a{display:inline-block;margin:4px 8px 2px 0;font-size:14px}
+footer{color:var(--muted);padding:20px 4px 0}
+@media(max-width:800px){
+  .wrap{display:block}
+  #options{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+  header{padding:15px 16px;min-height:110px}
+  header p{display:none}
+  .city{right:-54px;mask-image:linear-gradient(90deg,transparent 32%,#000 64%)}
+  h1{max-width:6.5em;font-size:22px}
+  h1 span,th a span{display:block}
+  header small{font-size:9px}
+  #samples table{font-size:13px}
+}
+@media(max-width:380px){
+  nav a{font-size:12px}
+  header{padding:12px;min-height:97px}
+  .city{right:-48px;height:88%;bottom:0}
+  h1{font-size:19px}
+  #summary{font-size:14px}
+  .panel{padding:12px}
+  th[scope="row"],#samples table,#results td:last-child{font-size:12px}
+  #results th:first-child{width:27%}
+  #results td:nth-child(2){font-size:14px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="網站導覽">
+  <a href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ffd400"/><rect x="5" y="10" width="22" height="12" rx="2" fill="#161514"/><path d="M9 16h4m2 0h3m2 0h3" stroke="#ffaf29" stroke-width="5"/></svg>計程車跳表模擬器</a>
+  <a href="museum.html">計程車博物館 ↗</a>
+</nav>
+<header>
+<!-- skyline:start -->
+<svg class="city" viewBox="0 0 460 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#10182f"/><stop offset=".36" stop-color="#344574"/><stop offset=".6" stop-color="#a2607e"/><stop offset=".78" stop-color="#ff9867"/>
+  </linearGradient>
+  <linearGradient id="asphalt" x2="0" y2="1"><stop stop-color="#182238"/><stop offset=".23" stop-color="#373b55"/><stop offset=".46" stop-color="#243148"/><stop offset="1" stop-color="#0c1220"/></linearGradient>
+  <linearGradient id="leftShade"><stop stop-color="#0a101b" stop-opacity=".97"/><stop offset=".22" stop-color="#10152a" stop-opacity=".87"/><stop offset=".5" stop-color="#141728" stop-opacity="0"/></linearGradient>
+  <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#fff6a2"/><stop offset=".18" stop-color="#ffd938"/><stop offset=".61" stop-color="#ffbf14"/><stop offset="1" stop-color="#e2780b"/></linearGradient>
+  <linearGradient id="windows" x2=".25" y2="1"><stop stop-color="#829fbf"/><stop offset=".56" stop-color="#253857"/><stop offset="1" stop-color="#435277"/></linearGradient>
+  <linearGradient id="beam"><stop stop-color="#fffdb8" stop-opacity=".65"/><stop offset="1" stop-color="#ffe789" stop-opacity="0"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#ffc578" stop-opacity=".4"/><stop offset="1" stop-color="#ffb87c" stop-opacity="0"/></radialGradient>
+  <pattern id="lit" width="15" height="13" patternUnits="userSpaceOnUse">
+    <rect width="15" height="13" fill="#1c2847"/><path stroke-width="1.5" stroke="#799bbb" d="M2 2h2m3 0h2m-7 8h2m5 0h2"/><path stroke="#ffc18a" stroke-width="2" d="M6 6h3m2-4h2M0 6h2"/>
+  </pattern>
+  <pattern id="plaid" width="8" height="8" patternUnits="userSpaceOnUse"><path fill="#1c1e26" d="M0 0h4v4H0zM4 4h4v4H4z"/></pattern>
+  <g id="floor"><path fill="#12283d" d="M0 0h16l-2 7H2z"/><path stroke="#6abba8" d="M0 0h16M2 3h3m2 0h1m3 0h3"/><path stroke="#b37680" d="M1 5h14"/></g>
+  <g id="lamp"><path d="M0 100V46q0-7 7-7h11" fill="none" stroke="#15192c" stroke-width="2.8"/><circle cx="15" cy="41" r="24" fill="url(#halo)"/><path d="M10 40h10" stroke="#fff8bd" stroke-width="2.2"/></g>
+  <g id="tire"><circle r="11.5" fill="#10131c" stroke="#05070c" stroke-width="1.6"/><circle r="7.5" fill="#53617c" stroke="#a6b4c6"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" stroke="#bfc8cb" stroke-width="1.7"/><circle r="3.5" fill="#363e53" stroke="#dbe0ea"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h460v132H0z"/>
+<circle cx="311" cy="37" r="54" fill="url(#halo)"/><circle cx="311" cy="37" r="18" fill="#ffe4ad"/>
+<path stroke="#fff3d7" stroke-linecap="round" d="M134 19h.7m35-10h1m23 20h1m30-15h1m47 9h.8m22-14h.7m52 27h1m-6-20h.8m35 4h1m36-11h.8m24 13h1m-32 11h1"/>
+<path d="M146 38h32l8-4h18l7 4h30l-14 2h-78m114 4h37l15 3h16H258m120-16h24l9-3h10l11 4h22l-9 2h-62" fill="#f8a5b3" opacity=".36"/>
+<path fill="#604c71" d="M63 72l78-15 42 10 39-8 20 6 30-2 22-7 38 6 42-12 19 5 17-6 28 8 25-10v54H63z"/>
+<path fill="#343654" d="M100 54h31v16h11V49h16v9h18V43h3v-5h9v5h5v24h19V53h10v9h5V48h11v31h18V51h21v14h8V55h16v15h18V61h12V46h14v30h21V56h8V43h12v18h29V44h17v23h36v38H100z"/>
+<g fill="url(#lit)"><path d="M125 94V56h15v16h23V55h12v39zm65 0V50h20v25h14V62h20v32zm60 0V73h38V62h19v32zm65 0V71h24V55h11v39zm64 0V53h22v41zm44 0V44h15V30h25v64z"/></g>
+<path stroke="#162638" stroke-width="2" d="M360 5v26"/><path stroke="#f26476" stroke-width="2" d="M360 5v3"/><path fill="#132539" d="M355 30l2-12h6l2 12v43l4 20h-18l4-20z"/>
+<g transform="translate(352 26)"><use href="#floor"/><use href="#floor" y="7"/><use href="#floor" y="14"/><use href="#floor" y="21"/><use href="#floor" y="28"/><use href="#floor" y="35"/><use href="#floor" y="42"/><use href="#floor" y="49"/></g>
+<path fill="#10192b" d="M0 79h156v-7h19v6h22v-9h15v24h23v-7h44v-7h27v4h91V65h16V54h12v28h17v-9h27v31H0z"/>
+<path d="M86 89h240m70 1h60m-35-6h21m-288-2h22" stroke="#ef855a" stroke-width="2" stroke-dasharray="9 6 2 4 1 6 3 9"/>
+<path d="M0 98h460v34H0z" fill="url(#asphalt)"/><path stroke="#816d7c" d="M0 96h460m-460 4h460"/><path d="M0 98h460" stroke="#161429" stroke-width="4" stroke-dasharray="12 12"/>
+<use href="#lamp" x="174"/><use href="#lamp" x="413"/>
+<path d="M0 124h460" stroke="#edb959" stroke-width="1" opacity=".6"/>
+<path class="streetDash" d="M-80 118h640" stroke="#c1b7af" stroke-width="1.7" stroke-dasharray="25 55" opacity=".65"/>
+<path d="M179 107h20m-12 6h6m-12 16h17m211-24h36m-30 8h22m-12 15h8" stroke="#ffbd96" stroke-width="2" opacity=".42"/>
+<g class="littleCab" transform="translate(217 54)">
+  <ellipse cx="89" cy="59" rx="92" ry="5" fill="#080d17" opacity=".87"/>
+  <path d="M174 37l75-4v28l-75-14" fill="url(#beam)"/>
+  <path d="M-50 41H5l3-5h4v6z" fill="#ef4564" opacity=".52"/>
+  <path fill="#fff1bf" stroke="#201826" stroke-width="1.7" d="M68 11l3-9h21l3 10z"/>
+  <text x="81.5" y="9" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="7" fill="#2c2935">TAXI</text>
+  <path d="M4 36l2-10 24-2L52 12Q60 8 83 9l18 1q8 0 16 6l22 12 26 4 12 6 2 12-5 4H6l-5-5z" fill="url(#paint)" stroke="#111723" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M4 45h172l2 5-4 3H6l-4-4z" fill="#b35a17" opacity=".59"/>
+  <path d="M20 51h141" stroke="#232233" stroke-width="2"/>
+  <path d="M36 26l22-12q6-2 19-2l-1 15zM81 12l19 .7q7 .6 14 5L131 28l-49-1z" fill="url(#windows)" stroke="#1a2530" stroke-width="1.8"/>
+  <path d="M48 25l18-11h5L55 25m35 1 14-12 5 2-12 10" fill="#d5eefa" opacity=".43"/>
+  <path d="M46 28l10 22m23-22 2 22m42-21-5 21" stroke="#976023" fill="none" stroke-width=".8"/>
+  <path d="M8 28l123 2 33 5" stroke="#fff7b0" fill="none" stroke-width="2"/>
+  <path d="M60 33h9m20 0h9" stroke="#382e25" stroke-linecap="round" stroke-width="2"/>
+  <path d="M57 38h61v7H57z" fill="url(#plaid)"/>
+  <path d="M120 27l-4-4h9l3 5h-6" fill="#ffcc20" stroke="#211d34" stroke-width="1.4"/>
+  <path d="M4 32h13l-2 8H4z" fill="#ff544f" stroke="#a72236"/><path d="M5 35h10" stroke="#ffb991" stroke-width="2"/>
+  <path d="M160 36l16 3 1 5-11-1z" fill="#fffad3" stroke="#735e34"/><path d="M170 48h9m-177-2h12" stroke="#16192a" stroke-width="3"/>
+  <path d="M17 53a15 15 0 0 1 30 0m80 0a15 15 0 0 1 30 0" fill="#0f1320"/>
+  <use href="#tire" x="32" y="50"/><use href="#tire" x="142" y="50"/>
+</g>
+<path d="M0 0h460v132H0z" fill="url(#leftShade)"/>
+</svg>
+<!-- skyline:end -->
+  <div><small>TAIWAN TAXI FARES</small>
+    <h1>各縣市計程車<span>車資比較</span></h1>
+    <p>從同一段距離，看各地小黃怎麼跳表。</p>
+  </div>
+</header>
+<main>
+  <section class="panel" id="planner" hidden>
+    <h2>這趟計程車大約多少錢？</h2>
+    <div id="options">
+      <label>行車公里數<input type="number" id="distance" min="0" max="999" step=".001" value="5" inputmode="decimal"></label>
+      <label>等候分鐘<input type="number" id="wait" min="0" max="720" step=".1" value="0" inputmode="decimal"></label>
+      <label>上車時段<select id="period"><option value="day">日間</option><option value="night">夜間</option></select></label>
+      <label>整車預算（元）<input type="number" id="limit" min="1" max="99999" step="1" value="300" inputmode="numeric"></label>
+    </div>
+    <p id="summary" role="status"></p>
+  </section>
+  <div class="wrap">
+    <section class="panel" id="live" hidden>
+      <div class="tag">01　自訂行程</div>
+      <h2>估計車資與預算里程</h2>
+      <p id="conditions"></p>
+      <table id="results" aria-label="各地估計車資與預算內可搭里程">
+        <thead><tr><th scope="col">上車地區</th><th scope="col">整車估價</th><th scope="col" id="budgetTitle">預算內約可搭</th></tr></thead>
+        <tbody id="quotes"></tbody>
+      </table>
+      <p>黃線長度表示車資相對於本表最高估價的比例。點地區名稱會把該地費率套用到跳表，公里數與預算只留在本頁。</p>
+    </section>
+    <div>
+      <section class="panel" id="samples">
+        <div class="tag">02　日間參考表</div>
+        <h2>起跳價和常用里程車資</h2>
+        <p>以 <time id="asOf">2026-12-29</time> 的一般日間費率試算，單位為元，不含等候、節日和其他加成。調整上方行程時，這張對照表會保留原值。</p>
+        <table aria-label="各地日間起跳價與三、五、十、二十公里車資">
+          <thead><tr><th scope="col">地區</th><th scope="col">起跳</th><th scope="col">3 km</th><th scope="col">5 km</th><th scope="col">10 km</th><th scope="col">20 km</th></tr></thead>
+          <tbody>
+<!-- fares:start -->
+<tr><th scope="row"><a href="./#estimate-taipei">台北・新北<span>・基隆</span></a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="./#estimate-taoyuan">桃園</a></th><td>90</td><td>135</td><td>185</td><td>310</td><td>560</td></tr>
+<tr><th scope="row"><a href="./#estimate-hsinchu">新竹<span>（含竹南頭份）</span></a></th><td>100</td><td>145</td><td>195</td><td>320</td><td>570</td></tr>
+<tr><th scope="row"><a href="./#estimate-taichung">台中</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="./#estimate-changhua">彰化</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="./#estimate-nantou">南投</a></th><td>100</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="./#estimate-chiayi">嘉義縣市</a></th><td>100</td><td>140</td><td>190</td><td>300</td><td>530</td></tr>
+<tr><th scope="row"><a href="./#estimate-tainan">台南</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="./#estimate-kaohsiung">高雄</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="./#estimate-pingtung">屏東</a></th><td>100</td><td>150</td><td>200</td><td>325</td><td>575</td></tr>
+<tr><th scope="row"><a href="./#estimate-yilan">宜蘭</a></th><td>120</td><td>150</td><td>190</td><td>290</td><td>490</td></tr>
+<!-- fares:end -->
+          </tbody>
+        </table>
+      </section>
+      <section class="panel">
+        <h2>車資怎麼算？</h2>
+        <p>先看起跳價包含的里程，超過才開始算續程。本工具把不足一段的續程按一段估，等候則累計滿一段才加收。遇到塞車或連續紅燈，可試著多填 5 分鐘，看看差額。</p>
+        <p><a href="museum.html#meter">拉動滑桿看車資怎麼跳</a>　<a href="./#estimate">和朋友分攤車資</a></p>
+      </section>
+    </div>
+  </div>
+  <section class="panel" id="examples">
+    <h2>台灣計程車車資常見問題</h2>
+    <h3>台北計程車 5 公里、10 公里多少錢？</h3>
+    <p>以北北基起跳 85 元的日間費率為例，5 公里約 <strong>180 元</strong>，10 公里約 <strong>305 元</strong>。若等紅燈和低速行駛合計 3 分鐘，兩趟都要再加 15 元。夜間另加 20 元。</p>
+    <p>北北基 2027 年 2 月 1 至 10 日春節每趟加 50 元。4 月 1 日起已改表車輛起跳 100 元、夜間另加 30 元，日間 5 公里約 195 元、10 公里約 320 元。未改表車輛沿用舊費率。</p>
+    <h3>300 元能搭幾公里？同行 4 人怎麼分？</h3>
+    <p>北北基日間起跳 85 元含 1.25 公里。剩下的 215 元可再跳 43 次，每次 200 公尺，合計約 <strong>9.85 公里</strong>。累計等候 3 分鐘會用掉 3 跳的預算，剩約 9.25 公里。若最後車資是 300 元，4 人剛好各付 75 元。</p>
+    <h3>幾點開始算夜間？高雄、嘉義和宜蘭怎麼跳？</h3>
+    <p>本工具依上車時間選費率。嘉義縣市從 22 時起算到隔天 6 時前，每趟加 20 元。其他有夜間費率的地區從 23 時起算到隔天 6 時前。</p>
+    <p>高雄夜間起程 1.042 公里 85 元，續程每 167 公尺或延滯每 83 秒加 5 元。以 5 公里、不等候為例，續程 24 跳，合計約 <strong>205 元</strong>。宜蘭夜間起跳仍為 120 元，起程縮短至 1.25 公里，續程每 200 公尺加 5 元。</p>
+  </section>
+  <section class="panel sources">
+    <h2>費率來源與適用範圍</h2>
+    <p>本頁估算一般跳表小黃。自訂行程會依台灣當天日期套用北北基公告的調整，其餘地區以一般費率估算。特定區域、機場排班、道路通行費與其他特殊加成可能另計。實際請以當地公告與車上計費表為準。</p>
+    <p>試算不讀取 GPS，輸入的數字只在這個分頁運算。</p>
+    <a href="https://pto.gov.taipei/News_Content.aspx?n=D065CCB1467288C8&amp;s=610F0C9F15FA9133&amp;sms=72544237BBE4C5F6" rel="noopener noreferrer">北北基調整公告</a>
+    <a href="https://traffic.tycg.gov.tw/present/profession/View.aspx?p0=10" rel="noopener noreferrer">桃園</a>
+    <a href="https://www.traffic.taichung.gov.tw/content/index.asp?Parser=1%2C7%2C499%2C495" rel="noopener noreferrer">台中</a>
+    <a href="https://www.chcg.gov.tw/DTO/traffic/07other/other01_con.aspx?data_id=24547&amp;topsn=6538" rel="noopener noreferrer">彰化</a>
+    <a href="https://www.nantou.gov.tw/getfile.php?path=upload%2FhxhQkgXymqvRVdyc.pdf" rel="noopener noreferrer">南投</a>
+    <a href="https://www.cna.com.tw/postwrite/chi/313554" rel="noopener noreferrer">嘉義</a>
+    <a href="https://www.tbkc.gov.tw/Service/PublicTransport/Taxis?ID=c8f17830-2ef6-411f-9f1d-58639ce807ca" rel="noopener noreferrer">高雄</a>
+    <a href="https://www.yoxi.app/promotion/925" rel="noopener noreferrer">yoxi 各地費率整理</a>
+  </section>
+</main>
+<footer>SecTools.tw　·　<a href="./">GPS 計程車跳表</a>　·　<a href="museum.html#world">旅行集章</a></footer>
+<script>
+/* shared:start */
+function usesNightTable(r) { return r.code === "kaohsiung" || r.code === "yilan"; }
+function periodRate(r, night) {
+  if (night && r.code === "kaohsiung") return { ...r, baseDist:1042, stepDist:167, waitSec:83 };
+  if (night && r.code === "yilan") return { ...r, baseDist:1250, stepDist:200 };
+  return r;
+}
+function computeFare(meters, idleSec, r, night) {
+  r = periodRate(r, night);
+  const over = Math.max(0, meters - r.baseDist);
+  const stepUnits = Math.ceil(over / r.stepDist);
+  const waitUnits = Math.floor(idleSec / r.waitSec);
+  const stepFee = stepUnits * r.step;
+  const waitFee = waitUnits * r.wait;
+  const metered = r.base + stepFee + waitFee;
+  // 北北基／台中：夜間每趟固定加收。台南／屏東：依比例加收。高雄及宜蘭改用夜間費率表。
+  const nightFee = night ? (r.night || 0) + Math.round(metered * (r.nightPct || 0) / 100) : 0;
+  return {
+    r, stepUnits, waitUnits, stepFee, waitFee, metered, nightFee,
+    extra: r.extra || 0,
+    total: metered + nightFee + (r.extra || 0)
+  };
+}
+// 使用同一計費函式找出預算內最遠的整數公尺，包含夜間換表、延滯和其他加成。
+function affordableMeters(budget, idleSec, r, night) {
+  const cost = m => computeFare(m, idleSec, r, night).total;
+  if (!Number.isFinite(budget) || cost(0) > budget) return -1;
+  let low = 0, high = 999000;
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2);
+    if (cost(mid) <= budget) low = mid;
+    else high = mid - 1;
+  }
+  return low;
+}
+function distanceLabel(m) {
+  if (m < 0) return "預算不足";
+  return m === 999000 ? "至少 999 公里" : "約 " + (m / 1000) + " 公里";
+}
+function nightStart(code) { return code === "chiayi" ? 22 : 23; }
+function isNight(ts, code) {
+  const h = taiwanHour(ts);
+  return h >= nightStart(code) || h < 6;
+}
+function taiwanHour(ts) { return new Date(ts + 8 * 3600000).getUTCHours(); }
+function taipeiRate(ts) {
+  const holiday = ts >= Date.parse("2027-02-01T00:00:00+08:00") && ts < Date.parse("2027-02-11T00:00:00+08:00");
+  const revised = ts >= Date.parse("2027-04-01T00:00:00+08:00");
+  return { base: revised ? 100 : 85, night: revised ? 30 : 20, extra: holiday ? 50 : 0 };
+}
+function splitFare(total, people) {
+  const each = Math.floor(total / people), more = total % people;
+  return more ? more + " 人付 " + (each + 1) + " 元，" + (people - more) + " 人付 " + each + " 元"
+    : "每人 " + each + " 元";
+}
+
+const RATES_UPDATED = "2026-12-29";
+
+const PRESETS = {
+  taipei:    { name:"台北・新北・基隆", base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
+  taoyuan:   { name:"桃園",            base:90,  baseDist:1250, stepDist:200, step:5, waitSec:80,  wait:5, night:0,  nightPct:0  },
+  hsinchu:   { name:"新竹（含竹南頭份）", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80,  wait:5, night:20, nightPct:0  },
+  taichung:  { name:"台中",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
+  changhua:  { name:"彰化",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
+  nantou:    { name:"南投",            base:100, baseDist:1850, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0  },
+  chiayi:    { name:"嘉義縣市",        base:100, baseDist:1250, stepDist:220, step:5, waitSec:100, wait:5, night:20, nightPct:0  },
+  tainan:    { name:"台南",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
+  kaohsiung: { name:"高雄",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:0  },
+  pingtung:  { name:"屏東",            base:100, baseDist:1000, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
+  yilan:     { name:"宜蘭",            base:120, baseDist:1500, stepDist:250, step:5, waitSec:100, wait:5, night:0,  nightPct:0  },
+  custom:    { name:"自己填",          base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  }
+};
+/* shared:end */
+const $ = id => document.getElementById(id);
+/* labels:start */
+function cityLabel(code) {
+  if (code === "taipei") return "台北・新北<span>・基隆</span>";
+  if (code === "hsinchu") return "新竹<span>（含竹南頭份）</span>";
+  return PRESETS[code].name;
+}
+/* labels:end */
+const cities = Object.keys(PRESETS).filter(key => key !== "custom");
+function compare() {
+  const valid = ["distance", "wait", "limit"].map($).every(el => el.value && el.validity.valid);
+  $("live").hidden = !valid;
+  if (!valid) {
+    $("summary").textContent = "請輸入 0–999 公里、0–720 分鐘，以及 1–99,999 元的預算。";
+    return;
+  }
+  const km = +$("distance").value, minutes = +$("wait").value, limit = +$("limit").value;
+  const night = $("period").value === "night", now = Date.now();
+  const rows = cities.map(code => {
+    const r = { code, ...PRESETS[code], ...(code === "taipei" ? taipeiRate(now) : {}) };
+    const seconds = Math.round(minutes * 60);
+    const {total} = computeFare(Math.round(km * 1000), seconds, r, night);
+    const max = affordableMeters(limit, seconds, r, night);
+    return { code, total, max };
+  });
+  const prices = rows.map(r => r.total), high = Math.max(...prices);
+  $("summary").textContent = (night ? "夜間 " : "日間 ") + km + " 公里，等候 " + minutes + " 分鐘，約 " + Math.min(...prices) + "–" + high + " 元。";
+  $("conditions").textContent = "預算 " + limit + " 元，已計入等候時間" + (taipeiRate(now).extra ? "及北北基春節加成" : "") + "。";
+  $("quotes").innerHTML = rows.map(({code, total, max}) =>
+    '<tr class="' + (total > limit ? 'short' : '') + '"><th scope="row"><a href="./#estimate-' + code + '">' + cityLabel(code) +
+    '</a></th><td>' + total + ' 元<span aria-hidden="true" class="line" style="width:' + (100 * total / high) +
+    '%"></span></td><td>' + distanceLabel(max) + '<small>' + (total > limit ? "超出 " + (total-limit) :
+      "剩餘 " + (limit-total)) + ' 元</small></td></tr>').join("");
+}
+$("planner").hidden = false;
+$("options").addEventListener("input", compare);
+compare();
+</script>
+</body>
+</html>

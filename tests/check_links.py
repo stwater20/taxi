@@ -30,6 +30,7 @@ class LinkCheck(HTMLParser):
 # 每一頁只允許指向自己的 canonical
 PAGES = {
     "index.html": "https://taxi.sectools.tw/",
+    "fares.html": "https://taxi.sectools.tw/fares.html",
     "museum.html": "https://taxi.sectools.tw/museum.html",
 }
 
@@ -50,7 +51,17 @@ if __name__ == "__main__":
         source = Path(page).read_text()
         assert len(re.findall(r'<h1[ >]',source)) == 1
         assert source.count(f'<link rel="canonical" href="{canonical}">') == 1
-        data = json.loads(source.split('<script type="application/ld+json">')[1].split('</script>')[0])
+        blocks = [json.loads(part.split("</script>")[0]) for part in source.split('<script type="application/ld+json">')[1:]]
+        data = blocks[0]
+        if page != "index.html":
+            assert blocks[1]["@type"] == "BreadcrumbList"
+            assert blocks[1]["itemListElement"][-1]["item"] == canonical
+        assert f'name="twitter:image" content="{data["image"]}"' in source
+        title = re.search(r'<title>(.*?)</title>', source)[1]
+        assert f'property="og:title" content="{title}"' in source
+        assert f'name="twitter:title" content="{title}"' in source
+        assert 'name="description" content="' in source
+        assert 'name="robots" content="max-image-preview:large"' in source
         assert data["url"] == canonical
         assert f'property="og:url" content="{canonical}"' in source
         assert f'property="og:image" content="{data["image"]}"' in source
