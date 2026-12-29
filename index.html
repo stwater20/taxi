@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="線上試算台北、台中、高雄等地的計程車車資、夜間加成和每人分攤，也能用預算反查可搭幾公里。免安裝 App，可用 GPS 即時跳表、免定位試跑、五種語音播報與 OSM 路線紀念卡。">
+<meta name="description" content="線上試算台灣 22 縣市計程車車資、夜間加成和每人分攤，包含澎湖、金門與馬祖，也能用預算反查可搭幾公里。免安裝 App，可用 GPS 即時跳表、免定位試跑、五種語音播報與 OSM 路線紀念卡。">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SecTools.tw">
 <meta property="og:title" content="計程車跳表模擬器 | SecTools.tw">
-<meta property="og:description" content="線上試算台北、台中、高雄等地的計程車車資、夜間加成和每人分攤，也能用預算反查可搭幾公里。免安裝 App，可用 GPS 即時跳表、免定位試跑、五種語音播報與 OSM 路線紀念卡。">
+<meta property="og:description" content="線上試算台灣 22 縣市計程車車資、夜間加成和每人分攤，包含澎湖、金門與馬祖，也能用預算反查可搭幾公里。免安裝 App，可用 GPS 即時跳表、免定位試跑、五種語音播報與 OSM 路線紀念卡。">
 <meta property="og:url" content="https://taxi.sectools.tw/">
 <meta property="og:image" content="https://taxi.sectools.tw/meter-share.png?v=20261229">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="台北夜景中的小黃，支援 GPS 即時跳表、車資分攤與路線紀念卡">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="計程車跳表模擬器 | SecTools.tw">
-<meta name="twitter:description" content="線上試算台北、台中、高雄等地的計程車車資、夜間加成和每人分攤，也能用預算反查可搭幾公里。免安裝 App，可用 GPS 即時跳表、免定位試跑、五種語音播報與 OSM 路線紀念卡。">
+<meta name="twitter:description" content="線上試算台灣 22 縣市計程車車資、夜間加成和每人分攤，包含澎湖、金門與馬祖，也能用預算反查可搭幾公里。免安裝 App，可用 GPS 即時跳表、免定位試跑、五種語音播報與 OSM 路線紀念卡。">
 <meta name="twitter:image" content="https://taxi.sectools.tw/meter-share.png?v=20261229">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFD400'/%3E%3Crect x='5' y='10' width='22' height='12' rx='2.5' fill='%230E1014'/%3E%3Crect x='8.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='14' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='19.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3C/svg%3E">
@@ -36,7 +36,7 @@
   "url": "https://taxi.sectools.tw/",
   "image": "https://taxi.sectools.tw/meter-share.png?v=20261229",
   "inLanguage": "zh-Hant-TW",
-  "description": "線上試算台北、台中、高雄等地的計程車車資、夜間加成和每人分攤，也能用預算反查可搭幾公里。免安裝 App，可用 GPS 即時跳表、免定位試跑、五種語音播報與 OSM 路線紀念卡。",
+  "description": "線上試算台灣 22 縣市計程車車資、夜間加成和每人分攤，包含澎湖、金門與馬祖，也能用預算反查可搭幾公里。免安裝 App，可用 GPS 即時跳表、免定位試跑、五種語音播報與 OSM 路線紀念卡。",
   "publisher": {
     "@type": "Organization",
     "name": "SecTools.tw",
@@ -481,6 +481,16 @@ footer .links svg.i{width:14px;height:14px;stroke-width:1.7}
 @media(max-width:380px){.appbar{gap:6px}.logo{width:29px;height:29px}.actions{gap:4px}.iconbtn{width:36px;height:38px}.wordmark small{letter-spacing:.18em}.quick>*{font-size:12px}}
 @media(max-width:335px){.appbar a.iconbtn{display:none}}
 @media(orientation:landscape) and (max-height:520px){.quick{display:none}}
+/* directory-style:start */
+nav.cityList{display:grid;gap:8px;margin:14px 0 0}
+.cityList>div{display:flex;align-items:baseline;gap:10px}
+.cityList>div>div{display:flex;flex-wrap:wrap;gap:6px}
+.cityList b{flex:none;font-size:13px}
+nav.cityList a{font-size:14px;line-height:1.5;color:#e6ebf3;font-weight:600;border:1px solid #ffffff16;background:#20252e;border-radius:9px;text-decoration:none;padding:7px 12px}
+nav.cityList a:hover,nav.cityList a:focus-visible{color:#171408;background:#ffd400}
+@media(max-width:485px){nav.cityList a{padding:7px 9px;font-size:13px}.cityList>div{gap:7px}}
+@media(max-width:355px){nav.cityList a{padding:7px 6px}}
+/* directory-style:end */
 /* 行車狀態與台北街景 */
 .quick{gap:2px;margin-bottom:12px}
 .quick>*{flex:1 0 auto}
@@ -627,7 +637,7 @@ body.dim .street .placard{filter:brightness(.9)}
 </svg>
 
     <div class="placard" id="flag" data-on="1" aria-live="polite"><span>空車</span></div>
-    <button type="button" id="laneCity" title="選擇費率" aria-haspopup="dialog">台北・新北・基隆</button>
+    <button type="button" id="laneCity" title="選擇費率" aria-haspopup="dialog">台北市</button>
   </div>
 
   <main class="unit" id="unit">
@@ -760,7 +770,7 @@ body.dim .street .placard{filter:brightness(.9)}
 
   <section class="card" aria-labelledby="rateName">
     <div class="cardHead">
-      <div><p class="eyebrow" id="rateMode">目前費率</p><h2 id="rateName">台北・新北・基隆</h2></div>
+      <div><p class="eyebrow" id="rateMode">目前費率</p><h2 id="rateName">台北市</h2></div>
       <button class="btn sm" type="button" id="btnRate">更改</button>
     </div>
     <div class="stats">
@@ -798,7 +808,8 @@ body.dim .street .placard{filter:brightness(.9)}
       <button class="btn sm" id="applyBudget" aria-pressed="false">跳表時顯示預算餘額</button>
       <p class="hint">預算以整車計算。開啟後，載客時可在跳表下方查看餘額，按空車即取消。</p>
     </details>
-    <a class="guideLink" href="fares.html">比較各縣市車資、起跳價和夜間費率 →</a>
+    <a class="guideLink" id="localGuide" href="fares/taipei/">台北市車資試算、搭車提醒與費率來源 →</a>
+    <a class="guideLink" href="fares.html">全台 22 縣市車資比較與離島費率 →</a>
     <p class="updated" id="notice"></p>
     <p class="copy" id="learnMore" hidden><a href="https://sectools.tw/archives/2915" target="_blank" rel="noopener noreferrer">車資怎麼分？看四人搭車與路線蓋章教學</a></p>
     <p class="updated">費率資料更新於 <b id="rateDate"></b>，續程不足一段按一段估，延滯計滿一段才加收。費率可能調整，實際車資以車上計費表為準。</p>
@@ -824,6 +835,18 @@ body.dim .street .placard{filter:brightness(.9)}
     <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
   </a>
 
+  <details class="card">
+    <summary>各縣市計程車車資試算與搭車指南</summary>
+    <!-- cities:start -->
+<nav class="cityList" aria-label="各縣市車資試算">
+<div><b style="color:#8acaff">北部</b><div><a href="fares/taipei/">台北市</a><a href="fares/new-taipei/">新北市</a><a href="fares/keelung/">基隆市</a><a href="fares/taoyuan/">桃園市</a><a href="fares/hsinchu-city/">新竹市</a><a href="fares/hsinchu-county/">新竹縣</a></div></div>
+<div><b style="color:#a0e7b1">中部</b><div><a href="fares/miaoli/">苗栗縣</a><a href="fares/taichung/">台中市</a><a href="fares/changhua/">彰化縣</a><a href="fares/nantou/">南投縣</a><a href="fares/yunlin/">雲林縣</a></div></div>
+<div><b style="color:#ffbb87">南部</b><div><a href="fares/chiayi-city/">嘉義市</a><a href="fares/chiayi-county/">嘉義縣</a><a href="fares/tainan/">台南市</a><a href="fares/kaohsiung/">高雄市</a><a href="fares/pingtung/">屏東縣</a></div></div>
+<div><b style="color:#cbb2ff">東部</b><div><a href="fares/yilan/">宜蘭縣</a><a href="fares/hualien/">花蓮縣</a><a href="fares/taitung/">台東縣</a></div></div>
+<div><b style="color:#70e6db">離島</b><div><a href="fares/penghu/">澎湖縣</a><a href="fares/kinmen/">金門縣</a><a href="fares/matsu/">連江縣（馬祖）</a></div></div>
+</nav>
+<!-- cities:end -->
+  </details>
   <section class="card" aria-labelledby="faq">
     <h2 id="faq">台灣計程車跳表怎麼算？</h2>
     <p class="copy">用手機瀏覽器就能線上跳表，免安裝 App。想先熟悉按鍵，選「免定位試跑」再按「載客」。按「收費」看明細，按「空車」開始下一趟。</p>
@@ -844,7 +867,7 @@ body.dim .street .placard{filter:brightness(.9)}
     </details>
     <details>
       <summary>怎麼選縣市和其他加成？</summary>
-      <p>按「更改」選北北基、桃園、新竹、台中、彰化、南投、嘉義、台南、高雄、屏東或宜蘭。部分地區有特別運價，可自訂費率和加成。試算與乘車證明僅供參考，實際車資請以車上計費表及當地公告為準。</p>
+      <p>按「更改」選擇上車縣市。全台 22 縣市都能試算，包含澎湖、金門與連江（馬祖）。部分地區有特別運價，可自訂費率和加成。試算與乘車證明僅供參考，實際車資請以車上計費表及當地公告為準。</p>
     </details>
     <details>
       <summary>可以看路線地圖、切換語音嗎？</summary>
@@ -1034,26 +1057,43 @@ const showTime = segDisplay($("dTime"), 4);
 
 /* ── 費率 ─────────────────────────────────────────────── */
 /* fare-math:start —— 以下為純計算，tests/fare.test.mjs 會直接抽出這段執行 */
-function usesNightTable(r) { return r.code === "kaohsiung" || r.code === "yilan"; }
+// 夜間另表的地區改用公告距離、秒數與起跳金額，不重複加百分比。
+const NIGHT_TABLES = {
+  kaohsiung: {baseDist:1042, stepDist:167, waitSec:83},
+  pingtung: {base:120, stepDist:167, waitSec:125},
+  yilan: {baseDist:1250, stepDist:200, waitSec:100},
+  hualien: {baseDist:834, stepDist:192, waitSec:100},
+  taitung: {baseDist:834, stepDist:192, waitSec:100},
+  penghu: {baseDist:834, stepDist:180}
+};
+function usesNightTable(r) { return Object.hasOwn(NIGHT_TABLES, r.code); }
 function periodRate(r, night) {
-  if (night && r.code === "kaohsiung") return { ...r, baseDist:1042, stepDist:167, waitSec:83 };
-  if (night && r.code === "yilan") return { ...r, baseDist:1250, stepDist:200 };
+  return night && usesNightTable(r) ? { ...r, ...NIGHT_TABLES[r.code] } : r;
+}
+function northernRate(code) { return ["taipei", "newtaipei", "keelung"].includes(code); }
+function rateFor(code, ts) {
+  const r = { ...PRESETS[code], code, extra:0 };
+  if (northernRate(code)) Object.assign(r, taipeiRate(ts));
+  if (code === "hualien" && ts >= Date.parse("2027-01-01T00:00:00+08:00")) r.base = 120;
   return r;
 }
 function computeFare(meters, idleSec, r, night) {
   r = periodRate(r, night);
+  if (r.airportPickup && r.code === "taoyuan") r = { ...r, base:105 };
   const over = Math.max(0, meters - r.baseDist);
   const stepUnits = Math.ceil(over / r.stepDist);
   const waitUnits = Math.floor(idleSec / r.waitSec);
   const stepFee = stepUnits * r.step;
+  // 桃園機場排班車的服務費僅按續程估算，延滯單獨計算。
+  const serviceFee = r.airportPickup && r.code === "taoyuan" ? Math.round(stepFee * 15 / 100) : 0;
   const waitFee = waitUnits * r.wait;
   const metered = r.base + stepFee + waitFee;
-  // 北北基／台中：夜間每趟固定加收。台南／屏東：依比例加收。高雄及宜蘭改用夜間費率表。
+  // 北北基／台中：夜間每趟固定加收。台南／金門：依比例估算。
   const nightFee = night ? (r.night || 0) + Math.round(metered * (r.nightPct || 0) / 100) : 0;
   return {
-    r, stepUnits, waitUnits, stepFee, waitFee, metered, nightFee,
+    r, stepUnits, waitUnits, stepFee, waitFee, metered, nightFee, serviceFee,
     extra: r.extra || 0,
-    total: metered + nightFee + (r.extra || 0)
+    total: metered + nightFee + serviceFee + (r.extra || 0)
   };
 }
 // 使用同一計費函式找出預算內最遠的整數公尺，包含夜間換表、延滯和其他加成。
@@ -1072,7 +1112,9 @@ function distanceLabel(m) {
   if (m < 0) return "預算不足";
   return m === 999000 ? "至少 999 公里" : "約 " + (m / 1000) + " 公里";
 }
-function nightStart(code) { return code === "chiayi" ? 22 : 23; }
+function nightStart(code) {
+  return ["yunlin","chiayi","chiayicounty","hualien","taitung"].includes(code) ? 22 : 23;
+}
 function isNight(ts, code) {
   const h = taiwanHour(ts);
   return h >= nightStart(code) || h < 6;
@@ -1094,17 +1136,28 @@ function splitFare(total, people) {
 const RATES_UPDATED = "2026-12-29";
 
 const PRESETS = {
-  taipei:    { name:"台北・新北・基隆", base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
-  taoyuan:   { name:"桃園",            base:90,  baseDist:1250, stepDist:200, step:5, waitSec:80,  wait:5, night:0,  nightPct:0  },
-  hsinchu:   { name:"新竹（含竹南頭份）", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80,  wait:5, night:20, nightPct:0  },
-  taichung:  { name:"台中",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
-  changhua:  { name:"彰化",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
-  nantou:    { name:"南投",            base:100, baseDist:1850, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0  },
-  chiayi:    { name:"嘉義縣市",        base:100, baseDist:1250, stepDist:220, step:5, waitSec:100, wait:5, night:20, nightPct:0  },
-  tainan:    { name:"台南",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
-  kaohsiung: { name:"高雄",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:0  },
-  pingtung:  { name:"屏東",            base:100, baseDist:1000, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
-  yilan:     { name:"宜蘭",            base:120, baseDist:1500, stepDist:250, step:5, waitSec:100, wait:5, night:0,  nightPct:0  },
+  taipei: { name:"台北市", slug:"taipei", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  newtaipei: { name:"新北市", slug:"new-taipei", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  keelung: { name:"基隆市", slug:"keelung", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  taoyuan: { name:"桃園市", slug:"taoyuan", base:90, baseDist:1250, stepDist:200, step:5, waitSec:80, wait:5, night:0, nightPct:0 },
+  hsinchu: { name:"新竹市", slug:"hsinchu-city", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80, wait:5, night:20, nightPct:0 },
+  hsinchucounty: { name:"新竹縣", slug:"hsinchu-county", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80, wait:5, night:20, nightPct:0 },
+  miaoli: { name:"苗栗縣", slug:"miaoli", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80, wait:5, night:20, nightPct:0 },
+  taichung: { name:"台中市", slug:"taichung", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  changhua: { name:"彰化縣", slug:"changhua", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  nantou: { name:"南投縣", slug:"nantou", base:100, baseDist:1850, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0 },
+  yunlin: { name:"雲林縣", slug:"yunlin", base:100, baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0 },
+  chiayi: { name:"嘉義市", slug:"chiayi-city", base:100, baseDist:1250, stepDist:220, step:5, waitSec:100, wait:5, night:20, nightPct:0 },
+  chiayicounty: { name:"嘉義縣", slug:"chiayi-county", base:100, baseDist:1250, stepDist:220, step:5, waitSec:100, wait:5, night:20, nightPct:0 },
+  tainan: { name:"台南市", slug:"tainan", base:85, baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0, nightPct:20 },
+  kaohsiung: { name:"高雄市", slug:"kaohsiung", base:85, baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0, nightPct:0 },
+  pingtung: { name:"屏東縣", slug:"pingtung", base:100, baseDist:1000, stepDist:200, step:5, waitSec:150, wait:5, night:0, nightPct:0 },
+  yilan: { name:"宜蘭縣", slug:"yilan", base:120, baseDist:1500, stepDist:250, step:5, waitSec:120, wait:5, night:0, nightPct:0 },
+  hualien: { name:"花蓮縣", slug:"hualien", base:100, baseDist:1000, stepDist:230, step:5, waitSec:120, wait:5, night:0, nightPct:0 },
+  taitung: { name:"台東縣", slug:"taitung", base:120, baseDist:1000, stepDist:230, step:5, waitSec:120, wait:5, night:0, nightPct:0 },
+  penghu: { name:"澎湖縣", slug:"penghu", base:120, baseDist:1000, stepDist:200, step:5, waitSec:90, wait:5, night:0, nightPct:0 },
+  kinmen: { name:"金門縣", slug:"kinmen", base:100, baseDist:1000, stepDist:200, step:5, waitSec:120, wait:5, night:0, nightPct:20 },
+  lienchiang: { name:"連江縣（馬祖）", slug:"matsu", base:120, baseDist:1250, stepDist:200, step:5, waitSec:120, wait:5, night:0, nightPct:0 },
   custom:    { name:"自己填",          base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  }
 };
 const FIELDS = { base:"fBase", baseDist:"fBaseD", stepDist:"fStepD", step:"fStep", waitSec:"fWaitS", wait:"fWait", night:"fNight", nightPct:"fNightP" };
@@ -1128,7 +1181,7 @@ function selectPreset(key) {
   preset = key;
   sel.value = key;
   $("rateName").textContent = PRESETS[key].name;
-  const values = key === "taipei" ? { ...PRESETS[key], ...taipeiRate(Date.now()) } : PRESETS[key];
+  const values = rateFor(key, Date.now());
   for (const [prop, id] of Object.entries(FIELDS)) $(id).value = values[prop];
   if (!holidayOverride) $("fExtra").value = values.extra || 0;
   update();
@@ -1146,8 +1199,8 @@ function num(id, fallback) {
 }
 function rate() {
   if (tripRate) return tripRate;
-  if (preset === "taipei") {
-    const r = taipeiRate(Date.now());
+  if (northernRate(preset) || preset === "hualien") {
+    const r = rateFor(preset, Date.now());
     $("fBase").value = r.base;
     $("fNight").value = r.night;
     if (!holidayOverride) $("fExtra").value = r.extra;
@@ -1251,7 +1304,7 @@ $("estimate").addEventListener("input", e => {
 });
 function renderJourney(b) {
   if ($("street").dataset.state !== state) {
-    for (const a of document.querySelectorAll('a[href="fares.html"],a[href^="museum.html"]')) {
+    for (const a of document.querySelectorAll('a[href="fares.html"],a[href^="fares/"],a[href^="museum.html"]')) {
       if (state === "idle") a.removeAttribute("target");
       else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
     }
@@ -1669,15 +1722,24 @@ function renderLedger(b) {
   for (const el of [sel, $("laneCity"), $("cityPick"), ...Object.values(FIELDS).map($), $("fExtra")]) el.disabled = !!tripRate;
   $("btnRate").disabled = !!tripRate;
   $("btnRate").textContent = tripRate ? "空車後可改" : "更改";
-  $("notice").textContent = preset === "taipei" ? "北北基按台灣上車日期切換。2027/2/1–2/10 春節每趟加 50 元，2027/4/1 起起跳 100 元、夜間加 30 元。未改表車輛仍依舊表。" : "";
+  const notice = northernRate(preset) ? "北北基按台灣上車日期切換。2027/2/1–2/10 春節每趟加 50 元，2027/4/1 起起跳 100 元、夜間加 30 元。未改表車輛仍依舊表。" :
+    preset === "hualien" ? "花蓮 2027/1/1 起改表車輛起跳 120 元，未改表車輛沿用 100 元。" : "";
   const city = PRESETS[preset].name;
   if ($("laneCity").textContent !== city) $("laneCity").textContent = city;
   if ($("cityPick").value !== preset) $("cityPick").value = preset;
   const nr = periodRate(b.r, true);
-  const hint = usesNightTable(nr) ? "日間費率如下。夜間起程 " + nr.baseDist / 1000 +
+  const hint = usesNightTable(nr) ? "夜間 " + nr.base + " 元起，起程 " + nr.baseDist / 1000 +
     " 公里，每 " + nr.stepDist + " 公尺或延滯 " + nr.waitSec + " 秒加 " + nr.step + " 元。" : "";
-  $("periodHint").textContent = hint || (preset === "chiayi" ? "嘉義縣市的夜間加成從 22 時開始，到隔天 6 時前。" : "");
-  if (hint) $("notice").textContent = hint.replace("日間費率如下。", "");
+  $("periodHint").textContent = hint ? "下列欄位為日間費率。" + hint :
+    nightStart(preset) === 22 ? city + "的夜間加成從 22 時開始，到隔天 6 時前。" : "";
+  $("notice").textContent = notice + hint;
+  const local = $("localGuide");
+  local.hidden = preset === "custom";
+  if (!local.hidden && local.dataset.code !== preset) {
+    local.dataset.code = preset;
+    local.href = "fares/" + PRESETS[preset].slug + "/";
+    local.textContent = city + "車資試算、搭車提醒與費率來源 →";
+  }
   if ($("estimate").open) showEstimate(rate());
   if (state === "idle") {
     signal(demo ? "試跑免定位" : blocked ? "定位受限" : "定位未啟動",demo ? "sim" : blocked ? "weak" : "off");

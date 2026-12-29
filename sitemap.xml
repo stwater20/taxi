@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://taxi.sectools.tw/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://taxi.sectools.tw/fares.html</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://taxi.sectools.tw/museum.html</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://taxi.sectools.tw/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/taipei/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/new-taipei/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/keelung/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/taoyuan/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/hsinchu-city/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/hsinchu-county/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/miaoli/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/taichung/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/changhua/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/nantou/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/yunlin/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/chiayi-city/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/chiayi-county/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/tainan/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/kaohsiung/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/pingtung/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/yilan/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/hualien/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/taitung/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/penghu/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/kinmen/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/fares/matsu/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://taxi.sectools.tw/museum.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

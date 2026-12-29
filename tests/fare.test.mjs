@@ -3,7 +3,7 @@
 //   node --test tests/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { Script } from "node:vm";
 
 
@@ -26,8 +26,8 @@ const RATES = {
   彰化:     { base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
   南投:     { base:100, baseDist:1850, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0  },
   台南: { base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
-  屏東:     { base:100, baseDist:1000, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
-  宜蘭日:   { base:120, baseDist:1500, stepDist:250, step:5, waitSec:100, wait:5, night:0,  nightPct:0  },
+  屏東:     { base:100, baseDist:1000, stepDist:200, step:5, waitSec:150, wait:5, night:0,  nightPct:0, code:"pingtung" },
+  宜蘭日:   { base:120, baseDist:1500, stepDist:250, step:5, waitSec:120, wait:5, night:0,  nightPct:0  },
   宜蘭夜:   { base:120, baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:0  }
 };
 const fare = (m, idle, r, night = false) => computeFare(m, idle, RATES[r], night).total;
@@ -139,7 +139,7 @@ test("明細各項相加等於總計", () => {
       const r = { ...RATES[name], extra: 20 };
       const b = computeFare(7321, 247, r, night);
       assert.equal(
-        b.total, r.base + b.stepFee + b.waitFee + b.nightFee + b.extra,
+        b.total, b.r.base + b.stepFee + b.waitFee + b.nightFee + b.serviceFee + b.extra,
         `${name} 夜間=${night} 明細與總計不符`
       );
     }
@@ -165,9 +165,9 @@ test("分攤到整元，處理餘數", () => {
   assert.equal(splitFare(180,3), "每人 60 元");
 });
 
-const { PRESETS, affordableMeters, isNight, distanceLabel } = await import(
+const { PRESETS, affordableMeters, isNight, distanceLabel, rateFor } = await import(
   "data:text/javascript," + encodeURIComponent(block + html.match(/const PRESETS = \{[\s\S]*?\n\};/)[0] +
-  "\nexport { PRESETS, affordableMeters, isNight, distanceLabel };")
+  "\nexport { PRESETS, affordableMeters, isNight, distanceLabel, rateFor };")
 );
 const shipped = code => ({...PRESETS[code], code});
 
@@ -232,10 +232,74 @@ test("各地預算上限恰好可負擔，再走一公尺就超過", () => {
 });
 
 test("所有頁面內嵌程式可解析", () => {
-  for (const filename of ["index.html","fares.html","museum.html"]) {
+  const regions = readdirSync(new URL("../fares/",import.meta.url),{withFileTypes:true}).filter(d=>d.isDirectory());
+  assert.equal(regions.length,22);
+  for (const filename of ["index.html","fares.html","museum.html", ...regions.map(d=>"fares/"+d.name+"/index.html")]) {
     const source = readFileSync(new URL("../" + filename,import.meta.url),"utf8");
     const scripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
     assert.ok(scripts.length > 0, filename);
     for (const [,code] of scripts) new Script(code,{filename});
   }
+});
+
+test("全台 22 縣市日夜試算，5 公里無等候的基準價格", () => {
+  const expected = {
+    taipei:[180,200], newtaipei:[180,200], keelung:[180,200], taoyuan:[185,185],
+    hsinchu:[195,215], hsinchucounty:[195,215], miaoli:[195,215],
+    taichung:[180,200], changhua:[180,200], nantou:[180,200], yunlin:[195,215],
+    chiayi:[190,210], chiayicounty:[190,210], tainan:[180,216],
+    kaohsiung:[180,205], pingtung:[200,240], yilan:[190,215], hualien:[190,210],
+    taitung:[210,230], penghu:[220,240], kinmen:[200,240], lienchiang:[215,215]
+  };
+  assert.deepEqual(Object.keys(expected), Object.keys(PRESETS).filter(k=>k!=="custom"));
+  for (const [key,prices] of Object.entries(expected)) {
+    const r = rateFor(key,Date.parse("2026-12-29T12:00:00+08:00"));
+    assert.deepEqual([false,true].map(n=>computeFare(5000,0,r,n).total),prices,key);
+  }
+});
+test("花蓮元旦、北北基春節和四月改表依台灣時間切換", () => {
+  const hl = at => rateFor("hualien",Date.parse(at));
+  const old = hl("2026-12-31T15:59:59Z"), revised = hl("2026-12-31T16:00:00Z");
+  for (const night of [true,false]) {
+    assert.equal(computeFare(5000,119,revised,night).total-computeFare(5000,119,old,night).total,20);
+  }
+  for (const code of ["taipei","newtaipei","keelung"]) {
+    assert.equal(rateFor(code,Date.parse("2027-02-03")).extra,50);
+    assert.equal(rateFor(code,Date.parse("2027-04-01")).night,30);
+  }
+  assert.equal(rateFor("taoyuan",Date.parse("2027-04-01")).base,90);
+  assert.equal(rateFor("hsinchu",Date.parse("2027-02-03")).extra,0);
+});
+test("離島與特殊夜間表逐一驗證起程、續跳、延滯邊界", () => {
+  for(const [code,night,base,m,step,sec,fee] of [
+    ["penghu",false,120,1000,200,90,5],["penghu",true,120,834,180,90,5],
+    ["kinmen",false,100,1000,200,120,5],["kinmen",true,120,1000,200,120,6],
+    ["lienchiang",true,120,1250,200,120,5],["pingtung",true,120,1000,167,125,5],
+    ["pingtung",false,100,1000,200,150,5],["yilan",false,120,1500,250,120,5],
+    ["yilan",true,120,1250,200,100,5],["taitung",true,120,834,192,100,5],
+    ["hualien",true,100,834,192,100,5],["yunlin",true,120,1250,200,100,5]
+  ]) {
+    const cost = (d,s=0)=>computeFare(d,s,shipped(code),night).total;
+    assert.equal(cost(m,sec-1),base,code);
+    assert.equal(cost(m,sec),base+fee,code);
+    assert.equal(cost(m+step),base+fee,code);
+    assert.equal(cost(m+step+1),base+2*fee,code);
+  }
+  const start = Date.parse("2026-12-29T22:00:00+08:00");
+  for (const code of ["yunlin","chiayi","chiayicounty","hualien","taitung"]) {
+    assert.equal(isNight(start-1,code),false);
+    assert.equal(isNight(start,code),true);
+  }
+});
+
+test("桃園機場排班另收續程服務費，不重複加收起程和延滯", () => {
+  const r = {...shipped("taoyuan"),airportPickup:true};
+  assert.equal(computeFare(1250,0,r,false).total,105);
+  const b = computeFare(5000,160,r,true);
+  assert.equal(b.stepFee,95);
+  assert.equal(b.serviceFee,14);
+  assert.equal(b.waitFee,10);
+  assert.equal(b.total,224);
+  assert.equal(affordableMeters(224,160,r,false),5050);
+  assert.equal(r.base,90);
 });

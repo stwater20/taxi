@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="計程車 5 公里、10 公里多少錢？300 元可以搭多遠？輸入距離、等候與預算，一次比較台北、桃園、台中、嘉義、台南、高雄等地的日夜車資。附常用里程表和計算範例。">
+<meta name="description" content="全台 22 縣市計程車車資試算，含澎湖、金門、連江（馬祖）。選擇上車地區看當地起跳價和日夜費率，或輸入里程、等候和預算一次比較。">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SecTools.tw">
 <meta property="og:title" content="台灣計程車車資試算｜各縣市起跳價、夜間加成與里程比較 | SecTools.tw">
-<meta property="og:description" content="計程車 5 公里、10 公里多少錢？300 元可以搭多遠？輸入距離、等候與預算，一次比較台北、桃園、台中、嘉義、台南、高雄等地的日夜車資。附常用里程表和計算範例。">
+<meta property="og:description" content="全台 22 縣市計程車車資試算，含澎湖、金門、連江（馬祖）。選擇上車地區看當地起跳價和日夜費率，或輸入里程、等候和預算一次比較。">
 <meta property="og:url" content="https://taxi.sectools.tw/fares.html">
 <meta property="og:image" content="https://taxi.sectools.tw/fares-share.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="台灣各地計程車車資與預算里程比較">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="台灣計程車車資試算｜各縣市起跳價、夜間加成與里程比較 | SecTools.tw">
-<meta name="twitter:description" content="計程車 5 公里、10 公里多少錢？300 元可以搭多遠？輸入距離、等候與預算，一次比較台北、桃園、台中、嘉義、台南、高雄等地的日夜車資。附常用里程表和計算範例。">
+<meta name="twitter:description" content="全台 22 縣市計程車車資試算，含澎湖、金門、連江（馬祖）。選擇上車地區看當地起跳價和日夜費率，或輸入里程、等候和預算一次比較。">
 <meta name="twitter:image" content="https://taxi.sectools.tw/fares-share.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFD400'/%3E%3Crect x='5' y='10' width='22' height='12' rx='2.5' fill='%230E1014'/%3E%3Crect x='8.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='14' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3Crect x='19.5' y='13.5' width='4' height='5' fill='%23FF8A1C'/%3E%3C/svg%3E">
@@ -116,6 +116,18 @@ footer{color:var(--muted);padding:20px 4px 0}
   #results th:first-child{width:27%}
   #results td:nth-child(2){font-size:14px}
 }
+/* directory-style:start */
+nav.cityList{display:grid;gap:8px;margin:14px 0 0}
+.cityList>div{display:flex;align-items:baseline;gap:10px}
+.cityList>div>div{display:flex;flex-wrap:wrap;gap:6px}
+.cityList b{flex:none;font-size:13px}
+nav.cityList a{font-size:14px;line-height:1.5;color:#e6ebf3;font-weight:600;border:1px solid #ffffff16;background:#20252e;border-radius:9px;text-decoration:none;padding:7px 12px}
+nav.cityList a:hover,nav.cityList a:focus-visible{color:#171408;background:#ffd400}
+@media(max-width:485px){nav.cityList a{padding:7px 9px;font-size:13px}.cityList>div{gap:7px}}
+@media(max-width:355px){nav.cityList a{padding:7px 6px}}
+/* directory-style:end */
+#cities p{font-size:14px}
+#planner{scroll-margin-top:10px}
 </style>
 </head>
 <body>
@@ -190,6 +202,19 @@ footer{color:var(--muted);padding:20px 4px 0}
   </div>
 </header>
 <main>
+  <section class="panel" id="cities">
+    <h2>全台 22 縣市計程車試算</h2>
+    <p>選上車地點看日夜費率、分攤車資與在地搭車提醒。<a href="#planner">直接比較各地車資 ↓</a></p>
+    <!-- cities:start -->
+<nav class="cityList" aria-label="各縣市車資試算">
+<div><b style="color:#8acaff">北部</b><div><a href="fares/taipei/">台北市</a><a href="fares/new-taipei/">新北市</a><a href="fares/keelung/">基隆市</a><a href="fares/taoyuan/">桃園市</a><a href="fares/hsinchu-city/">新竹市</a><a href="fares/hsinchu-county/">新竹縣</a></div></div>
+<div><b style="color:#a0e7b1">中部</b><div><a href="fares/miaoli/">苗栗縣</a><a href="fares/taichung/">台中市</a><a href="fares/changhua/">彰化縣</a><a href="fares/nantou/">南投縣</a><a href="fares/yunlin/">雲林縣</a></div></div>
+<div><b style="color:#ffbb87">南部</b><div><a href="fares/chiayi-city/">嘉義市</a><a href="fares/chiayi-county/">嘉義縣</a><a href="fares/tainan/">台南市</a><a href="fares/kaohsiung/">高雄市</a><a href="fares/pingtung/">屏東縣</a></div></div>
+<div><b style="color:#cbb2ff">東部</b><div><a href="fares/yilan/">宜蘭縣</a><a href="fares/hualien/">花蓮縣</a><a href="fares/taitung/">台東縣</a></div></div>
+<div><b style="color:#70e6db">離島</b><div><a href="fares/penghu/">澎湖縣</a><a href="fares/kinmen/">金門縣</a><a href="fares/matsu/">連江縣（馬祖）</a></div></div>
+</nav>
+<!-- cities:end -->
+  </section>
   <section class="panel" id="planner" hidden>
     <h2>這趟計程車大約多少錢？</h2>
     <div id="options">
@@ -209,7 +234,7 @@ footer{color:var(--muted);padding:20px 4px 0}
         <thead><tr><th scope="col">上車地區</th><th scope="col">整車估價</th><th scope="col" id="budgetTitle">預算內約可搭</th></tr></thead>
         <tbody id="quotes"></tbody>
       </table>
-      <p>黃線長度表示車資相對於本表最高估價的比例。點地區名稱會把該地費率套用到跳表，公里數與預算只留在本頁。</p>
+      <p>黃線長度表示車資相對於本表最高估價的比例。這張表點地區名稱可套用跳表費率。日間參考表的地區連結則會開啟縣市試算頁。公里數與預算只留在本頁。</p>
     </section>
     <div>
       <section class="panel" id="samples">
@@ -220,17 +245,28 @@ footer{color:var(--muted);padding:20px 4px 0}
           <thead><tr><th scope="col">地區</th><th scope="col">起跳</th><th scope="col">3 km</th><th scope="col">5 km</th><th scope="col">10 km</th><th scope="col">20 km</th></tr></thead>
           <tbody>
 <!-- fares:start -->
-<tr><th scope="row"><a href="./#estimate-taipei">台北・新北<span>・基隆</span></a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
-<tr><th scope="row"><a href="./#estimate-taoyuan">桃園</a></th><td>90</td><td>135</td><td>185</td><td>310</td><td>560</td></tr>
-<tr><th scope="row"><a href="./#estimate-hsinchu">新竹<span>（含竹南頭份）</span></a></th><td>100</td><td>145</td><td>195</td><td>320</td><td>570</td></tr>
-<tr><th scope="row"><a href="./#estimate-taichung">台中</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
-<tr><th scope="row"><a href="./#estimate-changhua">彰化</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
-<tr><th scope="row"><a href="./#estimate-nantou">南投</a></th><td>100</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
-<tr><th scope="row"><a href="./#estimate-chiayi">嘉義縣市</a></th><td>100</td><td>140</td><td>190</td><td>300</td><td>530</td></tr>
-<tr><th scope="row"><a href="./#estimate-tainan">台南</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
-<tr><th scope="row"><a href="./#estimate-kaohsiung">高雄</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
-<tr><th scope="row"><a href="./#estimate-pingtung">屏東</a></th><td>100</td><td>150</td><td>200</td><td>325</td><td>575</td></tr>
-<tr><th scope="row"><a href="./#estimate-yilan">宜蘭</a></th><td>120</td><td>150</td><td>190</td><td>290</td><td>490</td></tr>
+<tr><th scope="row"><a href="fares/taipei/">台北市</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="fares/new-taipei/">新北市</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="fares/keelung/">基隆市</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="fares/taoyuan/">桃園市</a></th><td>90</td><td>135</td><td>185</td><td>310</td><td>560</td></tr>
+<tr><th scope="row"><a href="fares/hsinchu-city/">新竹市</a></th><td>100</td><td>145</td><td>195</td><td>320</td><td>570</td></tr>
+<tr><th scope="row"><a href="fares/hsinchu-county/">新竹縣</a></th><td>100</td><td>145</td><td>195</td><td>320</td><td>570</td></tr>
+<tr><th scope="row"><a href="fares/miaoli/">苗栗縣</a></th><td>100</td><td>145</td><td>195</td><td>320</td><td>570</td></tr>
+<tr><th scope="row"><a href="fares/taichung/">台中市</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="fares/changhua/">彰化縣</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="fares/nantou/">南投縣</a></th><td>100</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="fares/yunlin/">雲林縣</a></th><td>100</td><td>145</td><td>195</td><td>320</td><td>570</td></tr>
+<tr><th scope="row"><a href="fares/chiayi-city/">嘉義市</a></th><td>100</td><td>140</td><td>190</td><td>300</td><td>530</td></tr>
+<tr><th scope="row"><a href="fares/chiayi-county/">嘉義縣</a></th><td>100</td><td>140</td><td>190</td><td>300</td><td>530</td></tr>
+<tr><th scope="row"><a href="fares/tainan/">台南市</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="fares/kaohsiung/">高雄市</a></th><td>85</td><td>130</td><td>180</td><td>305</td><td>555</td></tr>
+<tr><th scope="row"><a href="fares/pingtung/">屏東縣</a></th><td>100</td><td>150</td><td>200</td><td>325</td><td>575</td></tr>
+<tr><th scope="row"><a href="fares/yilan/">宜蘭縣</a></th><td>120</td><td>150</td><td>190</td><td>290</td><td>490</td></tr>
+<tr><th scope="row"><a href="fares/hualien/">花蓮縣</a></th><td>100</td><td>145</td><td>190</td><td>300</td><td>515</td></tr>
+<tr><th scope="row"><a href="fares/taitung/">台東縣</a></th><td>120</td><td>165</td><td>210</td><td>320</td><td>535</td></tr>
+<tr><th scope="row"><a href="fares/penghu/">澎湖縣</a></th><td>120</td><td>170</td><td>220</td><td>345</td><td>595</td></tr>
+<tr><th scope="row"><a href="fares/kinmen/">金門縣</a></th><td>100</td><td>150</td><td>200</td><td>325</td><td>575</td></tr>
+<tr><th scope="row"><a href="fares/matsu/">連江縣（馬祖）</a></th><td>120</td><td>165</td><td>215</td><td>340</td><td>590</td></tr>
 <!-- fares:end -->
           </tbody>
         </table>
@@ -250,12 +286,13 @@ footer{color:var(--muted);padding:20px 4px 0}
     <h3>300 元能搭幾公里？同行 4 人怎麼分？</h3>
     <p>北北基日間起跳 85 元含 1.25 公里。剩下的 215 元可再跳 43 次，每次 200 公尺，合計約 <strong>9.85 公里</strong>。累計等候 3 分鐘會用掉 3 跳的預算，剩約 9.25 公里。若最後車資是 300 元，4 人剛好各付 75 元。</p>
     <h3>幾點開始算夜間？高雄、嘉義和宜蘭怎麼跳？</h3>
-    <p>本工具依上車時間選費率。嘉義縣市從 22 時起算到隔天 6 時前，每趟加 20 元。其他有夜間費率的地區從 23 時起算到隔天 6 時前。</p>
+    <p>本工具依上車時間選費率。雲林、嘉義縣市、花蓮和台東從 22 時起算到隔天 6 時前。桃園與連江（馬祖）日夜同價，其餘地區從 23 時起算到隔天 6 時前。</p>
     <p>高雄夜間起程 1.042 公里 85 元，續程每 167 公尺或延滯每 83 秒加 5 元。以 5 公里、不等候為例，續程 24 跳，合計約 <strong>205 元</strong>。宜蘭夜間起跳仍為 120 元，起程縮短至 1.25 公里，續程每 200 公尺加 5 元。</p>
   </section>
   <section class="panel sources">
     <h2>費率來源與適用範圍</h2>
-    <p>本頁估算一般跳表小黃。自訂行程會依台灣當天日期套用北北基公告的調整，其餘地區以一般費率估算。特定區域、機場排班、道路通行費與其他特殊加成可能另計。實際請以當地公告與車上計費表為準。</p>
+    <p>各地的公告與費率出處列在<a href="#cities">縣市試算頁</a>。日間參考表以表上日期計算，花蓮自 2027 年 1 月 1 日起，改表車輛起跳調為 120 元。</p>
+    <p>本頁估算一般跳表小黃。自訂行程會依台灣當天日期套用北北基與花蓮公告的調整，其餘地區以一般費率估算。特定區域、機場排班、道路通行費與其他特殊加成可能另計。實際請以當地公告與車上計費表為準。</p>
     <p>試算不讀取 GPS，輸入的數字只在這個分頁運算。</p>
     <a href="https://pto.gov.taipei/News_Content.aspx?n=D065CCB1467288C8&amp;s=610F0C9F15FA9133&amp;sms=72544237BBE4C5F6" rel="noopener noreferrer">北北基調整公告</a>
     <a href="https://traffic.tycg.gov.tw/present/profession/View.aspx?p0=10" rel="noopener noreferrer">桃園</a>
@@ -270,26 +307,43 @@ footer{color:var(--muted);padding:20px 4px 0}
 <footer>SecTools.tw　·　<a href="./">GPS 計程車跳表</a>　·　<a href="museum.html#world">旅行集章</a></footer>
 <script>
 /* shared:start */
-function usesNightTable(r) { return r.code === "kaohsiung" || r.code === "yilan"; }
+// 夜間另表的地區改用公告距離、秒數與起跳金額，不重複加百分比。
+const NIGHT_TABLES = {
+  kaohsiung: {baseDist:1042, stepDist:167, waitSec:83},
+  pingtung: {base:120, stepDist:167, waitSec:125},
+  yilan: {baseDist:1250, stepDist:200, waitSec:100},
+  hualien: {baseDist:834, stepDist:192, waitSec:100},
+  taitung: {baseDist:834, stepDist:192, waitSec:100},
+  penghu: {baseDist:834, stepDist:180}
+};
+function usesNightTable(r) { return Object.hasOwn(NIGHT_TABLES, r.code); }
 function periodRate(r, night) {
-  if (night && r.code === "kaohsiung") return { ...r, baseDist:1042, stepDist:167, waitSec:83 };
-  if (night && r.code === "yilan") return { ...r, baseDist:1250, stepDist:200 };
+  return night && usesNightTable(r) ? { ...r, ...NIGHT_TABLES[r.code] } : r;
+}
+function northernRate(code) { return ["taipei", "newtaipei", "keelung"].includes(code); }
+function rateFor(code, ts) {
+  const r = { ...PRESETS[code], code, extra:0 };
+  if (northernRate(code)) Object.assign(r, taipeiRate(ts));
+  if (code === "hualien" && ts >= Date.parse("2027-01-01T00:00:00+08:00")) r.base = 120;
   return r;
 }
 function computeFare(meters, idleSec, r, night) {
   r = periodRate(r, night);
+  if (r.airportPickup && r.code === "taoyuan") r = { ...r, base:105 };
   const over = Math.max(0, meters - r.baseDist);
   const stepUnits = Math.ceil(over / r.stepDist);
   const waitUnits = Math.floor(idleSec / r.waitSec);
   const stepFee = stepUnits * r.step;
+  // 桃園機場排班車的服務費僅按續程估算，延滯單獨計算。
+  const serviceFee = r.airportPickup && r.code === "taoyuan" ? Math.round(stepFee * 15 / 100) : 0;
   const waitFee = waitUnits * r.wait;
   const metered = r.base + stepFee + waitFee;
-  // 北北基／台中：夜間每趟固定加收。台南／屏東：依比例加收。高雄及宜蘭改用夜間費率表。
+  // 北北基／台中：夜間每趟固定加收。台南／金門：依比例估算。
   const nightFee = night ? (r.night || 0) + Math.round(metered * (r.nightPct || 0) / 100) : 0;
   return {
-    r, stepUnits, waitUnits, stepFee, waitFee, metered, nightFee,
+    r, stepUnits, waitUnits, stepFee, waitFee, metered, nightFee, serviceFee,
     extra: r.extra || 0,
-    total: metered + nightFee + (r.extra || 0)
+    total: metered + nightFee + serviceFee + (r.extra || 0)
   };
 }
 // 使用同一計費函式找出預算內最遠的整數公尺，包含夜間換表、延滯和其他加成。
@@ -308,7 +362,9 @@ function distanceLabel(m) {
   if (m < 0) return "預算不足";
   return m === 999000 ? "至少 999 公里" : "約 " + (m / 1000) + " 公里";
 }
-function nightStart(code) { return code === "chiayi" ? 22 : 23; }
+function nightStart(code) {
+  return ["yunlin","chiayi","chiayicounty","hualien","taitung"].includes(code) ? 22 : 23;
+}
 function isNight(ts, code) {
   const h = taiwanHour(ts);
   return h >= nightStart(code) || h < 6;
@@ -328,27 +384,34 @@ function splitFare(total, people) {
 const RATES_UPDATED = "2026-12-29";
 
 const PRESETS = {
-  taipei:    { name:"台北・新北・基隆", base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
-  taoyuan:   { name:"桃園",            base:90,  baseDist:1250, stepDist:200, step:5, waitSec:80,  wait:5, night:0,  nightPct:0  },
-  hsinchu:   { name:"新竹（含竹南頭份）", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80,  wait:5, night:20, nightPct:0  },
-  taichung:  { name:"台中",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
-  changhua:  { name:"彰化",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  },
-  nantou:    { name:"南投",            base:100, baseDist:1850, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0  },
-  chiayi:    { name:"嘉義縣市",        base:100, baseDist:1250, stepDist:220, step:5, waitSec:100, wait:5, night:20, nightPct:0  },
-  tainan:    { name:"台南",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
-  kaohsiung: { name:"高雄",            base:85,  baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:0  },
-  pingtung:  { name:"屏東",            base:100, baseDist:1000, stepDist:200, step:5, waitSec:100, wait:5, night:0,  nightPct:20 },
-  yilan:     { name:"宜蘭",            base:120, baseDist:1500, stepDist:250, step:5, waitSec:100, wait:5, night:0,  nightPct:0  },
+  taipei: { name:"台北市", slug:"taipei", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  newtaipei: { name:"新北市", slug:"new-taipei", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  keelung: { name:"基隆市", slug:"keelung", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  taoyuan: { name:"桃園市", slug:"taoyuan", base:90, baseDist:1250, stepDist:200, step:5, waitSec:80, wait:5, night:0, nightPct:0 },
+  hsinchu: { name:"新竹市", slug:"hsinchu-city", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80, wait:5, night:20, nightPct:0 },
+  hsinchucounty: { name:"新竹縣", slug:"hsinchu-county", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80, wait:5, night:20, nightPct:0 },
+  miaoli: { name:"苗栗縣", slug:"miaoli", base:100, baseDist:1250, stepDist:200, step:5, waitSec:80, wait:5, night:20, nightPct:0 },
+  taichung: { name:"台中市", slug:"taichung", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  changhua: { name:"彰化縣", slug:"changhua", base:85, baseDist:1250, stepDist:200, step:5, waitSec:60, wait:5, night:20, nightPct:0 },
+  nantou: { name:"南投縣", slug:"nantou", base:100, baseDist:1850, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0 },
+  yunlin: { name:"雲林縣", slug:"yunlin", base:100, baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:20, nightPct:0 },
+  chiayi: { name:"嘉義市", slug:"chiayi-city", base:100, baseDist:1250, stepDist:220, step:5, waitSec:100, wait:5, night:20, nightPct:0 },
+  chiayicounty: { name:"嘉義縣", slug:"chiayi-county", base:100, baseDist:1250, stepDist:220, step:5, waitSec:100, wait:5, night:20, nightPct:0 },
+  tainan: { name:"台南市", slug:"tainan", base:85, baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0, nightPct:20 },
+  kaohsiung: { name:"高雄市", slug:"kaohsiung", base:85, baseDist:1250, stepDist:200, step:5, waitSec:100, wait:5, night:0, nightPct:0 },
+  pingtung: { name:"屏東縣", slug:"pingtung", base:100, baseDist:1000, stepDist:200, step:5, waitSec:150, wait:5, night:0, nightPct:0 },
+  yilan: { name:"宜蘭縣", slug:"yilan", base:120, baseDist:1500, stepDist:250, step:5, waitSec:120, wait:5, night:0, nightPct:0 },
+  hualien: { name:"花蓮縣", slug:"hualien", base:100, baseDist:1000, stepDist:230, step:5, waitSec:120, wait:5, night:0, nightPct:0 },
+  taitung: { name:"台東縣", slug:"taitung", base:120, baseDist:1000, stepDist:230, step:5, waitSec:120, wait:5, night:0, nightPct:0 },
+  penghu: { name:"澎湖縣", slug:"penghu", base:120, baseDist:1000, stepDist:200, step:5, waitSec:90, wait:5, night:0, nightPct:0 },
+  kinmen: { name:"金門縣", slug:"kinmen", base:100, baseDist:1000, stepDist:200, step:5, waitSec:120, wait:5, night:0, nightPct:20 },
+  lienchiang: { name:"連江縣（馬祖）", slug:"matsu", base:120, baseDist:1250, stepDist:200, step:5, waitSec:120, wait:5, night:0, nightPct:0 },
   custom:    { name:"自己填",          base:85,  baseDist:1250, stepDist:200, step:5, waitSec:60,  wait:5, night:20, nightPct:0  }
 };
 /* shared:end */
 const $ = id => document.getElementById(id);
 /* labels:start */
-function cityLabel(code) {
-  if (code === "taipei") return "台北・新北<span>・基隆</span>";
-  if (code === "hsinchu") return "新竹<span>（含竹南頭份）</span>";
-  return PRESETS[code].name;
-}
+function cityLabel(code) { return PRESETS[code].name; }
 /* labels:end */
 const cities = Object.keys(PRESETS).filter(key => key !== "custom");
 function compare() {
@@ -361,7 +424,7 @@ function compare() {
   const km = +$("distance").value, minutes = +$("wait").value, limit = +$("limit").value;
   const night = $("period").value === "night", now = Date.now();
   const rows = cities.map(code => {
-    const r = { code, ...PRESETS[code], ...(code === "taipei" ? taipeiRate(now) : {}) };
+    const r = rateFor(code, now);
     const seconds = Math.round(minutes * 60);
     const {total} = computeFare(Math.round(km * 1000), seconds, r, night);
     const max = affordableMeters(limit, seconds, r, night);
