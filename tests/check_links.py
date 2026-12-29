@@ -1,6 +1,7 @@
 """Check resource links and outbound navigation in the self-contained meter."""
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 class LinkCheck(HTMLParser):
@@ -65,7 +66,10 @@ if __name__ == "__main__":
         assert data["url"] == canonical
         assert f'property="og:url" content="{canonical}"' in source
         assert f'property="og:image" content="{data["image"]}"' in source
-        preview = Path(data["image"].split("/")[-1]).read_bytes()
+        image = urlsplit(data["image"])
+        assert image.scheme == "https" and image.netloc == "taxi.sectools.tw"
+        assert re.fullmatch(r"/[a-z-]+[.]png", image.path)
+        preview = Path(image.path[1:]).read_bytes()
         assert struct.unpack(">II",preview[16:24]) == (1200,630)
         if page == "index.html":
             assert "<title>計程車跳表模擬器 | SecTools.tw</title>" in source
